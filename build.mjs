@@ -1,0 +1,158 @@
+// Static site generator: reads src/content/{tr,en,ru}.mjs and writes plain HTML to dist/.
+import { mkdirSync, writeFileSync, cpSync, rmSync, readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import cfg from './site.config.mjs';
+import tr from './src/content/tr.mjs';
+import en from './src/content/en.mjs';
+import ru from './src/content/ru.mjs';
+import { mark, markBox, word, wordBox } from './src/logo.mjs';
+
+const langs = [tr, en, ru];
+const SERVICES = ['fairs', 'consulting', 'company', 'cert', 'znak', 'warehouse', 'invest'];
+const out = 'dist';
+const hash = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
+const cssV = hash('src/assets/site.css'), jsV = hash('src/assets/site.js');
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const path = (L, k) => (L.lang === 'tr' ? '/' : `/${L.lang}/`) + (L.pages[k].slug ? L.pages[k].slug + '/' : '');
+const abs = (p) => cfg.url + p;
+const rich = (L, s) => esc(s).replace(/\[\[(\w+)\|(.+?)\]\]/g, (_, k, t) => `<a href="${path(L, k)}">${t}</a>`);
+const plain = (s) => s.replace(/\[\[\w+\|(.+?)\]\]/g, '$1');
+const wa = (t) => `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(t)}`;
+const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+
+const logo = (cls = '') => `<svg class="lg-mark ${cls}" viewBox="${markBox}" aria-hidden="true"><path fill="currentColor" d="${mark}"/></svg>`;
+const wordmark = `<svg class="lg-word" viewBox="${wordBox}" aria-hidden="true"><use href="/assets/wordmark.svg#w"/></svg>`;
+
+// Decorative Data Matrix-style pattern: solid left/bottom edge, alternating top/right edge.
+function matrix(n = 22) {
+  let s = 7, d = '';
+  const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const r = rnd();
+    const on = x === 0 || y === n - 1 ? true : y === 0 ? x % 2 === 0 : x === n - 1 ? y % 2 === 1 : r > 0.5;
+    if (on) d += `M${x} ${y}h1v1h-1z`;
+  }
+  return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
+}
+
+const table = (L, head, rows, cls = '') => `<div class="tbl ${cls}"><table><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${c}</th>` : `<td data-l="${esc(head[i])}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const steps = (L, items) => `<ol class="steps">${items.map(([t, p]) => `<li><h3>${esc(t)}</h3><p>${rich(L, p)}</p></li>`).join('')}</ol>`;
+const defs = (L, items) => `<div class="defs">${items.map(([t, p]) => `<div><h3>${esc(t)}</h3><p>${rich(L, p)}</p></div>`).join('')}</div>`;
+const paras = (L, ps) => ps.map((p) => `<p>${rich(L, p)}</p>`).join('');
+const block = (h, body, cls = '', intro = '') => `<section class="sec ${cls}"><div class="wrap split"><div class="sec-h"><h2>${esc(h)}</h2>${intro ? `<p>${intro}</p>` : ''}</div><div class="sec-b">${body}</div></div></section>`;
+
+function section(L, s) {
+  const intro = s.type !== 'text' && s.type !== 'znak' && s.p ? rich(L, s.p) : '';
+  if (s.type === 'text') return block(s.h, `<div class="prose">${paras(L, s.p)}</div>`);
+  if (s.type === 'list') return block(s.h, defs(L, s.items), '', intro);
+  if (s.type === 'steps') return block(s.h, steps(L, s.items), 'tint', intro);
+  if (s.type === 'table') return block(s.h, table(L, s.head, s.rows.map((r) => r.map(esc))), '', intro);
+  if (s.type === 'znak') return block(s.h, `<div class="znak"><figure>${matrix()}<figcaption>${esc(s.caption)}</figcaption></figure><div class="prose">${paras(L, s.p)}</div></div>`);
+  throw new Error('unknown section type ' + s.type);
+}
+const faqBlock = (L, faq) => faq.length ? block(L.ui.faq, `<div class="faq">${faq.map(([q, a]) => `<details open><summary><h3>${esc(q)}</h3></summary><p>${rich(L, a)}</p></details>`).join('')}</div>`, 'faq-sec') : '';
+
+const serviceRows = (L, keys) => `<ul class="index">${keys.map((k) => { const p = L.pages[k]; return `<li><a href="${path(L, k)}"><span class="ix-t">${esc(p.short)}</span><span class="ix-d">${esc(p.blurb)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>`; }).join('')}</ul>`;
+
+const cta = (L) => `<section class="cta"><div class="wrap"><div><h2>${esc(L.ui.ctaH)}</h2><p>${esc(L.ui.ctaP)}</p></div><div class="btns"><a class="btn gold" href="${wa(L.ui.waText)}" rel="noopener">${esc(L.ui.whatsapp)}</a><a class="btn line" href="${path(L, 'contact')}">${esc(L.ui.quote)}</a></div></div></section>`;
+
+function home(L) {
+  const p = L.pages.home;
+  return `<section class="hero"><div class="wrap"><div class="hero-t"><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="btns"><a class="btn gold" href="${path(L, 'contact')}">${esc(L.ui.quote)}</a><a class="btn line" href="${wa(L.ui.waText)}" rel="noopener">${esc(L.ui.whatsapp)}</a></div></div></div><svg class="hero-m" viewBox="${markBox}" aria-hidden="true"><path pathLength="1" d="${mark}"/></svg></section>
+<section class="sec"><div class="wrap"><div class="head"><h2>${esc(p.phasesH)}</h2><p>${esc(p.phasesP)}</p></div><div class="phases">${p.phases.map(([t, items]) => `<div><h3>${esc(t)}</h3><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div><a class="more" href="${path(L, 'fairs')}">${esc(p.phasesLink)}</a></div></section>
+<section class="sec tint"><div class="wrap"><div class="head"><h2>${esc(p.pathH)}</h2><p>${esc(p.pathP)}</p></div>${table(L, p.pathHead, p.paths.map(([a, b, c, k]) => [esc(a), `<a href="${path(L, k)}">${esc(b)}</a>`, esc(c)]), 'paths')}</div></section>
+<section class="sec"><div class="wrap split"><div class="sec-h"><h2>${esc(p.servicesH)}</h2></div><div class="sec-b">${serviceRows(L, SERVICES)}</div></div></section>
+<section class="sec navy"><div class="wrap two"><div><h2>${esc(p.trH)}</h2>${paras(L, p.trP)}</div><div><h2 class="sm">${esc(p.stepsH)}</h2>${steps(L, p.steps)}</div></div></section>
+${faqBlock(L, p.faq)}${cta(L)}`;
+}
+
+const contactFacts = (L) => { const u = L.ui; return `<dl class="facts"><div><dt>${esc(u.trLine)}</dt><dd><a href="tel:${cfg.phones.tr[0]}">${cfg.phones.tr[1]}</a></dd></div><div><dt>${esc(u.ruLine)}</dt><dd><a href="tel:${cfg.phones.ru[0]}">${cfg.phones.ru[1]}</a></dd></div><div><dt>${esc(u.email)}</dt><dd>${cfg.emails.map((e) => `<a href="mailto:${e}">${e}</a>`).join('<br>')}</dd></div><div><dt>${esc(u.office)}</dt><dd>${u.address.map(esc).join('<br>')}<br><a href="${cfg.map}" rel="noopener">${esc(u.map)}</a></dd></div><div><dt>${esc(u.hours)}</dt><dd>${esc(u.hoursText)}</dd></div></dl>`; };
+
+function contact(L) {
+  const f = L.form;
+  return `<section class="sec"><div class="wrap two contact"><div><h2>${esc(f.h)}</h2><form id="lead" data-wa="${cfg.whatsapp}" data-mail="${cfg.emails.join(',')}" data-intro="${esc(f.intro)}" data-required="${esc(f.required)}" novalidate>
+<label>${esc(f.name)}<input name="name" autocomplete="name" required data-l="${esc(f.name)}"></label>
+<label>${esc(f.company)}<input name="company" autocomplete="organization" data-l="${esc(f.company)}"></label>
+<label>${esc(f.contact)}<input name="contact" data-l="${esc(f.contact)}"></label>
+<label>${esc(f.topic)}<select name="topic" data-l="${esc(f.topic)}">${f.topics.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label>
+<label class="full">${esc(f.message)}<textarea name="message" rows="5" required data-l="${esc(f.message)}"></textarea></label>
+<p class="err full" role="alert" hidden></p>
+<div class="btns full"><button class="btn gold" name="via" value="wa">${esc(f.wa)}</button><button class="btn dark" name="via" value="mail">${esc(f.mail)}</button></div>
+<p class="note full">${esc(f.note)}</p></form></div><div>${contactFacts(L)}</div></div></section>`;
+}
+
+function schema(L, k) {
+  const p = L.pages[k], url = abs(path(L, k)), org = cfg.url + '/#organization';
+  const g = [
+    { '@type': 'ProfessionalService', '@id': org, name: cfg.brand, alternateName: 'Coşkun Partners', url: cfg.url + '/', logo: abs('/assets/logo.png'), image: abs(`/assets/og-${L.lang}.png`), description: L.pages.home.desc,
+      email: cfg.emails[0], telephone: [cfg.phones.ru[0], cfg.phones.tr[0]], address: { '@type': 'PostalAddress', streetAddress: L.ui.address.slice(0, 2).join(', '), addressLocality: L.lang === 'tr' ? 'Moskova' : L.lang === 'ru' ? 'Москва' : 'Moscow', addressCountry: 'RU' },
+      hasMap: cfg.map, openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
+      areaServed: [{ '@type': 'Country', name: 'Russia' }, { '@type': 'Country', name: 'Türkiye' }], knowsLanguage: ['tr', 'ru', 'en'], knowsAbout: SERVICES.map((s) => L.pages[s].short) },
+    { '@type': 'WebSite', '@id': cfg.url + '/#website', url: cfg.url + '/', name: cfg.brand, publisher: { '@id': org }, inLanguage: ['tr', 'en', 'ru'] },
+    { '@type': k === 'about' ? 'AboutPage' : k === 'contact' ? 'ContactPage' : 'WebPage', '@id': url + '#webpage', url, name: p.title, description: p.desc, inLanguage: L.lang, isPartOf: { '@id': cfg.url + '/#website' }, about: { '@id': org } },
+  ];
+  if (k !== 'home') g.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: L.ui.home, item: abs(path(L, 'home')) }, { '@type': 'ListItem', position: 2, name: p.nav, item: url }] });
+  if (SERVICES.includes(k)) g.push({ '@type': 'Service', '@id': url + '#service', name: p.short, serviceType: p.short, description: p.lead, url, provider: { '@id': org }, areaServed: { '@type': 'Country', name: 'Russia' } });
+  if (p.faq?.length) g.push({ '@type': 'FAQPage', '@id': url + '#faq', inLanguage: L.lang, mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
+  return ld({ '@context': 'https://schema.org', '@graph': g });
+}
+
+const langNav = (L, k) => `<div class="langs" role="group" aria-label="${esc(L.ui.langLabel)}">${langs.map((M) => `<a href="${path(M, k)}" hreflang="${M.lang}" lang="${M.lang}" title="${M.name}"${M === L ? ' aria-current="true"' : ''}>${M.code}</a>`).join('')}</div>`;
+
+function layout(L, k, body, { noindex } = {}) {
+  const p = L.pages[k], u = L.ui, url = abs(path(L, k));
+  const cur = (x) => (x === k && !noindex ? ' aria-current="page"' : '');
+  const sub = SERVICES.slice(1);
+  const link = (x, t = L.pages[x].nav) => `<a href="${path(L, x)}"${cur(x)}>${esc(t)}</a>`;
+  const fonts = (L.lang === 'ru' ? ['cyrillic'] : ['latin']).flatMap((s) => ['geologica', 'golos-text'].map((f) => `<link rel="preload" href="/assets/fonts/${f}-${s}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`)).join('');
+  const title = noindex ? `${u.notFoundT} | ${cfg.brand}` : p.title;
+  return `<!doctype html>
+<html lang="${L.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+${noindex ? '<meta name="robots" content="noindex">' : `<meta name="description" content="${esc(p.desc)}"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="${url}">
+${langs.map((M) => `<link rel="alternate" hreflang="${M.lang}" href="${abs(path(M, k))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${abs(path(tr, k))}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${cfg.brand}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${L.locale}">${langs.filter((M) => M !== L).map((M) => `<meta property="og:locale:alternate" content="${M.locale}">`).join('')}<meta property="og:image" content="${abs(`/assets/og-${L.lang}.png`)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+${schema(L, k)}`}
+<meta name="theme-color" content="#0d1f36"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+${fonts}<link rel="stylesheet" href="/assets/site.css?v=${cssV}"><script src="/assets/site.js?v=${jsV}" defer></script></head>
+<body><a class="skip" href="#main">${esc(u.skip)}</a>
+<header class="top"><div class="wrap"><a class="brand" href="${path(L, 'home')}" aria-label="${cfg.brand}">${logo()}${wordmark}</a>
+<nav class="desk" aria-label="${esc(u.menu)}">${link('fairs')}<details class="drop"><summary>${esc(u.services)}</summary><div>${sub.map((x) => link(x, L.pages[x].short)).join('')}</div></details>${link('about')}${link('contact')}</nav>
+${langNav(L, k)}<a class="btn gold small" href="${path(L, 'contact')}">${esc(u.quote)}</a>
+<details class="mob"><summary>${esc(u.menu)}</summary><nav aria-label="${esc(u.menu)}">${SERVICES.map((x) => link(x, L.pages[x].short)).join('')}${link('about')}${link('contact')}</nav></details></div></header>
+<main id="main">${body}</main>
+<footer><div class="wrap"><div class="f-brand"><a class="brand" href="${path(L, 'home')}" aria-label="${cfg.brand}">${logo()}${wordmark}</a><p>${esc(u.footer)}</p></div>
+<nav aria-label="${esc(u.services)}"><h2>${esc(u.services)}</h2>${SERVICES.map((x) => link(x, L.pages[x].short)).join('')}</nav>
+<div><h2>${esc(L.pages.contact.nav)}</h2><a href="tel:${cfg.phones.tr[0]}">${cfg.phones.tr[1]}</a><a href="tel:${cfg.phones.ru[0]}">${cfg.phones.ru[1]}</a>${cfg.emails.map((e) => `<a href="mailto:${e}">${e}</a>`).join('')}</div>
+<div><h2>${esc(u.office)}</h2><address>${u.address.map(esc).join('<br>')}</address><a href="${cfg.map}" rel="noopener">${esc(u.map)}</a></div>
+<p class="legal">© ${new Date().getFullYear()} ${cfg.brand}. ${esc(u.rights)} <a href="${path(L, 'privacy')}">${esc(L.pages.privacy.nav)}</a></p></div></footer>
+</body></html>`;
+}
+
+function inner(L, k) {
+  const p = L.pages[k];
+  const act = SERVICES.includes(k) ? `<div class="btns"><a class="btn gold" href="${path(L, 'contact')}">${esc(L.ui.quote)}</a><a class="btn line" href="${wa(L.ui.waText)}" rel="noopener">${esc(L.ui.whatsapp)}</a></div>` : '';
+  return `<section class="page-h"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="${path(L, 'home')}">${esc(L.ui.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.nav)}</span></nav><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>${act}</div>${logo('ph-m')}</section>
+${k === 'contact' ? contact(L) : p.sections.map((s) => section(L, s)).join('\n')}${faqBlock(L, p.faq)}${p.related ? block(L.ui.related, serviceRows(L, p.related), 'rel') : ''}${k === 'contact' || k === 'privacy' ? '' : cta(L)}`;
+}
+
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out + '/assets', { recursive: true });
+cpSync('src/assets', out + '/assets', { recursive: true });
+writeFileSync(out + '/assets/wordmark.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${wordBox}"><path id="w" fill="currentColor" d="${word}"/></svg>`);
+if (existsSync('src/static')) cpSync('src/static', out, { recursive: true });
+
+const keys = Object.keys(tr.pages);
+for (const L of langs) for (const k of keys) {
+  const dir = out + path(L, k);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(dir + 'index.html', layout(L, k, k === 'home' ? home(L) : inner(L, k)));
+}
+writeFileSync(out + '/404.html', layout(tr, 'home', `<section class="page-h"><div class="wrap">${langs.map((L) => `<div class="nf" lang="${L.lang}">${L === tr ? `<h1>${esc(L.ui.notFoundT)}</h1>` : `<h2>${esc(L.ui.notFoundT)}</h2>`}<p>${esc(L.ui.notFoundP)} <a href="${path(L, 'home')}">${esc(L.ui.backHome)}</a></p></div>`).join('')}</div></section>`, { noindex: true }));
+
+writeFileSync(out + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${langs.flatMap((L) => keys.map((k) => `<url><loc>${abs(path(L, k))}</loc>${langs.map((M) => `<xhtml:link rel="alternate" hreflang="${M.lang}" href="${abs(path(M, k))}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(path(tr, k))}"/></url>`)).join('\n')}\n</urlset>\n`);
+writeFileSync(out + '/robots.txt', `# Search engines and AI assistants are welcome.\nUser-agent: *\nAllow: /\n\nSitemap: ${cfg.url}/sitemap.xml\n`);
+writeFileSync(out + '/llms.txt', `# ${cfg.brand}\n\n> ${en.pages.home.lead}\n\n- Office: ${en.ui.address.join(', ')}\n- Phone: ${cfg.phones.ru[1]} (Russia), ${cfg.phones.tr[1]} (Turkey, WhatsApp)\n- Email: ${cfg.emails.join(', ')}\n- Languages: Turkish, English, Russian\n\n${langs.map((L) => `## ${L.name}\n\n${keys.filter((k) => k !== 'privacy').map((k) => `- [${L.pages[k].h1}](${abs(path(L, k))}): ${L.pages[k].desc}`).join('\n')}`).join('\n\n')}\n\n## Questions and answers\n\n${keys.flatMap((k) => en.pages[k].faq ?? []).map(([q, a]) => `### ${q}\n\n${plain(a)}`).join('\n\n')}\n`);
+console.log(`Built ${langs.length * keys.length} pages into ${out}/`);

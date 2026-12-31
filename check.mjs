@@ -1,0 +1,27 @@
+// Post-build checks: links resolve, metadata is unique and complete, languages stay in step.
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import cfg from './site.config.mjs';
+import tr from './src/content/tr.mjs';
+import en from './src/content/en.mjs';
+import ru from './src/content/ru.mjs';
+const errors = [], seen = { title: new Map(), desc: new Map() };
+const files = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html'));
+for (const f of files) {
+  const h = readFileSync('dist/' + f, 'utf8');
+  const fail = (m) => errors.push(`${f}: ${m}`);
+  if ((h.match(/<h1[ >]/g) || []).length !== 1) fail('needs exactly one h1');
+  for (const [, u] of h.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) if (!existsSync('dist' + u + (u.endsWith('/') ? 'index.html' : ''))) fail('broken link ' + u);
+  if (/\[\[|undefined|NaN/.test(h)) fail('unrendered text');
+  if (f === '404.html') continue;
+  const title = h.match(/<title>(.*?)<\/title>/)[1], desc = h.match(/name="description" content="(.*?)"/)[1];
+  if (title.length > 68) fail(`title ${title.length} chars`);
+  if (desc.length > 175 || desc.length < 70) fail(`description ${desc.length} chars`);
+  for (const [k, v] of [['title', title], ['desc', desc]]) { if (seen[k].has(v)) fail(`duplicate ${k} with ${seen[k].get(v)}`); seen[k].set(v, f); }
+  if ((h.match(/rel="alternate" hreflang=/g) || []).length !== 4) fail('hreflang set incomplete');
+  for (const [, a] of h.matchAll(/hreflang="[^"]+" href="(https?:[^"]+)"/g)) if (!existsSync('dist' + a.replace(cfg.url, '') + 'index.html')) fail('hreflang target missing ' + a);
+  JSON.parse(h.match(/ld\+json">(.*?)<\/script>/s)[1]);
+}
+const shape = (L) => Object.fromEntries(Object.entries(L.pages).map(([k, p]) => [k, (p.sections || []).map((s) => s.type + (s.items || s.rows || s.p).length).join()]));
+for (const L of [en, ru]) for (const [k, v] of Object.entries(shape(tr))) if (shape(L)[k] !== v) errors.push(`${L.lang}/${k}: sections differ from tr`);
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+console.log(`${files.length} pages checked, no problems.`);
