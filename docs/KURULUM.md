@@ -1,0 +1,54 @@
+# Global Trading kurulumu
+
+Veritabanı bağlanana kadar teklif formu kayıt yapmaz; ziyaretçiye bunu açıkça söyler ve WhatsApp / e-posta seçeneği sunar.
+
+## 1. Veritabanı (zorunlu)
+1. Vercel'de `coskunpartners` projesini açın.
+2. **Storage → Create Database → Neon (Postgres)** seçin. Bölge olarak Frankfurt önerilir.
+3. Projeye bağlayın. Vercel `DATABASE_URL` değişkenini kendisi ekler.
+
+## 2. Ortam değişkenleri
+**Settings → Environment Variables** bölümüne ekleyin:
+
+| Ad | Ne işe yarar? | Zorunlu mu? |
+|---|---|---|
+| `DATABASE_URL` | Veritabanı bağlantısı (1. adımda otomatik gelir) | Evet |
+| `ADMIN_SETUP_TOKEN` | İlk yöneticiyi oluşturmak için en az 16 karakterlik gizli kod | Evet |
+| `RESEND_API_KEY` | E-posta gönderimi | Bildirim için |
+| `MAIL_FROM` | Gönderen, örn. `Coskun Partners <trade@coskunpartners.com.tr>` (alan adı Resend'de doğrulanmalı) | Bildirim için |
+| `MAIL_TO` | Yeni taleplerin gideceği adresler, virgülle | Bildirim için |
+| `DEPLOY_HOOK_URL` | Paneldeki "Siteyi güncelle" düğmesi (Settings → Git → Deploy Hooks) | Önerilir |
+
+## 3. Yeniden yayınlama
+**Deployments → Redeploy**. Tablolar ve 57 ürün kaydı otomatik oluşur; mevcut kayıtların üzerine yazılmaz.
+
+## 4. İlk yönetici
+1. `/admin/#kurulum` adresini açın.
+2. Kurulum kodunu, adınızı, e-postanızı ve en az 12 karakterlik şifreyi girin.
+3. Sonra `ADMIN_SETUP_TOKEN` değişkenini silebilirsiniz.
+
+## Roller
+| Rol | Yapabildikleri |
+|---|---|
+| Yönetici | Her şey, kullanıcı yönetimi, kişisel veri silme |
+| Ticaret sorumlusu | Fırsat, üretici ve ürün bilgisi, kur |
+| Uygunluk sorumlusu | Uygunluk onayı, üretici doğrulama, ürün yayını |
+| İzleyici | Yalnızca görüntüleme |
+
+## Sistemin zorladığı kurallar
+- 15 uygunluk kontrolü onaylanmadan fırsat "Teklif hazırlığı" aşamasına geçmez. Onay için kanıt yazılması gerekir.
+- Alıcı, tedarikçi, ürün veya varış ülkesi değişirse onaylar sıfırlanır.
+- "Sözleşme" ve sonrası için tedarikçinin yazılı yetkisi kayıtlı olmalıdır.
+- Kilitli ürünler (metal alt ürünleri, endüstriyel, medikal, petrol sahası) uygunluk rolü kilidi açmadan yayınlanamaz.
+- "Doğrulanmış" ürün için yetkili tedarikçi gerekir.
+- Farklı para birimleri kur girilmeden toplanmaz; kurun kaynağı ve tarihi saklanır.
+
+## Yeni dil eklemek
+1. `src/content/xx.mjs` dosyasını oluşturun (Arapça için `dir: 'rtl'`).
+2. `src/gt/text.mjs` ve `src/gt/catalog.mjs` içine aynı dil anahtarını ekleyin.
+3. `build.mjs` içindeki `langs` listesine ekleyin. Adresler, hreflang ve sitemap kendiliğinden oluşur.
+
+## Kapsam dışında kalanlar
+- Yaptırım taraması otomatik değildir; panelde elle kaydedilir.
+- GA4 / GTM kodu yoktur. Olaylar `dataLayer`'a yazılır; kimlik verilince ve çerez onayı eklenince bağlanır.
+- Rusya'daki kişilerin verisi için 152-FZ, Türkiye için KVKK değerlendirmesi hukukçuyla yapılmalıdır.

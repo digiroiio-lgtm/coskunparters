@@ -281,9 +281,10 @@ export default {
     privacy: {
       slug: 'gizlilik', nav: 'Gizlilik', title: 'Gizlilik Bilgilendirmesi | Coskun Partners',
       desc: 'Coskun Partners web sitesinde kişisel verilerin ve çerezlerin nasıl ele alındığına dair kısa bilgilendirme.',
-      h1: 'Gizlilik bilgilendirmesi', lead: 'Bu web sitesi analiz veya reklam çerezi kullanmaz ve talep formuna yazdıklarınızı kaydetmez.',
+      h1: 'Gizlilik bilgilendirmesi', lead: 'Bu web sitesi analiz veya reklam çerezi kullanmaz. İletişim formu kayıt tutmaz; Global Trading teklif ve tedarikçi formları ise gönderdiğiniz bilgileri kaydeder.',
       sections: [
         { h: 'Talep formu', type: 'text', p: ['Forma yazdığınız bilgiler tarayıcınızda kalır. Gönder butonuna bastığınızda WhatsApp veya e-posta uygulamanız hazır mesajla açılır. Mesajı gönderirseniz bilgileriniz bize o uygulama üzerinden ulaşır ve yalnızca talebinizi yanıtlamak için kullanılır.'] },
+        { h: 'Global Trading formları', type: 'text', p: ['Teklif ve tedarikçi formunu gönderdiğinizde adınız, firmanız, iletişim bilgileriniz, talebiniz ve eklediğiniz dosya güvenli veri tabanımıza kaydedilir. Bu bilgileri talebinizi yanıtlamak, tedariki araştırmak ve uygunluk kontrolü yapmak için kullanırız. Bilgilerinizi izniniz olmadan üreticilere iletmeyiz.', 'Talebe eklediğiniz ürünler, form açılana kadar yalnızca tarayıcınızda tutulur. Siteye hangi kampanyadan geldiğiniz, gönderdiğiniz taleple birlikte kaydedilir.'] },
         { h: 'Sunucu kayıtları', type: 'text', p: ['Barındırma hizmeti güvenlik amacıyla IP adresi ve ziyaret zamanı gibi teknik kayıtlar tutabilir.'] },
         { h: 'Haklarınız', type: 'text', p: ['Bize ilettiğiniz bilgilerin silinmesini veya düzeltilmesini istemek için bora@coskunpartners.com.tr adresine yazabilirsiniz.'] },
       ], faq: [],

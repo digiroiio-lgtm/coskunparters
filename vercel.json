@@ -1,11 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "echo skip",
-  "buildCommand": "node build.mjs && node check.mjs",
+  "installCommand": "npm ci --no-audit --no-fund",
+  "buildCommand": "node scripts/migrate.mjs && node build.mjs && node check.mjs",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "functions": { "api/index.mjs": { "maxDuration": 30 } },
+  "rewrites": [{ "source": "/api/:p*", "destination": "/api/index" }],
   "redirects": [
+    { "source": "/global-trading/:p*", "destination": "/en/global-trading/:p*", "permanent": false },
+    { "source": "/tr/:p*", "destination": "/:p*", "permanent": true },
     { "source": "/hello-world/", "destination": "/", "permanent": true },
     { "source": "/hello-world-2/", "destination": "/", "permanent": true },
     { "source": "/feed/", "destination": "/", "permanent": true },

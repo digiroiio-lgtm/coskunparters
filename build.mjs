@@ -6,12 +6,14 @@ import tr from './src/content/tr.mjs';
 import en from './src/content/en.mjs';
 import ru from './src/content/ru.mjs';
 import { mark, markBox, word, wordBox } from './src/logo.mjs';
+import { globalTrading } from './src/gt/render.mjs';
+import { publishedState } from './server/catalog-state.mjs';
 
 const langs = [tr, en, ru];
 const SERVICES = ['fairs', 'consulting', 'company', 'cert', 'znak', 'warehouse', 'invest'];
 const out = 'dist';
 const hash = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
-const cssV = hash('src/assets/site.css'), jsV = hash('src/assets/site.js');
+const cssV = hash('src/assets/site.css'), jsV = hash('src/assets/site.js'), gcssV = hash('src/assets/gt.css'), gjsV = hash('src/assets/gt.js');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const path = (L, k) => (L.lang === 'tr' ? '/' : `/${L.lang}/`) + (L.pages[k].slug ? L.pages[k].slug + '/' : '');
@@ -19,6 +21,7 @@ const abs = (p) => cfg.url + p;
 const rich = (L, s) => esc(s).replace(/\[\[(\w+)\|(.+?)\]\]/g, (_, k, t) => `<a href="${path(L, k)}">${t}</a>`);
 const plain = (s) => s.replace(/\[\[\w+\|(.+?)\]\]/g, '$1');
 const wa = (t) => `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(t)}`;
+const GT = globalTrading({ langs, cfg, esc, home: (L) => path(L, 'home'), mainPath: path, wa, overrides: await publishedState() });
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
 const logo = (cls = '') => `<svg class="lg-mark ${cls}" viewBox="${markBox}" aria-hidden="true"><path fill="currentColor" d="${mark}"/></svg>`;
@@ -63,6 +66,7 @@ function home(L) {
 <section class="sec"><div class="wrap"><div class="head"><h2>${esc(p.phasesH)}</h2><p>${esc(p.phasesP)}</p></div><div class="phases">${p.phases.map(([t, items]) => `<div><h3>${esc(t)}</h3><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div><a class="more" href="${path(L, 'fairs')}">${esc(p.phasesLink)}</a></div></section>
 <section class="sec tint"><div class="wrap"><div class="head"><h2>${esc(p.pathH)}</h2><p>${esc(p.pathP)}</p></div>${table(L, p.pathHead, p.paths.map(([a, b, c, k]) => [esc(a), `<a href="${path(L, k)}">${esc(b)}</a>`, esc(c)]), 'paths')}</div></section>
 <section class="sec"><div class="wrap split"><div class="sec-h"><h2>${esc(p.servicesH)}</h2></div><div class="sec-b">${serviceRows(L, SERVICES)}</div></div></section>
+${GT.homeBlock(L)}
 <section class="sec navy"><div class="wrap two"><div><h2>${esc(p.trH)}</h2>${paras(L, p.trP)}</div><div><h2 class="sm">${esc(p.stepsH)}</h2>${steps(L, p.steps)}</div></div></section>
 ${faqBlock(L, p.faq)}${cta(L)}`;
 }
@@ -98,37 +102,40 @@ function schema(L, k) {
   return ld({ '@context': 'https://schema.org', '@graph': g });
 }
 
-const langNav = (L, k) => `<div class="langs" role="group" aria-label="${esc(L.ui.langLabel)}">${langs.map((M) => `<a href="${path(M, k)}" hreflang="${M.lang}" lang="${M.lang}" title="${M.name}"${M === L ? ' aria-current="true"' : ''}>${M.code}</a>`).join('')}</div>`;
+const langNav = (L, pathOf) => `<div class="langs" role="group" aria-label="${esc(L.ui.langLabel)}">${langs.map((M) => `<a href="${pathOf(M)}" hreflang="${M.lang}" lang="${M.lang}" title="${M.name}"${M === L ? ' aria-current="true"' : ''}>${M.code}</a>`).join('')}</div>`;
 
-function layout(L, k, body, { noindex } = {}) {
-  const p = L.pages[k], u = L.ui, url = abs(path(L, k));
-  const cur = (x) => (x === k && !noindex ? ' aria-current="page"' : '');
+function layout(L, k, body, { noindex, gt } = {}) {
+  const pathOf = gt ? (M) => GT.url(M, gt) : (M) => path(M, k);
+  const [gTitle, gDesc, gRobots] = gt ? GT.meta(L, gt) : [];
+  const p = gt ? { title: gTitle, desc: gDesc } : L.pages[k], u = L.ui, url = abs(pathOf(L));
+  const robots = gRobots === 'noindex' ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1';
+  const cur = (x) => (x === k && !noindex && !gt ? ' aria-current="page"' : '');
   const sub = SERVICES.slice(1);
   const link = (x, t = L.pages[x].nav) => `<a href="${path(L, x)}"${cur(x)}>${esc(t)}</a>`;
   const fonts = (L.lang === 'ru' ? ['cyrillic'] : ['latin']).flatMap((s) => ['geologica', 'golos-text'].map((f) => `<link rel="preload" href="/assets/fonts/${f}-${s}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`)).join('');
   const title = noindex ? `${u.notFoundT} | ${cfg.brand}` : p.title;
   return `<!doctype html>
-<html lang="${L.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="${L.lang}" dir="${L.dir ?? 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
-${noindex ? '<meta name="robots" content="noindex">' : `<meta name="description" content="${esc(p.desc)}"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+${noindex ? '<meta name="robots" content="noindex">' : `<meta name="description" content="${esc(p.desc)}"><meta name="robots" content="${robots}">
 <link rel="canonical" href="${url}">
-${langs.map((M) => `<link rel="alternate" hreflang="${M.lang}" href="${abs(path(M, k))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${abs(path(tr, k))}">
+${langs.map((M) => `<link rel="alternate" hreflang="${M.lang}" href="${abs(pathOf(M))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${abs(pathOf(tr))}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${cfg.brand}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${L.locale}">${langs.filter((M) => M !== L).map((M) => `<meta property="og:locale:alternate" content="${M.locale}">`).join('')}<meta property="og:image" content="${abs(`/assets/og-${L.lang}.png`)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-${schema(L, k)}`}
+${gt ? ld(GT.schema(L, gt, abs)) : schema(L, k)}`}
 <meta name="theme-color" content="#0d1f36"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${fonts}<link rel="stylesheet" href="/assets/site.css?v=${cssV}"><script src="/assets/site.js?v=${jsV}" defer></script></head>
-<body><a class="skip" href="#main">${esc(u.skip)}</a>
+${fonts}<link rel="stylesheet" href="/assets/site.css?v=${cssV}">${gt || k === 'home' ? `<link rel="stylesheet" href="/assets/gt.css?v=${gcssV}">` : ''}${gt ? `<script src="/assets/gt.js?v=${gjsV}" defer></script>` : ''}<script src="/assets/site.js?v=${jsV}" defer></script></head>
+<body${gt ? ' class="gt"' : ''}><a class="skip" href="#main">${esc(u.skip)}</a>
 <header class="top"><div class="wrap"><a class="brand" href="${path(L, 'home')}" aria-label="${cfg.brand}">${logo()}${wordmark}</a>
-<nav class="desk" aria-label="${esc(u.menu)}">${link('fairs')}<details class="drop"><summary>${esc(u.services)}</summary><div>${sub.map((x) => link(x, L.pages[x].short)).join('')}</div></details>${link('about')}${link('contact')}</nav>
-${langNav(L, k)}<a class="btn gold small" href="${path(L, 'contact')}">${esc(u.quote)}</a>
-<details class="mob"><summary>${esc(u.menu)}</summary><nav aria-label="${esc(u.menu)}">${SERVICES.map((x) => link(x, L.pages[x].short)).join('')}${link('about')}${link('contact')}</nav></details></div></header>
+<nav class="desk" aria-label="${esc(u.menu)}">${link('fairs')}<details class="drop"><summary>${esc(u.services)}</summary><div>${sub.map((x) => link(x, L.pages[x].short)).join('')}</div></details>${GT.mega(L)}${link('about')}${link('contact')}</nav>
+${langNav(L, pathOf)}<a class="btn gold small" href="${path(L, 'contact')}">${esc(u.quote)}</a>
+<details class="mob"><summary>${esc(u.menu)}</summary><nav aria-label="${esc(u.menu)}">${SERVICES.map((x) => link(x, L.pages[x].short)).join('')}${GT.mega(L, true)}${link('about')}${link('contact')}</nav></details></div></header>
 <main id="main">${body}</main>
 <footer><div class="wrap"><div class="f-brand"><a class="brand" href="${path(L, 'home')}" aria-label="${cfg.brand}">${logo()}${wordmark}</a><p>${esc(u.footer)}</p></div>
-<nav aria-label="${esc(u.services)}"><h2>${esc(u.services)}</h2>${SERVICES.map((x) => link(x, L.pages[x].short)).join('')}</nav>
+<nav aria-label="${esc(u.services)}"><h2>${esc(u.services)}</h2>${SERVICES.map((x) => link(x, L.pages[x].short)).join('')}<a href="${GT.url(L, 'hub')}">Global Trading</a></nav>
 <div><h2>${esc(L.pages.contact.nav)}</h2><a href="tel:${cfg.phones.tr[0]}">${cfg.phones.tr[1]}</a><a href="tel:${cfg.phones.ru[0]}">${cfg.phones.ru[1]}</a>${cfg.emails.map((e) => `<a href="mailto:${e}">${e}</a>`).join('')}</div>
 <div><h2>${esc(u.office)}</h2><address>${u.address.map(esc).join('<br>')}</address><a href="${cfg.map}" rel="noopener">${esc(u.map)}</a></div>
 <p class="legal">© ${new Date().getFullYear()} ${cfg.brand}. ${esc(u.rights)} <a href="${path(L, 'privacy')}">${esc(L.pages.privacy.nav)}</a></p></div></footer>
-${k === 'contact' ? '' : `<div class="quick"><a href="tel:${cfg.phones[L.lang === 'tr' ? 'tr' : 'ru'][0]}">${esc(u.call)}</a><a href="${wa(u.waText)}" rel="noopener">WhatsApp</a></div>`}
+${k === 'contact' || gt === 'rfq' || gt === 'supplier' ? '' : `<div class="quick"><a href="tel:${cfg.phones[L.lang === 'tr' ? 'tr' : 'ru'][0]}">${esc(u.call)}</a><a href="${wa(u.waText)}" rel="noopener">WhatsApp</a></div>`}
 </body></html>`;
 }
 
@@ -151,9 +158,28 @@ for (const L of langs) for (const k of keys) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(dir + 'index.html', layout(L, k, k === 'home' ? home(L) : inner(L, k)));
 }
+for (const L of langs) for (const key of GT.keys) {
+  const dir = out + GT.url(L, key);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(dir + 'index.html', layout(L, 'home', GT.render(L, key), { gt: key }));
+}
 writeFileSync(out + '/404.html', layout(tr, 'home', `<section class="page-h"><div class="wrap">${langs.map((L) => `<div class="nf" lang="${L.lang}">${L === tr ? `<h1>${esc(L.ui.notFoundT)}</h1>` : `<h2>${esc(L.ui.notFoundT)}</h2>`}<p>${esc(L.ui.notFoundP)} <a href="${path(L, 'home')}">${esc(L.ui.backHome)}</a></p></div>`).join('')}</div></section>`, { noindex: true }));
 
-writeFileSync(out + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${langs.flatMap((L) => keys.map((k) => `<url><loc>${abs(path(L, k))}</loc>${langs.map((M) => `<xhtml:link rel="alternate" hreflang="${M.lang}" href="${abs(path(M, k))}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(path(tr, k))}"/></url>`)).join('\n')}\n</urlset>\n`);
-writeFileSync(out + '/robots.txt', `# Search engines and AI assistants are welcome.\nUser-agent: *\nAllow: /\n\nSitemap: ${cfg.url}/sitemap.xml\n`);
-writeFileSync(out + '/llms.txt', `# ${cfg.brand}\n\n> ${en.pages.home.lead}\n\n- Office: ${en.ui.address.join(', ')}\n- Phone: ${cfg.phones.ru[1]} (Russia), ${cfg.phones.tr[1]} (Turkey, WhatsApp)\n- Email: ${cfg.emails.join(', ')}\n- Languages: Turkish, English, Russian\n\n${langs.map((L) => `## ${L.name}\n\n${keys.filter((k) => k !== 'privacy').map((k) => `- [${L.pages[k].h1}](${abs(path(L, k))}): ${L.pages[k].desc}`).join('\n')}`).join('\n\n')}\n\n## Questions and answers\n\n${keys.flatMap((k) => en.pages[k].faq ?? []).map(([q, a]) => `### ${q}\n\n${plain(a)}`).join('\n\n')}\n`);
-console.log(`Built ${langs.length * keys.length} pages into ${out}/`);
+// Sitemap index, then one file per language and page group.
+const smUrl = (pathOf, L, lastmod) => `<url><loc>${abs(pathOf(L))}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${langs.map((M) => `<xhtml:link rel="alternate" hreflang="${M.lang}" href="${abs(pathOf(M))}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(pathOf(tr))}"/></url>`;
+const gtKeys = GT.keys.filter((k) => GT.meta(tr, k)[2] !== 'noindex');
+const groups = { pages: (L) => [...keys.map((k) => smUrl((M) => path(M, k), L)), ...gtKeys.filter((k) => !/^(p|cat):/.test(k)).map((k) => smUrl((M) => GT.url(M, k), L, GT.lastmod))], categories: (L) => gtKeys.filter((k) => k.startsWith('cat:')).map((k) => smUrl((M) => GT.url(M, k), L, GT.lastmod)), products: (L) => gtKeys.filter((k) => k.startsWith('p:')).map((k) => smUrl((M) => GT.url(M, k), L, GT.lastmod)) };
+const maps = [];
+for (const L of langs) for (const [g, f] of Object.entries(groups)) {
+  const urls = f(L); if (!urls.length) continue;
+  maps.push(`/sitemap-${L.lang}-${g}.xml`);
+  writeFileSync(out + maps.at(-1), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
+}
+writeFileSync(out + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${maps.map((m) => `<sitemap><loc>${abs(m)}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
+writeFileSync(out + '/robots.txt', `# Search engines and AI assistants are welcome.\nUser-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ${cfg.url}/sitemap.xml\n`);
+const llmsHead = `# ${cfg.brand}\n\n> ${en.pages.home.lead}\n\n- Office: ${en.ui.address.join(', ')}\n- Phone: ${cfg.phones.ru[1]} (Russia), ${cfg.phones.tr[1]} (Turkey, WhatsApp)\n- Email: ${cfg.emails.join(', ')}\n- Languages: Turkish, English, Russian\n`;
+const llmsList = (L) => `## ${L.name}\n\n${keys.filter((k) => k !== 'privacy').map((k) => `- [${L.pages[k].h1}](${abs(path(L, k))}): ${L.pages[k].desc}`).join('\n')}\n\n### Global Trading (${L.name})\n\n${gtKeys.map((k) => `- [${GT.meta(L, k)[0].split(' | ')[0]}](${abs(GT.url(L, k))}): ${GT.meta(L, k)[1]}`).join('\n')}`;
+writeFileSync(out + '/llms.txt', `${llmsHead}\n${langs.map(llmsList).join('\n\n')}\n`);
+const qa = (xs) => (xs ?? []).map(([q, a]) => `#### ${q}\n\n${plain(a)}`).join('\n\n');
+writeFileSync(out + '/llms-full.txt', `${llmsHead}\nProducts below are sourced on request. Origin, price, capacity and availability are confirmed only in a written quotation.\n\n## Services\n\n${SERVICES.map((k) => { const p = en.pages[k]; return `### ${p.h1}\n\nURL: ${abs(path(en, k))}\n\n${p.lead}\n\n${qa(p.faq)}`; }).join('\n\n')}\n\n## Global Trading products\n\n${GT.products.map((p) => `### ${p.en.name}\n\nURL: ${abs(GT.url(en, 'p:' + p.key))}\nHS heading: ${p.hs}\n\n${p.en.lead}\n\n- Grades: ${p.en.grades.join('; ')}\n- Applications: ${p.en.uses.join('; ')}\n- Values to specify: ${p.en.spec.join('; ')}\n\n${qa(p.en.faq)}`).join('\n\n')}\n\n## Guides\n\n${GT.T.en.guides.map((g, i) => `### ${g[3]}\n\nURL: ${abs(GT.url(en, 'g:' + i))}\n\n${g[4]}\n\n${g[5].map(([h, x]) => `- ${h}: ${x}`).join('\n')}`).join('\n\n')}\n`);
+console.log(`Built ${langs.length * (keys.length + GT.keys.length)} pages into ${out}/ (${GT.keys.length} Global Trading pages per language)`);

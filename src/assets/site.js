@@ -23,3 +23,13 @@ form?.addEventListener('submit', (e) => {
     window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
 });
+
+// Mega menu opens on hover with a mouse; click and keyboard work everywhere.
+if (matchMedia('(hover:hover) and (min-width:78.01rem)').matches) {
+  document.querySelectorAll('.desk .drop').forEach((d) => {
+    let t;
+    d.addEventListener('mouseenter', () => { clearTimeout(t); document.querySelectorAll('.desk .drop').forEach((x) => { x.open = x === d; }); });
+    d.addEventListener('mouseleave', () => { t = setTimeout(() => { d.open = false; }, 220); });
+    d.querySelector('summary').addEventListener('click', (e) => { if (e.detail && d.open) e.preventDefault(); });
+  });
+}

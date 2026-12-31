@@ -279,9 +279,10 @@ export default {
     privacy: {
       slug: 'privacy', nav: 'Privacy', title: 'Privacy Notice | Coskun Partners',
       desc: 'A short notice on how the Coskun Partners website handles personal data and cookies.',
-      h1: 'Privacy notice', lead: 'This website uses no analytics or advertising cookies and does not store what you type in the enquiry form.',
+      h1: 'Privacy notice', lead: 'This website uses no analytics or advertising cookies. The contact form stores nothing; the Global Trading quotation and supplier forms save the details you submit.',
       sections: [
         { h: 'Enquiry form', type: 'text', p: ['What you type stays in your browser. The send buttons open your WhatsApp or email app with the message ready. If you send it, your details reach us through that app and are used only to answer your enquiry.'] },
+        { h: 'Global Trading forms', type: 'text', p: ['When you submit a quotation request or supplier application, your name, company, contact details, request and any attached file are saved in our secured database. We use them to answer you, research supply and carry out compliance checks. We do not pass your details to producers without your permission.', 'Products you add to an enquiry stay in your browser until you submit the form. The campaign that brought you to the site is saved with the request.'] },
         { h: 'Server logs', type: 'text', p: ['The hosting provider may keep technical logs such as IP address and time of visit for security.'] },
         { h: 'Your rights', type: 'text', p: ['To have information you sent us corrected or deleted, write to bora@coskunpartners.com.tr.'] },
       ], faq: [],
