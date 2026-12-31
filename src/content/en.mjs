@@ -1,7 +1,7 @@
 export default {
   lang: 'en', locale: 'en_GB', name: 'English', code: 'EN',
   ui: {
-    skip: 'Skip to content', menu: 'Menu', close: 'Close', home: 'Home', services: 'Services', quote: 'Get a quote',
+    call: 'Call', skip: 'Skip to content', menu: 'Menu', close: 'Close', home: 'Home', services: 'Services', quote: 'Get a quote',
     whatsapp: 'Message us on WhatsApp', faq: 'Frequently asked questions', related: 'Related services', langLabel: 'Language',
     office: 'Moscow office', address: ['Ulitsa Vasilisy Kozhinoy, 1', 'Park Pobedy Business Center', 'Moscow, Russia'],
     map: 'Open map', phone: 'Phone', email: 'Email', hours: 'Office hours', hoursText: 'Monday to Friday, 09:00 – 18:00',

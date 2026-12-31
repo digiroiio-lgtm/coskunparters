@@ -108,7 +108,7 @@ function layout(L, k, body, { noindex } = {}) {
   const fonts = (L.lang === 'ru' ? ['cyrillic'] : ['latin']).flatMap((s) => ['geologica', 'golos-text'].map((f) => `<link rel="preload" href="/assets/fonts/${f}-${s}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`)).join('');
   const title = noindex ? `${u.notFoundT} | ${cfg.brand}` : p.title;
   return `<!doctype html>
-<html lang="${L.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="${L.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="description" content="${esc(p.desc)}"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="${url}">
@@ -128,6 +128,7 @@ ${langNav(L, k)}<a class="btn gold small" href="${path(L, 'contact')}">${esc(u.q
 <div><h2>${esc(L.pages.contact.nav)}</h2><a href="tel:${cfg.phones.tr[0]}">${cfg.phones.tr[1]}</a><a href="tel:${cfg.phones.ru[0]}">${cfg.phones.ru[1]}</a>${cfg.emails.map((e) => `<a href="mailto:${e}">${e}</a>`).join('')}</div>
 <div><h2>${esc(u.office)}</h2><address>${u.address.map(esc).join('<br>')}</address><a href="${cfg.map}" rel="noopener">${esc(u.map)}</a></div>
 <p class="legal">© ${new Date().getFullYear()} ${cfg.brand}. ${esc(u.rights)} <a href="${path(L, 'privacy')}">${esc(L.pages.privacy.nav)}</a></p></div></footer>
+${k === 'contact' ? '' : `<div class="quick"><a href="tel:${cfg.phones[L.lang === 'tr' ? 'tr' : 'ru'][0]}">${esc(u.call)}</a><a href="${wa(u.waText)}" rel="noopener">WhatsApp</a></div>`}
 </body></html>`;
 }
 

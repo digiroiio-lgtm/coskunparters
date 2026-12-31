@@ -146,6 +146,17 @@ footer .brand{color:var(--gold)}.f-brand p{margin-top:1.25rem;max-width:22rem}ad
  .phases>div{border-top:0;padding-top:0}.phases>div::before{content:"";display:block;height:12px;width:var(--w);background:var(--navy);margin-bottom:1.1rem}
  .phases>div:nth-child(2)::before{background:#6f819c}.phases>div:nth-child(3)::before{background:var(--gold)}
 }
+.quick{display:none}
+@media (max-width:56rem){
+ .quick{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:9;padding-bottom:env(safe-area-inset-bottom);background:var(--gold);box-shadow:0 -4px 16px #0d1f3633}
+ .quick a{display:grid;place-items:center;min-height:3.4rem;font:600 1.05rem/1 var(--head);text-decoration:none;color:var(--navy)}
+ .quick a:first-child{background:#fff}
+ body:has(.quick){padding-bottom:calc(3.4rem + env(safe-area-inset-bottom))}
+ footer a:not(.brand){padding-block:.6rem}footer h2{margin-bottom:.3rem}.crumb a,.crumb span{padding-block:.6rem}
+ .facts dd a,.more{display:inline-block;padding-block:.5rem}.facts dd br:has(+a){display:none}.facts dd a{display:table}
+ .paths td a{display:inline-block;padding-block:.5rem}
+ .faq details{padding-block:.6rem}.faq details:first-child{padding-top:0}.faq summary{padding-block:.7rem}.faq p{margin:0 0 .7rem}
+}
 @media (max-width:40rem){
  .top .wrap{min-height:4.25rem;gap:.5rem}.lg-mark{height:2.5rem}.lg-word{height:1.55rem}.brand{gap:.5rem}
  .top .btn{display:none}.langs a{min-width:2.1rem}.mob summary{padding:.75rem .8rem;font-size:.95rem}

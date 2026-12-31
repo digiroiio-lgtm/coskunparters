@@ -1,7 +1,7 @@
 export default {
   lang: 'tr', locale: 'tr_TR', name: 'Türkçe', code: 'TR',
   ui: {
-    skip: 'İçeriğe geç', menu: 'Menü', close: 'Kapat', home: 'Ana sayfa', services: 'Hizmetler', quote: 'Teklif alın',
+    call: 'Arayın', skip: 'İçeriğe geç', menu: 'Menü', close: 'Kapat', home: 'Ana sayfa', services: 'Hizmetler', quote: 'Teklif alın',
     whatsapp: 'WhatsApp’tan yazın', faq: 'Sık sorulan sorular', related: 'İlgili hizmetler', langLabel: 'Dil seçimi',
     office: 'Moskova ofisi', address: ['Ulitsa Vasilisy Kojinoy, Dom 1', 'Business Center Park Pobedy', 'Moskova, Rusya'],
     map: 'Haritada aç', phone: 'Telefon', email: 'E-posta', hours: 'Çalışma saatleri', hoursText: 'Pazartesi – Cuma, 09:00 – 18:00',
