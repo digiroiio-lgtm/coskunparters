@@ -19,6 +19,8 @@ export default {
   googleVerification: '',
   // Google Analytics 4 measurement ID. Empty it to remove analytics and the cookie notice from the site.
   ga4: 'G-8PNEZMFHNG',
+  // Google runs on these languages only. Russian pages use Yandex Metrica alone until a Russian lawyer confirms.
+  ga4Langs: ['tr', 'en'],
   // Yandex Metrica counter number. Runs under the same cookie consent; empty it to remove the counter.
   metrika: '116749719',
   indexNowKey: '5f0c7b3e9a1d4c62b8e47a90d3f6112c',

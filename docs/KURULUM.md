@@ -62,6 +62,7 @@ Veritabanı bağlanana kadar teklif formu kayıt yapmaz; ziyaretçiye bunu açı
 ## Kapsam dışında kalanlar
 - Yaptırım taraması otomatik değildir; panelde elle kaydedilir.
 - Yandex Metrica da aynı onaya bağlıdır (`metrika`). Hedef adları: `docs/YANDEX.md`.
+- Google Analytics Rusça sayfalarda kapalıdır (`ga4Langs`). Avukat onaylarsa `'ru'` ekleyin ve `ru.mjs` içindeki onay ile gizlilik metnini geri alın.
 - GA4 kuruludur (`site.config.mjs` içindeki `ga4`). Yalnızca ziyaretçi çerezleri kabul ederse ve canlı alan adında çalışır; kod `src/assets/ga.js` dosyasındadır.
 - Rusya'daki kişilerin verisi için 152-FZ, Türkiye için KVKK değerlendirmesi hukukçuyla yapılmalıdır.
 

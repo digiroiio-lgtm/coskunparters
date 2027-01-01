@@ -5,8 +5,10 @@
   const write = (v) => { try { localStorage[KEY] = v; } catch {} };
   // Preview and local copies never send data.
   const live = location.hostname.replace(/^www\./, '') === tag.host;
-  // 'yes' alone meant Google only, so those visitors are asked once more. 'no' stays valid.
-  const YES = tag.ym ? 'yes2' : 'yes';
+  // 'yes2' = Google and Yandex, 'ym' = Yandex only (pages without Google), 'yes' = Google only, from before Yandex.
+  // A page starts only when the stored answer covers everything it loads; otherwise it asks again. 'no' covers all.
+  const YES = !tag.ym ? 'yes' : tag.id ? 'yes2' : 'ym';
+  const agreed = (v) => v === YES || v === 'yes2';
   let on = false;
   function gtag() { window.dataLayer.push(arguments); }
   function start() {
@@ -38,13 +40,13 @@
     try { for (const k of Object.keys(localStorage)) if (k.startsWith('_ym')) localStorage.removeItem(k); } catch {}
     if (had) location.reload();
   }
-  if (read() === YES) start(); else if (read() !== 'no' && box) box.hidden = false;
+  if (agreed(read())) start(); else if (read() !== 'no' && box) box.hidden = false;
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-consent]');
     if (b) {
       const v = b.dataset.consent;
       if (v === 'open') { box.hidden = false; box.querySelector('button').focus(); return; }
-      write(v === 'yes' ? YES : v); box.hidden = true; if (v === 'yes') start(); else stop();
+      write(v !== 'yes' ? v : agreed(read()) ? read() : YES); box.hidden = true; if (v === 'yes') start(); else stop();
       return;
     }
     const a = e.target.closest('a'); if (!a) return;
