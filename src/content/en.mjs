@@ -117,6 +117,7 @@ export default {
           ['Long-term strategy', 'Selecting a specialist firm for a 5-year brand strategy, and software to track goals and KPIs.'] ] },
       ],
       faq: [
+        ['Can a Turkish company get support for its costs in Russia?', 'Yes, for certificates, fairs, rent, trademarks and online advertising. See [[gSupport|rates, limits and deadlines]].'],
         ['Do you also help with buying from Russia?', 'Yes. We research and visit producers and negotiate in Russian. For duty and documents see the [[gImport|guide to importing from Russia]].'],
         ['Should I register my trademark before entering Russia?', 'Yes, file before the first fair or shipment. Protection at home does not extend to Russia. See [[gBrand|fees and timing]].'],
         ['What does market research for Russia cover?', 'It covers competitors, retail and online prices, certification requirements, distribution channels and potential buyers. You receive a written recommendation on which entry model makes sense.'],
@@ -246,6 +247,7 @@ export default {
           ['E-commerce site', 'A Russian website and sales platform for your own brand.'] ] },
       ],
       faq: [
+        ['Can a foreign company open a Wildberries store?', 'Only from countries on its list. Otherwise you need a Russian company or a partner. Ozon accepts many foreign companies through Lotmi. See [[gMarket|rules and commission]].'],
         ['Should I ship parcels from abroad or hold stock in Russia?', 'Stock can suit products that sell regularly, are heavy or have many returns. The new 22% VAT rule reduces the price advantage of parcels. [[gCross|Compare the two models]].'],
         ['Can I sell on Wildberries or Ozon without a registered trademark?', 'It may be possible, but you have no protection. From 1 March 2027 sellers who state they own a brand will be checked against the official register. See the [[gBrand|trademark guide]].'],
         ['Do marketplaces check certificates?', 'Yes. Since 1 September 2026 a product that needs a mandatory document must link to the official register. If the record is not valid the product can be removed. Read the [[gEac|EAC guide]] first.'],

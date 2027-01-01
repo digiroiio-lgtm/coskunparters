@@ -47,7 +47,7 @@ export default {
           ['200 avronun üzerinde', 'Aşan kısma %15 gümrük vergisi', 'Çoğu üründe tüm tutara %5, üzerine %22 KDV'],
           ['KDV’yi kim öder?', '—', '200 avroya kadar pazaryeri veya satıcı; üzerinde gümrükte ödenir']] },
         { h: 'Hangi satış modeli size uygun?', type: 'table', head: ['Konu', 'Türkiye’den tek tek paket', 'Rusya’da stok'], rows: [
-          ['Şirket', 'Rusya’da şirket gerekmeyebilir', 'Rus ithalatçı veya kendi şirketiniz gerekir'], ['KDV', 'Yeni kuralla %22', 'İthalatta genellikle %22'], ['Gümrük vergisi', '200 avroya kadar yok', 'Ürün koduna göre değişir'], ['Ürün belgesi', 'Kişisel kullanım kuralları uygulanır', 'EAC, SGR ve Chestny Znak gerekebilir'], ['Teslim süresi', 'Daha uzun', 'Daha kısa'], ['İade', 'Zor ve pahalı', 'Depoda kontrol edilip yeniden satılabilir'], ['Risk', 'Düşük stok', 'Satılmayan mal Rusya’da kalabilir']] },
+          ['Şirket', 'Rusya’da şirket gerekmeyebilir', 'Rus ithalatçı veya kendi şirketiniz gerekir'], ['KDV', 'Yeni kuralla %22', 'İthalatta genellikle %22'], ['Gümrük vergisi', '200 avroya kadar yok', 'Ürün koduna göre değişir'], ['Ürün belgesi', 'Kişisel kullanım kuralları uygulanır', 'EAC, SGR ve Chestny Znak gerekebilir'], ['Pazaryeri komisyonu', 'Ozon’da Türkiye için yaklaşık %5 duyuruldu', 'Birçok üründe %25–52'], ['Wildberries', 'Türk şirketi doğrudan kaydolamayabilir', 'Rus şirketi veya iş ortağıyla mümkün'], ['Teslim süresi', 'Daha uzun', 'Daha kısa'], ['İade', 'Zor ve pahalı', 'Depoda kontrol edilip yeniden satılabilir'], ['Risk', 'Düşük stok', 'Satılmayan mal Rusya’da kalabilir']] },
         { h: 'Ne zaman depoya geçmelisiniz?', type: 'list', items: [
           ['Aynı ürün düzenli satılıyorsa', 'Toplu nakliye birim maliyeti düşürebilir.'],
           ['Ürün ağır veya büyükse', 'Tek paket gönderimi kârı hızla azaltır.'],
@@ -56,7 +56,7 @@ export default {
         { h: 'Paketten depoya geçiş adımları', type: 'steps', items: [
           ['En çok satan ürünleri seçin', 'Son üç ayın satış, iade ve kâr verisine bakın.'],
           ['Belge ve kod kontrolü yapın', '[[cert|EAC]], SGR, [[gZnak|Chestny Znak]] ve [[gBrand|marka tescili]] durumunu çıkarın.'],
-          ['İki modelin kârını hesaplayın', 'Nakliye, vergi, komisyon, depo ve iadeyi ekleyin.'],
+          ['İki modelin kârını hesaplayın', 'Nakliye, vergi, depo ve iadeyi ekleyin. En büyük fark [[gMarket|komisyonda]] çıkabilir.'],
           ['Küçük partiyi ithal edin', 'Ürünler [[warehouse|Moskova’daki depoya]] alınır ve satışa açılır.'],
           ['Sonucu ölçün', 'Hedef tutarsa düzenli sevkiyat veya kendi [[company|şirketinize]] geçiş planlanır.'] ] },
         { h: 'Türkiye’nin e-ihracat desteğinde ne değişti?', type: 'text', p: ['Yurt dışı pazaryeri mağaza desteği için önceki yılın ihracat eşiği 1 milyon dolardan 500 bin dolara indi. 1 Ocak 2027’den sonraki işlerde bir yılda alınan toplam destek, o yılki e-ihracatın %50’sini aşamaz.', 'Siparişlerinizin gümrük beyanında e-ticaret olarak gösterilmesi önemlidir; gösterilmeyen satış hesaba katılmaz. Şartları başvurudan önce ihracatçı birliğinizden teyit edin.'] },
@@ -104,7 +104,7 @@ export default {
           ['Above EUR 200', '15% duty on the excess', '5% on the full value for most goods, plus 22% VAT'],
           ['Who pays the VAT?', '—', 'Marketplace or seller up to EUR 200; paid at customs above it']] },
         { h: 'Which sales model suits you?', type: 'table', head: ['Point', 'Single parcels from abroad', 'Stock in Russia'], rows: [
-          ['Company', 'A Russian company may not be needed', 'A Russian importer or your own company is needed'], ['VAT', '22% under the new rule', 'Usually 22% at import'], ['Customs duty', 'None up to EUR 200', 'Depends on the product code'], ['Product documents', 'Personal-use rules apply', 'EAC, SGR and Chestny Znak may be needed'], ['Delivery', 'Slower', 'Faster'], ['Returns', 'Difficult and costly', 'Can be checked and resold from the warehouse'], ['Risk', 'Little stock', 'Unsold goods may stay in Russia']] },
+          ['Company', 'A Russian company may not be needed', 'A Russian importer or your own company is needed'], ['VAT', '22% under the new rule', 'Usually 22% at import'], ['Customs duty', 'None up to EUR 200', 'Depends on the product code'], ['Product documents', 'Personal-use rules apply', 'EAC, SGR and Chestny Znak may be needed'], ['Marketplace commission', 'Set by country; about 5% announced for Türkiye on Ozon', '25–52% for many products'], ['Wildberries', 'Direct registration is limited to listed countries', 'Possible with a Russian company or partner'], ['Delivery', 'Slower', 'Faster'], ['Returns', 'Difficult and costly', 'Can be checked and resold from the warehouse'], ['Risk', 'Little stock', 'Unsold goods may stay in Russia']] },
         { h: 'When should you move to a warehouse?', type: 'list', items: [
           ['The same product sells regularly', 'Bulk freight can lower the cost per unit.'],
           ['The product is heavy or large', 'Single parcels quickly reduce the margin.'],
@@ -113,7 +113,7 @@ export default {
         { h: 'Steps from parcels to local stock', type: 'steps', items: [
           ['Choose your best sellers', 'Look at three months of sales, returns and margin.'],
           ['Check documents and codes', 'Review [[cert|EAC]], SGR, [[gZnak|Chestny Znak]] and [[gBrand|trademark]] status.'],
-          ['Calculate both models', 'Include freight, tax, commission, storage and returns.'],
+          ['Calculate both models', 'Include freight, tax, storage and returns. [[gMarket|Commission]] can be the biggest difference.'],
           ['Import a small batch', 'The goods go to our [[warehouse|Moscow warehouse]] and on sale.'],
           ['Measure the result', 'If the target is met, plan regular shipments or your own [[company|company]].'] ] },
         { h: 'Is there export support for online sellers?', type: 'text', p: ['Turkish exporters can claim support for foreign marketplace stores from USD 500,000 of exports in the previous year; the threshold used to be USD 1 million. From 2027 total yearly support cannot exceed 50% of e-export value.', 'In other countries ask your export agency before you start, because costs paid before approval are often refused.'] },
@@ -161,7 +161,7 @@ export default {
           ['Дороже 200 евро', 'Пошлина 15% с превышения', 'Для большинства товаров 5% со всей стоимости и НДС 22%'],
           ['Кто платит НДС?', '—', 'До 200 евро — площадка или продавец, дороже — при таможенном оформлении']] },
         { h: 'Какая модель подходит вам?', type: 'table', head: ['Вопрос', 'Посылки из Турции', 'Склад в России'], rows: [
-          ['Продавец', 'Турецкая компания', 'Российский импортёр'], ['НДС', '22% по новому правилу', 'Обычно 22% при ввозе'], ['Пошлина', 'До 200 евро нет', 'Зависит от кода'], ['Документы', 'Правила для личного пользования', 'Могут понадобиться ЕАС, СГР и «Честный знак»'], ['Доставка', 'Дольше', 'Быстрее'], ['Возвраты', 'Сложно и дорого', 'Можно проверить и продать снова'], ['Риск', 'Небольшой запас', 'Непроданный товар остаётся на складе']] },
+          ['Продавец', 'Турецкая компания', 'Российский импортёр'], ['НДС', '22% по новому правилу', 'Обычно 22% при ввозе'], ['Пошлина', 'До 200 евро нет', 'Зависит от кода'], ['Документы', 'Правила для личного пользования', 'Могут понадобиться ЕАС, СГР и «Честный знак»'], ['Комиссия площадки', 'На Ozon для Турции сообщали около 5%', 'Для многих товаров 25–52%'], ['Wildberries', 'Турецкая компания может не пройти регистрацию', 'Нужен российский продавец'], ['Доставка', 'Дольше', 'Быстрее'], ['Возвраты', 'Сложно и дорого', 'Можно проверить и продать снова'], ['Риск', 'Небольшой запас', 'Непроданный товар остаётся на складе']] },
         { h: 'Когда пора переходить на склад?', type: 'list', items: [
           ['Товар продаётся стабильно', 'Доставка партией может снизить расходы на единицу.'],
           ['Товар тяжёлый или крупный', 'Отдельные посылки быстро съедают прибыль.'],
@@ -170,7 +170,7 @@ export default {
         { h: 'Как перейти от посылок к партиям?', type: 'steps', items: [
           ['Выберите самые продаваемые товары', 'Изучите продажи, возвраты и прибыль за три месяца.'],
           ['Проверьте документы', 'Посмотрите [[cert|ЕАС]], СГР, [[gZnak|маркировку]] и [[gBrand|товарный знак]].'],
-          ['Сравните расчёты', 'Учтите доставку, налоги, комиссию, склад и возвраты.'],
+          ['Сравните расчёты', 'Учтите доставку, налоги, склад и возвраты. Больше всего может отличаться [[gMarket|комиссия]].'],
           ['Ввезите небольшую партию', 'Товар поступает на [[warehouse|склад в Москве]] и в продажу.'],
           ['Оцените результат', 'После этого планируйте регулярные поставки.'] ] },
         { h: 'Что важно обсудить с турецким брендом?', type: 'text', p: ['Кто импортёр, кому принадлежит товар на складе, кто оплачивает возвраты и рекламу. Запишите это до первой поставки.', 'Турецкий экспортёр может получить поддержку магазина на маркетплейсе, если его экспорт за прошлый год превысил 500 тысяч долларов. Это помогает разделить расходы на запуск.'] },

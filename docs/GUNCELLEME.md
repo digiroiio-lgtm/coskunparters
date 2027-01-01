@@ -5,11 +5,13 @@ Son kontrol: 1 Ocak 2027. Sayfayı güncelleyince `date` alanını da değiştir
 | Ne zaman | Neyi kontrol edin? | Dosya |
 |---|---|---|
 | Ocak 2027 | Ayçiçek yağı ihracat vergisi üst sınırı uzatıldı mı? | `guides-money.mjs`, gImport |
-| Ocak–şubat 2027 | Bakanlığın 2027 destek üst limitleri (belge, kira, marka, fuar) | `guides-export.mjs`, `guides-money.mjs`, `event-pages.mjs`, `tr.mjs` |
+| Ocak–şubat 2027 | Bakanlığın 2027 destek üst limitleri (belge, kira, marka, fuar) | `guides-export.mjs`, `guides-money.mjs`, `event-pages.mjs`, `tr.mjs`, `guides-sprint2.mjs` (gSupport) |
 | 25 Ocak ve 25 Şubat 2027 | MosBuild hazırlık adımları (geçen tarihler) | `event-pages.mjs` |
 | Ocak 2027, ilk iş günleri | Yurt dışı paketlerde %22 KDV fiilen başladı mı? | `guides-2027.mjs`, gCross; `tr/en/ru.mjs`, warehouse |
 | 31 Ocak 2027 | Eski ithalat vergisi oranı için geçiş bitiyor; soruyu kaldırın | `guides-money.mjs`, gImport |
 | 1 Mart 2027 | VKS maaş sınırı, pazaryerinde marka kontrolü: "olacak" yerine "oldu" | `tr/en/ru.mjs`, gBrand |
+| Şubat 2027 ve her 3 ayda bir | Ozon, Lotmi ve Wildberries komisyonları; Wildberries ülke listesi | `guides-sprint2.mjs`, gMarket; `guides-2027.mjs`, gCross |
+| 29 Mart 2027 | Pazaryerinde eski ürün sayfalarının kontrolü bitiyor | gMarket |
 | İlkbahar 2027 | WorldFood milli katılım duyurusu ve bedeli | `event-pages.mjs` |
 | 3 Nisan 2027 | MosBuild sayfasını 2028'e çevirin | `event-pages.mjs` |
 | 1 Mart, 1 Nisan, 1 Haziran, 1 Aralık 2027 | Chestny Znak aşamaları başlıyor | `guides-2027.mjs`, gZnak |

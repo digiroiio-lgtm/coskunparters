@@ -87,7 +87,7 @@ export default {
         ['Fuar desteği başvurusu ne zaman yapılır?', 'Bakanlık genelgesine göre başvuru, fuar bittikten sonra 3 ay içinde Destek Yönetim Sistemi (DYS) üzerinden yapılır. Süreyi, oranı ve gerekli belgeleri fuardan önce ihracatçı birliğinizden teyit edin.'],
         ['Rusya’daki bir fuara ne kadar önce hazırlanmalıyım?', 'En az dört ila altı ay önce başlamanızı öneririz. İyi stant yerleri ve fuar alanına yakın oteller erken dolar; numunelerin gümrüğü ve Rusça katalog da zaman ister.'],
         ['Sadece tercüman veya sadece fuar sonrası takip alabilir miyim?', 'Evet. Hizmetleri ayrı ayrı alabilirsiniz. Standınızı başka bir firma kursa da tercüman, transfer veya alıcı takibi için bizimle çalışabilirsiniz.'],
-        ['Rusya’daki fuarlar için devlet desteği var mı?', 'Ticaret Bakanlığı, 5973 sayılı Karar kapsamında yurt dışı fuar katılımlarını destekliyor. Destek, fuarın Bakanlık listesinde olmasına ve başvuru koşullarına bağlıdır. Güncel oran ve üst limiti katılımdan önce Bakanlık’tan veya ihracatçı birliğinizden teyit edin.'],
+        ['Rusya’daki fuarlar için devlet desteği var mı?', 'Ticaret Bakanlığı, 5973 sayılı Karar kapsamında yurt dışı fuar katılımlarını destekliyor. Destek, fuarın Bakanlık listesinde olmasına ve başvuru koşullarına bağlıdır. Oran, üst limit ve başvuru süresi [[gSupport|ihracat destekleri rehberinde]].'],
         ['Moskova dışındaki fuarlarda da hizmet veriyor musunuz?', 'Ekibimiz Moskova’da. Diğer şehirlerdeki fuarlar için şehre ve tarihe göre ekip planı çıkarıp ayrıca teklif veriyoruz.'],
       ], related: ['stand', 'interp', 'dmc', 'cert'],
     },
@@ -119,6 +119,7 @@ export default {
           ['Uzun vadeli strateji', '5 yıllık marka stratejisi için uzman firma seçimi, hedef ve KPI takip yazılımının kurulması.'] ] },
       ],
       faq: [
+        ['Rusya giderlerimiz için devlet desteği alabilir miyiz?', 'Evet. Belge, fuar, kira, marka tescili ve online reklam için destekler var. [[gSupport|Oranlar, limitler ve süreler]].'],
         ['Gümrükte bekleme süresi kısaltılabilir mi?', 'Türkiye ve Rusya gümrükleri arasında Basitleştirilmiş Gümrük Hattı (BGH) adlı gönüllü bir sistem var. İhracatçı bilgileri TİM üzerinden önceden gönderir; öncelikli geçiş ve daha az fiziki kontrol amaçlanır. Güncel başvuru koşulunu TİM’den teyit edin.'],
         ['Rusya’dan ürün alımında da destek veriyor musunuz?', 'Evet. Üreticiyi araştırır, yerinde görür ve görüşmeyi Rusça yürütürüz. Vergi ve belgeler için [[gImport|Rusya’dan ithalat rehberine]] bakın.'],
         ['Rusya pazarı araştırması neleri içerir?', 'Ürününüzün Rusya’daki rakiplerini, perakende ve online fiyatlarını, belge zorunluluğunu, dağıtım kanallarını ve olası alıcıları içerir. Sonunda hangi modelle girmenizin mantıklı olduğunu yazılı olarak alırsınız.'],
@@ -248,6 +249,7 @@ export default {
           ['E-ticaret sitesi', 'Kendi markanız için Rusça site ve satış altyapısı.'] ] },
       ],
       faq: [
+        ['Türk şirketi Wildberries’te mağaza açabilir mi?', 'Çoğu durumda doğrudan değil; Rusya’da bir şirket veya iş ortağı gerekir. Ozon’a ise Türkiye’deki şirketinizle kaydolabilirsiniz. [[gMarket|Şartlar ve komisyonlar]].'],
         ['Türkiye’den paketle mi satmalıyım, Rusya’da stok mu tutmalıyım?', 'Düzenli satılan, ağır veya iadesi çok olan üründe depo daha uygun olabilir. Yeni %22 KDV kuralı paketle satışın fiyat avantajını azaltır. [[gCross|İki modeli karşılaştırın]].'],
         ['Markam tescilli değilse Wildberries veya Ozon’da satabilir miyim?', 'Satış mümkün olabilir, ama korumanız olmaz. 1 Mart 2027’den itibaren marka sahibi olduğunu belirten satıcının bilgisi resmî sicilden kontrol edilecek. [[gBrand|Marka tescili rehberine]] bakın.'],
         ['Online satışta ürün belgesi kontrol ediliyor mu?', 'Evet. 1 Eylül 2026’dan beri zorunlu belgesi olan ürünün sayfasında resmî sicil bağlantısı gerekiyor. Belge sicilde geçerli görünmezse ürün yayından kaldırılabilir. Önce [[gEac|EAC rehberini]] okuyun.'],
