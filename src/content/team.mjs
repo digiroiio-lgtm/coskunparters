@@ -1,11 +1,11 @@
 // About page, team page and one profile per partner.
 // Only facts the partners stated themselves or published on their own website. Left out on purpose: family details,
-// former employers, brand names, citizenship. Add a certificate, degree or LinkedIn link here only after that person confirms it.
+// former employers, brand names, citizenship. Add a certificate, degree or LinkedIn link here only after that person confirms it. A LinkedIn address in `sameAs` also shows a button on the profile.
 // Portraits: put team-bora-{640,1000,1600}.{webp,avif} (4:3) and team-ismet-... into src/assets/img/; the pages pick them up.
 // `portrait` is a small round photo for the profile header only; a team-... photo replaces it.
 const D = '2027-01-01';
 export const people = {
-  bora: { email: 'bora@coskunpartners.com.tr', langs: ['tr'], sameAs: [], credentials: ['Six Sigma Black Belt'], also: ['Bora Coşkun', 'Bora Coskun'], name: { tr: 'Y. Bora Coşkun', en: 'Y. Bora Coşkun', ru: 'Бора Джошкун' } },
+  bora: { email: 'bora@coskunpartners.com.tr', langs: ['tr'], sameAs: ['https://www.linkedin.com/in/yusuf-bora-coskun-92b3881b/'], credentials: ['Six Sigma Black Belt'], also: ['Bora Coşkun', 'Bora Coskun'], name: { tr: 'Y. Bora Coşkun', en: 'Y. Bora Coşkun', ru: 'Бора Джошкун' } },
   ismet: { email: 'ismet@coskunpartners.com.tr', langs: ['tr', 'ru'], sameAs: [], name: { tr: 'İsmet Coşkun', en: 'İsmet Coşkun', ru: 'Исмет Джошкун' } },
 };
 const related = { bora: ['fairs', 'heyet', 'consulting'], ismet: ['company', 'warehouse', 'stand'], about: ['fairs', 'consulting', 'company'] };
@@ -17,9 +17,9 @@ const build = (t) => ({
 });
 
 export const ui = {
-  tr: { h: 'Ortaklarımız', p: 'İşinizi baştan sona bu iki kişi takip eder.', more: 'Profili okuyun', write: 'E-posta gönderin', by: 'Hazırlayan', byName: 'Coskun Partners ekibi' },
-  en: { h: 'Our partners', p: 'These two people follow your project from start to finish.', more: 'Read the profile', write: 'Send an email', by: 'Prepared by', byName: 'the Coskun Partners team' },
-  ru: { h: 'Партнёры компании', p: 'Эти два человека ведут ваш проект от начала до конца.', more: 'Читать профиль', write: 'Написать письмо', by: 'Подготовила', byName: 'команда Coskun Partners' },
+  tr: { h: 'Ortaklarımız', p: 'İşinizi baştan sona bu iki kişi takip eder.', more: 'Profili okuyun', write: 'E-posta gönderin', li: 'LinkedIn profili', by: 'Hazırlayan', byName: 'Coskun Partners ekibi' },
+  en: { h: 'Our partners', p: 'These two people follow your project from start to finish.', more: 'Read the profile', write: 'Send an email', li: 'LinkedIn profile', by: 'Prepared by', byName: 'the Coskun Partners team' },
+  ru: { h: 'Партнёры компании', p: 'Эти два человека ведут ваш проект от начала до конца.', more: 'Читать профиль', write: 'Написать письмо', li: 'Профиль в LinkedIn', by: 'Подготовила', byName: 'команда Coskun Partners' },
 };
 
 export default {
@@ -85,7 +85,7 @@ export default {
           ['Programı kurar', 'Fuar ve [[heyet|heyet]] günlerini, görüşmeleri, otel ve transferi tek planda toplar.'],
           ['Teklifi hazırlar', 'Kapsamı ve sorumlulukları yazılı hale getirir.'],
           ['Sizi bilgilendirir', 'İş sürerken gelişmeleri ve karar bekleyen konuları aktarır.'] ] },
-        { h: 'Deneyimi hangi konularda?', type: 'text', p: ['Bora’nın uzmanlığı uluslararası tedarik zinciri, kontrat lojistiği ve operasyonel verimlilik. Six Sigma Black Belt sertifikası var. Six Sigma, bir işteki hata ve gecikmeleri ölçerek azaltma yöntemidir; Black Belt ise bu yöntemle iyileştirme projelerini yöneten uzman seviyesidir.', 'İsmet Coşkun ile birlikte Rusya’da gıda ticareti de yapıyor. Glutensiz ve vegan ürünlerin belgesini, depolanmasını ve online satışını kendi işinden biliyor; müşteriye önerdiği yolu bu deneyimle anlatıyor.', 'Fuar sonrasına özellikle önem verir. Ona göre en değerli hizmet, fuar bittikten sonra toplanan kişilerin aranmasıdır. Bu nedenle [[fairs|fuar hizmetimizde]] alıcı takibi ayrı bir aşamadır.'] },
+        { h: 'Deneyimi hangi konularda?', type: 'text', p: ['Bora’nın uzmanlığı uluslararası tedarik zinciri, kontrat lojistiği ve operasyonel verimlilik. Six Sigma Black Belt sertifikası var. Six Sigma, bir işteki hata ve gecikmeleri ölçerek azaltma yöntemidir; Black Belt ise bu yöntemle iyileştirme projelerini yöneten uzman seviyesidir.', '2018’den itibaren Türkiye, İngiltere ve Rusya’yı kapsayan depo, lojistik ve otomasyon projelerinde yöneticilik yaptı. 2024’te bir kompozit ürün firmasının Rusya’daki kuruluşunu yürüttü: pazar araştırması, izinler, tedarik, dağıtım ve fuar katılımı.', 'İsmet Coşkun ile birlikte Rusya’da gıda ticareti de yapıyor. Glutensiz ve vegan ürünlerin belgesini, depolanmasını ve online satışını kendi işinden biliyor; müşteriye önerdiği yolu bu deneyimle anlatıyor.', 'Fuar sonrasına özellikle önem verir. Ona göre en değerli hizmet, fuar bittikten sonra toplanan kişilerin aranmasıdır. Bu nedenle [[fairs|fuar hizmetimizde]] alıcı takibi ayrı bir aşamadır.'] },
         { h: 'Ona hangi durumda yazmalısınız?', type: 'table', head: ['Durumunuz', 'İlk adım'], rows: [
           ['Moskova’da bir fuara katılmak istiyorsunuz', 'Fuar adını ve ürün grubunuzu yazın'],
           ['Birlik veya oda olarak heyet planlıyorsunuz', 'Tarihi, sektörü ve firma sayısını yazın'],
@@ -179,7 +179,7 @@ export default {
           ['Builds the programme', 'He brings fair and [[heyet|delegation]] days, meetings, hotels and transfers into one plan.'],
           ['Prepares the quotation', 'He puts scope and responsibilities in writing.'],
           ['Keeps you informed', 'He passes on progress and the points that need your decision.'] ] },
-        { h: 'What is his experience based on?', type: 'text', p: ['Bora specialises in international supply chain, contract logistics and operational efficiency, and is a certified Six Sigma Black Belt. Six Sigma is a method for reducing errors and delays by measuring them; a Black Belt is the specialist who leads improvement projects with it.', 'Together with İsmet Coşkun, he also trades food in Russia. He knows certification, storage and online sales of gluten-free and vegan products from his own business, and explains the options to clients with that experience.', 'He puts particular weight on what happens after a fair. In his view the most valuable service is calling the contacts once the fair is over. That is why buyer follow-up is a separate stage in [[fairs|our fair service]].'] },
+        { h: 'What is his experience based on?', type: 'text', p: ['Bora specialises in international supply chain, contract logistics and operational efficiency, and is a certified Six Sigma Black Belt. Six Sigma is a method for reducing errors and delays by measuring them; a Black Belt is the specialist who leads improvement projects with it.', 'Since 2018 he has held management roles in warehouse, logistics and automation projects covering Türkiye, the United Kingdom and Russia. In 2024 he led the set-up of a composite products company in Russia: market research, permits, supply, distribution and trade fair participation.', 'Together with İsmet Coşkun, he also trades food in Russia. He knows certification, storage and online sales of gluten-free and vegan products from his own business, and explains the options to clients with that experience.', 'He puts particular weight on what happens after a fair. In his view the most valuable service is calling the contacts once the fair is over. That is why buyer follow-up is a separate stage in [[fairs|our fair service]].'] },
         { h: 'When should you write to him?', type: 'table', head: ['Your situation', 'First step'], rows: [
           ['You want to exhibit at a fair in Moscow', 'Send the fair name and your product group'],
           ['You are planning a delegation as an association or chamber', 'Send the dates, sector and number of companies'],
@@ -273,7 +273,7 @@ export default {
           ['Составляет программу', 'Сводит дни выставки или [[heyet|миссии]], встречи, гостиницы и трансферы в один план.'],
           ['Готовит предложение', 'Письменно фиксирует объём работ и ответственность сторон.'],
           ['Держит в курсе', 'Сообщает о ходе работы и вопросах, по которым нужно ваше решение.'] ] },
-        { h: 'На чём основан его опыт?', type: 'text', p: ['Бора специализируется на международных цепочках поставок, контрактной логистике и операционной эффективности и имеет сертификат Six Sigma Black Belt. Six Sigma — это метод, который сокращает ошибки и задержки с помощью измерений, а Black Belt — уровень специалиста, который руководит такими проектами.', 'Вместе с Исметом Джошкуном он также торгует продуктами питания в России. Сертификацию, хранение и онлайн-продажи безглютеновых и веганских товаров он знает по собственному бизнесу и с этим опытом объясняет клиентам варианты.', 'Особое внимание он уделяет работе после выставки. По его мнению, самая ценная услуга — связаться с собранными контактами, когда выставка закончилась. Поэтому работа с покупателями — отдельный этап [[fairs|нашей выставочной услуги]].'] },
+        { h: 'На чём основан его опыт?', type: 'text', p: ['Бора специализируется на международных цепочках поставок, контрактной логистике и операционной эффективности и имеет сертификат Six Sigma Black Belt. Six Sigma — это метод, который сокращает ошибки и задержки с помощью измерений, а Black Belt — уровень специалиста, который руководит такими проектами.', 'С 2018 года занимал руководящие должности в проектах по складам, логистике и автоматизации в Турции, Великобритании и России. В 2024 году руководил запуском в России компании, работающей с композитной продукцией: анализ рынка, разрешения, поставки, сбыт и участие в выставках.', 'Вместе с Исметом Джошкуном он также торгует продуктами питания в России. Сертификацию, хранение и онлайн-продажи безглютеновых и веганских товаров он знает по собственному бизнесу и с этим опытом объясняет клиентам варианты.', 'Особое внимание он уделяет работе после выставки. По его мнению, самая ценная услуга — связаться с собранными контактами, когда выставка закончилась. Поэтому работа с покупателями — отдельный этап [[fairs|нашей выставочной услуги]].'] },
         { h: 'Когда стоит ему написать?', type: 'table', head: ['Ваша ситуация', 'Первый шаг'], rows: [
           ['Вы хотите участвовать в выставке в Москве', 'Напишите название выставки и группу товаров'],
           ['Вы готовите миссию от союза или палаты', 'Напишите даты, отрасль и число компаний'],
