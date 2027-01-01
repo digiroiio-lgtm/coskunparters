@@ -113,8 +113,9 @@ function wire(form, endpoint, event, collect, asText) {
       form.dispatchEvent(new Event('saved')); btn.hidden = true;
     } else {
       // Nothing was stored: say so and offer the same content by WhatsApp or email.
+      // The link itself stays empty so that analytics, which reads link addresses, never sees what the visitor typed.
       res.classList.add('bad'); const text = asText(body);
-      res.append(node('p', { textContent: r.status === 503 ? D.t.off : j.error === 'invalid' ? D.t.required : D.t.err }), node('div', { className: 'btns' }, node('a', { className: 'btn gold', href: `https://wa.me/${D.wa}?text=${encodeURIComponent(`${D.hi}\n\n${text}`)}`, target: '_blank', rel: 'noopener', textContent: D.t.viaWa }), node('a', { className: 'btn dark', href: `mailto:${D.mail}?subject=${encodeURIComponent('Global Trading')}&body=${encodeURIComponent(text)}`, textContent: D.t.viaMail })));
+      res.append(node('p', { textContent: r.status === 503 ? D.t.off : j.error === 'invalid' ? D.t.required : D.t.err }), node('div', { className: 'btns' }, node('a', { className: 'btn gold', href: `https://wa.me/${D.wa}`, target: '_blank', rel: 'noopener', onclick: (e) => { e.preventDefault(); window.open(`https://wa.me/${D.wa}?text=${encodeURIComponent(`${D.hi}\n\n${text}`)}`, '_blank', 'noopener'); }, textContent: D.t.viaWa }), node('a', { className: 'btn dark', href: `mailto:${D.mail}?subject=${encodeURIComponent('Global Trading')}&body=${encodeURIComponent(text)}`, textContent: D.t.viaMail })));
     }
     res.focus();
   });

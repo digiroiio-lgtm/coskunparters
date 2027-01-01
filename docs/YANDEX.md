@@ -39,7 +39,10 @@ npm run indexnow -- --send
 Yeni site canlı alan adında değilse komut kendisi durur.
 
 ### 4. Yandex Metrica
-Kurulu değildir. Ziyaretçi çerezi kullandığı için önce onay penceresi ve gizlilik metni gerekir.
+Kuruludur (`site.config.mjs` → `metrika`). Yalnızca ziyaretçi çerezleri kabul ederse çalışır; kod `src/assets/ga.js` içindedir.
+1. Hedefler → JavaScript olayı ile ekleyin: `whatsapp_click`, `phone_click`, `email_click`, `contact_form`.
+2. Webvisor'u kapalı tutun: form alanlarına yazılanları kaydedebilir.
+3. Yandex Webmaster'da sayacı siteye bağlayın.
 
 ### 5. Yandex Direct
 Rusya'da internet reklamının işaretlenmesi ve kaydı zorunludur. Reklam başlamadan önce hesabı kimin açacağı ve kaydı kimin yapacağı netleşmelidir.
