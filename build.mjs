@@ -25,7 +25,6 @@ import guides2027 from './src/content/guides-2027.mjs';
 import moneyGuides from './src/content/guides-money.mjs';
 import exportGuides from './src/content/guides-export.mjs';
 import { globalTrading, T as GTT } from './src/gt/render.mjs';
-import { lp as AVAR, render as avarPage } from './src/lp/avar.mjs';
 import { publishedState } from './server/catalog-state.mjs';
 
 const langs = [tr, en, ru];
@@ -283,12 +282,5 @@ writeFileSync(out + '/llms.txt', `${llmsHead}\n${[DEF, ...langs.filter((L) => L 
 const qa = (xs) => (xs ?? []).map(([q, a]) => `#### ${q}\n\n${plain(a)}`).join('\n\n');
 // Second way for Yandex to verify the site, because "/" redirects by language.
 if (cfg.yandexVerification) writeFileSync(`${out}/yandex_${cfg.yandexVerification}.html`, `<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>Verification: ${cfg.yandexVerification}</body></html>\n`);
-// Temporary client landing page (noindex, outside menus and sitemap). Shares only the fonts and the consent script with the site.
-{
-  const faces = readFileSync('src/assets/site.css', 'utf8').split('\n').filter((l) => l.startsWith('@font-face')).join('\n');
-  writeFileSync(out + '/assets/lp-avar.css', faces + '\n' + readFileSync('src/lp/avar.css', 'utf8')); cpSync('src/lp/avar.js', out + '/assets/lp-avar.js');
-  mkdirSync(`${out}/${AVAR.path}`, { recursive: true });
-  writeFileSync(`${out}/${AVAR.path}/index.html`, avarPage({ cfg, css: hash('src/lp/avar.css'), js: hash('src/lp/avar.js'), ga: gaV }));
-}
 writeFileSync(out + '/llms-full.txt', `${llmsHead}\nProducts below are sourced on request. Origin, price, capacity and availability are confirmed only in a written quotation.\n\n## Services\n\n${[...SERVICES, ...keys.filter((k) => en.pages[k].guide)].map((k) => { const p = en.pages[k]; return `### ${p.h1}\n\nURL: ${abs(path(en, k))}\n\n${p.lead}\n\n${qa(p.faq)}`; }).join('\n\n')}\n\n## Global Trading products\n\n${GT.products.map((p) => `### ${p.en.name}\n\nURL: ${abs(GT.url(en, 'p:' + p.key))}\nHS heading: ${p.hs}\n\n${p.en.lead}\n\n- Grades: ${p.en.grades.join('; ')}\n- Applications: ${p.en.uses.join('; ')}\n- Values to specify: ${p.en.spec.join('; ')}\n\n${qa(p.en.faq)}`).join('\n\n')}\n\n## Guides\n\n${GT.T.en.guides.map((g, i) => `### ${g[3]}\n\nURL: ${abs(GT.url(en, 'g:' + i))}\n\n${g[4]}\n\n${g[5].map(([h, x]) => `- ${h}: ${x}`).join('\n')}`).join('\n\n')}\n`);
 console.log(`Built ${langs.length * (keys.length + GT.keys.length)} pages into ${out}/ (${GT.keys.length} Global Trading pages per language)`);
