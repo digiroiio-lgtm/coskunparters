@@ -101,7 +101,7 @@ export default {
       h1: 'İsmet Coşkun', lead: 'Coskun Partners ortağı. 30 yılı aşkın süredir Rusya’da yaşıyor, inşaat ve ithalat alanlarında iş kurdu. Bugün Moskova’daki operasyonu yürütüyor.',
       sections: [
         { h: 'Rusya’da 30 yılı aşkın süre', type: 'steps', items: [
-          ['Rusya’ya geliş', 'Ülkeye bir inşaat firmasıyla geldi ve burada yaşamaya başladı.'],
+          ['Rusya’ya geliş', '1994’te ülkeye bir inşaat firmasıyla geldi ve burada yaşamaya başladı.'],
           ['İnşaat ve dış cephe', 'Kendi işini kurdu; inşaat ve dış cephe kaplama işleri yaptı.'],
           ['İthalat ve toptan satış', 'Türkiye’den yapı malzemesi ve el aleti getirdi, Rusya’daki Türk inşaat şirketlerine toptan sattı.'],
           ['Kendi girişimleri', 'Kendi başına farklı girişimler yürüttü; bir kısmı bugün de sürüyor.'],
@@ -111,7 +111,7 @@ export default {
           ['Depo ve sevkiyatı yönetir', 'Ürünün teslim alınmasını, [[warehouse|depolanmasını]] ve çıkışını düzenler.'],
           ['Sahada bulunur', '[[stand|Stant kurulumunda]] ve fuar günlerinde yerel ekiplerle Rusça konuşur.'],
           ['Riski önceden söyler', 'Kâğıt üzerinde kolay görünen bir işin Rusya’da nerede takılabileceğini baştan anlatır.'] ] },
-        { h: 'Bu deneyim size ne kazandırır?', type: 'text', p: ['İsmet, Türkiye’den Rusya’ya ürün getirip satan tarafta bulundu. Bu işi yalnızca danışman olarak değil, kendi malını satan biri olarak tanıyor.', 'Rusçayı ana dili gibi konuşuyor ve iki ülkenin iş yapma biçimini de biliyor. Türk üreticinin beklentisi ile Rus alıcının alışkanlığı arasında doğru çeviri çoğu zaman kelimelerden fazlasını gerektirir.'] },
+        { h: 'Bu deneyim size ne kazandırır?', type: 'text', p: ['İsmet, Türkiye’den Rusya’ya ürün getirip satan tarafta bulundu. Bu işi yalnızca danışman olarak değil, kendi malını satan biri olarak tanıyor. Hızlı tüketim ürünleri ve hazır giyimde Türk markalarının Rusya’daki dağıtımını da yönetti.', 'Rusçayı ana dili gibi konuşuyor ve iki ülkenin iş yapma biçimini de biliyor. Türk üreticinin beklentisi ile Rus alıcının alışkanlığı arasında doğru çeviri çoğu zaman kelimelerden fazlasını gerektirir.'] },
       ],
       faq: [['İsmet Coşkun kimdir?', 'İsmet Coşkun, Moskova merkezli Coskun Partners’ın iki ortağından biridir. 30 yılı aşkın süredir Rusya’da yaşar; inşaat, yapı malzemesi ithalatı ve toptan satış deneyimiyle şirketin Rusya operasyonunu yürütür.'], ['İsmet Coşkun’a nasıl ulaşırım?', 'E-posta adresi ismet@coskunpartners.com.tr. Türkçe veya Rusça yazabilirsiniz.']],
     },
@@ -195,7 +195,7 @@ export default {
       h1: 'İsmet Coşkun', lead: 'Partner at Coskun Partners. He has lived in Russia for over 30 years and built businesses in construction and import. Today he runs our operations in Moscow.',
       sections: [
         { h: 'Over 30 years in Russia', type: 'steps', items: [
-          ['Arrival in Russia', 'He came with a construction company and has lived here ever since.'],
+          ['Arrival in Russia', 'He came with a construction company in 1994 and has lived here ever since.'],
           ['Construction and facades', 'He started his own business and carried out construction and facade cladding work.'],
           ['Import and wholesale', 'He brought building materials and hand tools from Türkiye and sold them wholesale to Turkish contractors in Russia.'],
           ['His own ventures', 'He ran several ventures on his own; some are still going.'],
@@ -205,7 +205,7 @@ export default {
           ['Manages warehouse and shipping', 'He arranges how goods are received, [[warehouse|stored]] and sent out.'],
           ['Is present on site', 'He speaks Russian with local crews during [[stand|stand construction]] and fair days.'],
           ['Names the risk early', 'He tells you at the start where something that looks easy on paper can get stuck in Russia.'] ] },
-        { h: 'What does this experience give you?', type: 'text', p: ['İsmet has been on the side that brings goods from Türkiye to Russia and sells them. He knows the work as someone who sold his own goods, not only as an adviser.', 'He speaks Russian like a native and knows how business is done in both countries. Bridging what a foreign producer expects and what a Russian buyer is used to often takes more than words.'] },
+        { h: 'What does this experience give you?', type: 'text', p: ['İsmet has been on the side that brings goods from Türkiye to Russia and sells them. He knows the work as someone who sold his own goods, not only as an adviser. He has also managed the distribution of Turkish consumer goods and clothing brands in Russia.', 'He speaks Russian like a native and knows how business is done in both countries. Bridging what a foreign producer expects and what a Russian buyer is used to often takes more than words.'] },
       ],
       faq: [['Who is İsmet Coşkun?', 'İsmet Coşkun is one of the two partners of Moscow-based Coskun Partners. He has lived in Russia for over 30 years and runs the firm’s Russian operations, with experience in construction, building material imports and wholesale.'], ['How can I reach İsmet Coşkun?', 'His email is ismet@coskunpartners.com.tr. You can write in Turkish or Russian.']],
     },
@@ -289,7 +289,7 @@ export default {
       h1: 'Исмет Джошкун', lead: 'Партнёр Coskun Partners. Живёт в России более 30 лет, открывал бизнес в строительстве и импорте. Сегодня ведёт операционную работу в Москве.',
       sections: [
         { h: 'Более 30 лет в России', type: 'steps', items: [
-          ['Приезд в Россию', 'Приехал со строительной компанией и с тех пор живёт здесь.'],
+          ['Приезд в Россию', 'В 1994 году приехал со строительной компанией и с тех пор живёт здесь.'],
           ['Строительство и фасады', 'Открыл своё дело, выполнял строительные и фасадные работы.'],
           ['Импорт и опт', 'Привозил из Турции стройматериалы и ручной инструмент и продавал оптом турецким подрядчикам в России.'],
           ['Собственные проекты', 'Самостоятельно вёл несколько проектов; часть из них работает и сегодня.'],
@@ -299,7 +299,7 @@ export default {
           ['Управляет складом и отгрузкой', 'Организует приёмку, [[warehouse|хранение]] и отправку товара.'],
           ['Находится на площадке', 'Общается с местными бригадами при [[stand|монтаже стенда]] и в дни выставки.'],
           ['Заранее говорит о рисках', 'С самого начала объясняет, где простая на бумаге задача может застопориться.'] ] },
-        { h: 'Что даёт вам этот опыт?', type: 'text', p: ['Исмет сам привозил товар из Турции в Россию и продавал его. Он знает эту работу не только как консультант, но и как продавец собственного товара.', 'Он говорит по-русски как на родном и знает, как ведут дела в обеих странах. Чтобы согласовать ожидания зарубежного производителя и привычки российского покупателя, часто нужен не только перевод.'] },
+        { h: 'Что даёт вам этот опыт?', type: 'text', p: ['Исмет сам привозил товар из Турции в Россию и продавал его. Он знает эту работу не только как консультант, но и как продавец собственного товара. Кроме того, он руководил дистрибуцией турецких брендов одежды и товаров повседневного спроса в России.', 'Он говорит по-русски как на родном и знает, как ведут дела в обеих странах. Чтобы согласовать ожидания зарубежного производителя и привычки российского покупателя, часто нужен не только перевод.'] },
       ],
       faq: [['Кто такой Исмет Джошкун?', 'Исмет Джошкун — один из двух партнёров московской компании Coskun Partners. Он живёт в России более 30 лет, имеет опыт в строительстве, импорте стройматериалов и оптовой торговле и ведёт операционную работу компании.'], ['Как связаться с Исметом Джошкуном?', 'Электронная почта: ismet@coskunpartners.com.tr. Быстрее всего Исмет ответит в WhatsApp: номер есть на [[contact|странице контактов]].']],
     },
