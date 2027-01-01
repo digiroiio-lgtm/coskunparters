@@ -15,17 +15,17 @@ Her arama için tek sayfa vardır. Aynı konuda ikinci sayfa açılmamalıdır.
 | Sayfa (Türkçe) | Ana arama | İngilizce karşılığı |
 |---|---|---|
 | / | rusya fuar organizasyonu ve şirket kurma | moscow trade fairs and company formation |
-| /fuarcilik/ | rusya fuar organizasyonu | russia trade fair services |
-| /moskova-fuar-stant-kurulumu/ | moskova fuar standı | exhibition stand build moscow |
-| /moskova-fuar-tercumani/ | moskova fuar tercümanı | trade fair interpreter moscow |
-| /moskova-fuar-otel-transfer/ | moskova fuar otel transfer, moskova dmc | moscow dmc |
-| /moskova-fuar-takvimi-2027/ | moskova fuarları 2027 | moscow trade fair calendar 2027 |
-| /rusyada-sirket-kurma/ | rusya'da şirket kurma | company registration russia |
-| /rusyada-sirket-muhasebe-vergi/ | rusya şirket muhasebe vergi | russian company accounting |
-| /rusya-urun-sertifikasyonu/ | sgr belgesi, eac belgesi | eac sgr certification |
-| /eylul-fuari-sgr-takvimi/ | sgr ne kadar sürer | sgr timeline |
-| /chestny-znak/ | chestny znak nedir | chestny znak labelling |
-| /sirket-kurmadan-rusyada-satis/ | şirket kurmadan rusya'da satış | sell in russia without a company |
+| /tr/fuarcilik/ | rusya fuar organizasyonu | russia trade fair services |
+| /tr/moskova-fuar-stant-kurulumu/ | moskova fuar standı | exhibition stand build moscow |
+| /tr/moskova-fuar-tercumani/ | moskova fuar tercümanı | trade fair interpreter moscow |
+| /tr/moskova-fuar-otel-transfer/ | moskova fuar otel transfer, moskova dmc | moscow dmc |
+| /tr/moskova-fuar-takvimi-2027/ | moskova fuarları 2027 | moscow trade fair calendar 2027 |
+| /tr/rusyada-sirket-kurma/ | rusya'da şirket kurma | company registration russia |
+| /tr/rusyada-sirket-muhasebe-vergi/ | rusya şirket muhasebe vergi | russian company accounting |
+| /tr/rusya-urun-sertifikasyonu/ | sgr belgesi, eac belgesi | eac sgr certification |
+| /tr/eylul-fuari-sgr-takvimi/ | sgr ne kadar sürer | sgr timeline |
+| /tr/chestny-znak/ | chestny znak nedir | chestny znak labelling |
+| /tr/sirket-kurmadan-rusyada-satis/ | şirket kurmadan rusya'da satış | sell in russia without a company |
 
 Arama hacimleri ölçülmedi. Canlıya geçince Search Console ve Yandex Webmaster verisiyle güncellenecek.
 
@@ -65,7 +65,7 @@ Aynı niyetli aramalar: rusyada şirket kurma, rusya'da şirket açma, rusya'da 
 | Kâr vergisi %25, KDV %22 | Vergi tablosu |
 | Banka ve yaptırım kontrolü | Banka bölümü |
 | Hazır şirket riski | Sık sorulan sorular |
-| "Gerekli evraklar" (ilgili arama) | Ayrı rehber: /rusyada-sirket-kurma-gerekli-evraklar/ |
+| "Gerekli evraklar" (ilgili arama) | Ayrı rehber: /tr/rusyada-sirket-kurma-gerekli-evraklar/ |
 
 **Farkımız:** Sonuçlarda görülen "sermayenin %50'si kayıtta, kalanı 12 ayda" bilgisi OOO için geçerli değildir. 14-FZ sayılı yasanın 16. maddesine göre tamamı en geç 4 ayda ödenir. "Rus pasaportlu müdür şart" bilgisi de genel kural değildir. Sayfada ikisi de doğru yazıldı.
 
@@ -97,7 +97,7 @@ Kaynak: araç üzerinden web araması. Google Türkiye ekranıyla doğrulanmalı
 
 Kaynak: araç üzerinden web araması ve resmî metinler (ТР ТС 021/2011 madde 24, ТР ТС 009/2011). Google Türkiye ekranıyla doğrulanmalı.
 
-- SGR ve EAC farklı arama niyetleridir; iki ayrı sayfa var: /rusya-sgr-belgesi/ ve /rusya-urun-sertifikasyonu/ (EAC).
+- SGR ve EAC farklı arama niyetleridir; iki ayrı sayfa var: /tr/rusya-sgr-belgesi/ ve /tr/rusya-urun-sertifikasyonu/ (EAC).
 - Türkçe sonuçlarda belgelendirme firmaları baskın; "hijyen belgesi" ifadesi de aranıyor.
 - **Süre düzeltildi:** resmî inceleme en çok 30 takvim günü, test 2–6 hafta. "6–8 ay" yalnızca eksik dosya veya formül değişikliği olan işler için kullanılır.
 - Yabancı üretici kendi adına başvuramaz. Rakiplerin çoğu bunu açık yazmıyor.
@@ -119,10 +119,10 @@ Dört sayfa, dört ayrı arama niyeti. Aynı niyete ikinci sayfa açılmaz.
 
 | Sayfa | Hedef ifade | Bu sayfaya bağlanan diğer ifadeler |
 |---|---|---|
-| /rusya-ticaret-heyeti-organizasyonu/ | Rusya ticaret heyeti organizasyonu | iş heyeti, sektörel heyet, alım heyeti, Moskova iş gezisi |
-| /rusya-urge-organizasyonu/ | Rusya UR-GE organizasyonu | UR-GE destekleri 2027, desteklenen giderler |
-| /moskova-b2b-gorusme-distributor-bulma/ | Rusya'da distribütör bulma | B2B, müşteri, ithalatçı, bayi bulma |
-| /rusya-ticaret-heyetleri-takvimi-2027/ | Rusya ticaret heyetleri 2027 | sektör + Moskova heyeti |
+| /tr/rusya-ticaret-heyeti-organizasyonu/ | Rusya ticaret heyeti organizasyonu | iş heyeti, sektörel heyet, alım heyeti, Moskova iş gezisi |
+| /tr/rusya-urge-organizasyonu/ | Rusya UR-GE organizasyonu | UR-GE destekleri 2027, desteklenen giderler |
+| /tr/moskova-b2b-gorusme-distributor-bulma/ | Rusya'da distribütör bulma | B2B, müşteri, ithalatçı, bayi bulma |
+| /tr/rusya-ticaret-heyetleri-takvimi-2027/ | Rusya ticaret heyetleri 2027 | sektör + Moskova heyeti |
 
 - Önerilen diğer konular mevcut sayfalarda: fuar, stant, tercüman, takvim, otel ve transfer, pazara giriş.
 - UR-GE ile sektörel ticaret heyeti ayrı desteklerdir; metinlerde karıştırılmaz.
@@ -132,7 +132,7 @@ Dört sayfa, dört ayrı arama niyeti. Aynı niyete ikinci sayfa açılmaz.
 
 ## EUDR ve hammadde menşei (1 Ocak 2027)
 
-- Rehber: /uluslararasi-ticaret/ altında "EUDR: AB'ye ahşap ve kağıt". Hedef aramalar: EUDR nedir, EUDR ahşap, EUDR kağıt ihracatı, EUDR Türkiye, Rus kerestesi AB'ye satılır mı.
+- Rehber: /tr/uluslararasi-ticaret/ altında "EUDR: AB'ye ahşap ve kağıt". Hedef aramalar: EUDR nedir, EUDR ahşap, EUDR kağıt ihracatı, EUDR Türkiye, Rus kerestesi AB'ye satılır mı.
 - EUDR mineral veya metal kapsamaz. Metalde ayrı AB yaptırım kuralları geçerlidir: çelik (833/2014 madde 3g, girdi menşei dahil) ve işlenmemiş alüminyum (madde 3i, 7601).
 - **30 Haziran 2027'de** küçük firma tarihi, **30 Aralık 2027'de** yeni eklenen ürünler için rehberi güncelleyin.
 

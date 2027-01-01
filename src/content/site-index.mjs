@@ -1,0 +1,7 @@
+// HTML site index: every page of a language on one page, grouped. The list itself is built in build.mjs.
+const p = (slug, nav, title, desc, h1, lead, groups) => ({ slug, nav, short: nav, title, desc, h1, lead, groups, sections: [], faq: [] });
+export default {
+  tr: p('site-dizini', 'Site dizini', 'Site Dizini: Tüm Hizmet ve Rehberler | Coskun Partners', 'Coskun Partners sitesindeki bütün hizmet, rehber, ticaret ve ürün sayfalarının konu başlıklarına göre düzenlenmiş listesi.', 'Site dizini', 'Aradığınız hizmeti, rehberi veya ürünü konu başlığına göre bulun.', { guides: 'Rehberler', company: 'Kurumsal', trade: 'Global Trading', industries: 'Sektörler', products: 'Ürünler' }),
+  en: p('site-index', 'Site index', 'Site Index: All Services and Guides | Coskun Partners', 'A list of every service, guide, trade and product page on the Coskun Partners website, arranged by topic.', 'Site index', 'Find a service, guide or product by topic.', { guides: 'Guides', company: 'Company', trade: 'Global Trading', industries: 'Industries', products: 'Products' }),
+  ru: p('karta-sajta', 'Карта сайта', 'Карта сайта: все услуги и руководства | Coskun Partners', 'Список всех страниц сайта Coskun Partners по темам: услуги, руководства, международная торговля и товары.', 'Карта сайта', 'Найдите услугу, руководство или товар по теме.', { guides: 'Руководства', company: 'О компании', trade: 'Global Trading', industries: 'Отрасли', products: 'Товары' }),
+};

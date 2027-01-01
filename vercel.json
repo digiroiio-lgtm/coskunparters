@@ -18,8 +18,37 @@
   ],
   "redirects": [
     {
-      "source": "/uluslararasi-ticaret/ferro-titanyum/",
-      "destination": "/uluslararasi-ticaret/metaller-alasimlar/",
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "tr.*"
+        }
+      ],
+      "destination": "/tr/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "(ru|be|kk|uk).*"
+        }
+      ],
+      "destination": "/ru/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/tr/uluslararasi-ticaret/ferro-titanyum/",
+      "destination": "/tr/uluslararasi-ticaret/metaller-alasimlar/",
       "permanent": false
     },
     {
@@ -36,11 +65,6 @@
       "source": "/global-trading/(.*)",
       "destination": "/en/global-trading/$1",
       "permanent": false
-    },
-    {
-      "source": "/tr/(.*)",
-      "destination": "/$1",
-      "permanent": true
     },
     {
       "source": "/hello-world/",
@@ -65,6 +89,31 @@
     {
       "source": "/sitemap_index.xml",
       "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/hakkimizda/",
+      "destination": "/tr/hakkimizda/",
+      "permanent": true
+    },
+    {
+      "source": "/fuarcilik/",
+      "destination": "/tr/fuarcilik/",
+      "permanent": true
+    },
+    {
+      "source": "/iletisim/",
+      "destination": "/tr/iletisim/",
+      "permanent": true
+    },
+    {
+      "source": "/rusya-danismanlik/",
+      "destination": "/tr/rusya-danismanlik/",
+      "permanent": true
+    },
+    {
+      "source": "/uluslararasi-ticaret/(.*)",
+      "destination": "/tr/uluslararasi-ticaret/$1",
       "permanent": true
     }
   ],

@@ -36,7 +36,7 @@ Veritabanı bağlanana kadar teklif formu kayıt yapmaz; ziyaretçiye bunu açı
 | İzleyici | Yalnızca görüntüleme |
 
 ## Sistemin zorladığı kurallar
-- 15 uygunluk kontrolü onaylanmadan fırsat "Teklif hazırlığı" aşamasına geçmez. Onay için kanıt yazılması gerekir.
+- 16 uygunluk kontrolü onaylanmadan fırsat "Teklif hazırlığı" aşamasına geçmez. Onay için kanıt yazılması gerekir.
 - Alıcı, tedarikçi, ürün, varış, menşe, transit veya ödeyen taraf değişirse onaylar sıfırlanır.
 - Beyan edilen menşe üretim ülkesinden farklıysa fırsat ilerlemez; yönetici dahil kimse bu engeli aşamaz. Transit geçiş veya yeniden faturalama menşeyi değiştirmez.
 - "Sözleşme" ve sonrası için tedarikçinin yazılı yetkisi kayıtlı olmalıdır.
@@ -47,7 +47,7 @@ Veritabanı bağlanana kadar teklif formu kayıt yapmaz; ziyaretçiye bunu açı
 ## Yeni dil eklemek
 1. `src/content/xx.mjs` dosyasını oluşturun (Arapça için `dir: 'rtl'`).
 2. `src/gt/text.mjs` ve `src/gt/catalog.mjs` içine aynı dil anahtarını ekleyin.
-3. `build.mjs` içindeki `langs` listesine ekleyin. Adresler, hreflang ve sitemap kendiliğinden oluşur.
+3. `build.mjs` içindeki `langs` ve `check.mjs` içindeki dil klasörü kuralı ekleyin. Adresler, hreflang ve sitemap kendiliğinden oluşur.
 
 ## Kapsam dışında kalanlar
 - Yaptırım taraması otomatik değildir; panelde elle kaydedilir.

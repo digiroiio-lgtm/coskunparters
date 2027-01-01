@@ -1,6 +1,6 @@
 # Coskun Partners web sitesi
 
-Türkçe (varsayılan, `/`), İngilizce (`/en/`) ve Rusça (`/ru/`) statik web sitesi.
+Türkçe (`/tr/`), İngilizce (`/en/`, varsayılan) ve Rusça (`/ru/`) statik web sitesi.
 
 | Ne değişecek? | Dosya |
 |---|---|

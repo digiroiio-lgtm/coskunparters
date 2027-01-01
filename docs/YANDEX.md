@@ -9,7 +9,7 @@ Rusça sayfalarda öncelik Yandex, Türkçe ve İngilizce sayfalarda Google'dır
 | Rusça adres, başlık, açıklama, H1 ve H2 | Her sayfada ayrı yazıldı, çeviri kopyası değil |
 | Organizasyon bilgisi | Her sayfanın altında görünür adres, telefon ve e-posta; schema.org microdata ile işaretli. Ayrıca JSON-LD var |
 | `robots.txt` | Yandex için ayrı bölüm ve `Clean-param`: reklam etiketli adresler kopya sayfa sayılmaz |
-| Sitemap | Rusça sayfalar ayrı dosyalarda: `sitemap-ru-pages.xml`, `-categories`, `-products` |
+| Sitemap | Rusça sayfalar ayrı dosyalarda: `sitemap-ru-services.xml`, `-guides`, `-company`, `-trade`, `-industries`, `-products` |
 | IndexNow | Anahtar ve gönderim komutu hazır |
 | Doğrulama kodu alanı | `site.config.mjs` → `yandexVerification` |
 
@@ -18,7 +18,7 @@ Rusça sayfalarda öncelik Yandex, Türkçe ve İngilizce sayfalarda Google'dır
 ### 1. Yandex Webmaster
 1. webmaster.yandex.com adresinde siteyi ekleyin.
 2. **Meta etiketi** yöntemini seçin, kodu `site.config.mjs` içine yazın, siteyi yayınlayın, **Doğrula** düğmesine basın.
-3. Sitemap olarak `https://www.coskunpartners.com.tr/sitemap.xml` ekleyin.
+3. Sitemap olarak `https://coskunpartnersglobal.com/sitemap.xml` ekleyin.
 4. Bölge ayarında Moskova'yı seçin, kanıt olarak `/ru/kontakty/` sayfasını gösterin.
 5. GET parametreleri aracında uyarı olup olmadığına bakın. Çelişki varsa indekslemeyi yasaklayan kural geçerli olur.
 6. **Alice AI görünürlüğü** aracını ayda bir kontrol edin. Yandex bu aracı Ocak 2026'da ekledi.

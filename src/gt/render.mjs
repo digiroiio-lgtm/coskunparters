@@ -17,7 +17,7 @@ export function globalTrading({ langs, cfg, esc, home, mainPath, wa, overrides }
     // Products written entirely in the admin panel.
     .concat([...(overrides?.values() ?? [])].filter((o) => !o.builtin && o.content && categories.some((c) => c.key === o.categories[0])).map((o) => ({ key: o.key, cats: o.categories.filter((k) => categories.some((c) => c.key === k)), img: categories.find((c) => c.key === o.categories[0]).img, hs: o.hs ?? '-', units, status: o.status, featured: o.featured, restricted: o.restricted, facts: o.facts ?? {}, ...o.content })))
     .filter((p) => p.status === 'sourcing' || p.status === 'verified');
-  const base = (L) => (L.lang === 'tr' ? '/' : `/${L.lang}/`) + T[L.lang].slug + '/';
+  const base = (L) => `/${L.lang}/` + T[L.lang].slug + '/';
   const inCat = (k) => products.filter((p) => p.cats.includes(k));
   const slugOf = (L, key) => {
     const [t, id] = key.split(':'), G = T[L.lang];

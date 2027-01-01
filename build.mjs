@@ -9,14 +9,16 @@ import { mark, markBox, word, wordBox } from './src/logo.mjs';
 import fairPages, { fairs as FAIRS, homeCopy } from './src/content/fair-pages.mjs';
 import sgrPage from './src/content/sgr.mjs';
 import deleg, { planner as PLAN } from './src/content/delegation-pages.mjs';
+import siteIndex from './src/content/site-index.mjs';
 import guides, { guidesFor } from './src/content/guides.mjs';
 import { globalTrading, T as GTT } from './src/gt/render.mjs';
 import { publishedState } from './server/catalog-state.mjs';
 
 const langs = [tr, en, ru];
 const GF = {}; // eligibility form copy per language
-for (const L of langs) { const { form, ...pages } = guides[L.lang]; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], { sgr: sgrPage[L.lang] }, deleg[L.lang]); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
+for (const L of langs) { const { form, ...pages } = guides[L.lang]; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], { sgr: sgrPage[L.lang] }, deleg[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
 const FAIR = ['fairs', 'stand', 'interp', 'dmc', 'calendar'];
+const DEF = langs.find((L) => L.lang === cfg.defaultLang);
 const DELEG = ['heyet', 'urge', 'b2b', 'heyetcal'];
 const SETUP = ['company', 'consulting', 'cert', 'sgr', 'znak', 'warehouse', 'invest'];
 const SERVICES = [...FAIR, ...DELEG, ...SETUP];
@@ -25,7 +27,7 @@ const hash = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').sli
 const cssV = hash('src/assets/site.css'), jsV = hash('src/assets/site.js'), gcssV = hash('src/assets/gt.css'), gjsV = hash('src/assets/gt.js');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const path = (L, k) => (L.lang === 'tr' ? '/' : `/${L.lang}/`) + (L.pages[k].slug ? L.pages[k].slug + '/' : '');
+const path = (L, k) => `/${L.lang}/` + (L.pages[k].slug ? L.pages[k].slug + '/' : '');
 const abs = (p) => cfg.url + p;
 const rich = (L, s) => esc(s).replace(/\[\[(\w+)\|(.+?)\]\]/g, (_, k, t) => `<a href="${path(L, k)}">${t}</a>`);
 const plain = (s) => s.replace(/\[\[\w+\|(.+?)\]\]/g, '$1');
@@ -115,11 +117,11 @@ const guideEnd = (L, p) => `<section class="sec"><div class="wrap"><p class="not
 function schema(L, k) {
   const p = L.pages[k], url = abs(path(L, k)), org = cfg.url + '/#organization';
   const g = [
-    { '@type': 'ProfessionalService', '@id': org, name: cfg.brand, alternateName: 'Coşkun Partners', url: cfg.url + '/', logo: abs('/assets/logo.png'), image: abs(`/assets/og-${L.lang}.png`), description: L.pages.home.desc,
+    { '@type': 'ProfessionalService', '@id': org, name: cfg.brand, alternateName: ['Coşkun Partners', 'Coskun Partners Global'], url: abs(path(DEF, 'home')), logo: abs('/assets/logo.png'), image: abs(`/assets/og-${L.lang}.png`), description: L.pages.home.desc,
       email: cfg.emails[0], telephone: [cfg.phones.ru[0], cfg.phones.tr[0]], address: { '@type': 'PostalAddress', streetAddress: L.ui.address.slice(0, 2).join(', '), addressLocality: L.lang === 'tr' ? 'Moskova' : L.lang === 'ru' ? 'Москва' : 'Moscow', postalCode: cfg.postalCode, addressCountry: 'RU' },
       geo: { '@type': 'GeoCoordinates', latitude: cfg.geo[0], longitude: cfg.geo[1] }, hasMap: cfg.map, openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
       areaServed: [{ '@type': 'Country', name: 'Russia' }, { '@type': 'Country', name: 'Türkiye' }], knowsLanguage: ['tr', 'ru', 'en'], knowsAbout: SERVICES.map((s) => L.pages[s].short) },
-    { '@type': 'WebSite', '@id': cfg.url + '/#website', url: cfg.url + '/', name: cfg.brand, publisher: { '@id': org }, inLanguage: ['tr', 'en', 'ru'] },
+    { '@type': 'WebSite', '@id': cfg.url + '/#website', url: cfg.url + '/', name: cfg.brand, alternateName: 'Coskun Partners Global', publisher: { '@id': org }, inLanguage: ['tr', 'en', 'ru'] },
     { '@type': k === 'about' ? 'AboutPage' : k === 'contact' ? 'ContactPage' : 'WebPage', '@id': url + '#webpage', url, name: p.title, description: p.desc, inLanguage: L.lang, isPartOf: { '@id': cfg.url + '/#website' }, about: { '@id': org }, ...(p.date ? { dateModified: p.date } : {}) },
   ];
   if (k !== 'home') g.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: L.ui.home, item: abs(path(L, 'home')) }, { '@type': 'ListItem', position: 2, name: p.nav, item: url }] });
@@ -146,7 +148,7 @@ function layout(L, k, body, { noindex, gt } = {}) {
 <title>${esc(title)}</title>
 ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="description" content="${esc(p.desc)}"><meta name="robots" content="${robots}">
 <link rel="canonical" href="${url}">
-${gt ? '' : `<link rel="alternate" type="text/markdown" href="${mdPath(L, k)}">`}${langs.map((M) => `<link rel="alternate" hreflang="${M.lang}" href="${abs(pathOf(M))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${abs(pathOf(tr))}">
+${gt ? '' : `<link rel="alternate" type="text/markdown" href="${mdPath(L, k)}">`}${langs.map((M) => `<link rel="alternate" hreflang="${M.lang}" href="${abs(pathOf(M))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${abs(pathOf(DEF))}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${cfg.brand}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${L.locale}">${langs.filter((M) => M !== L).map((M) => `<meta property="og:locale:alternate" content="${M.locale}">`).join('')}<meta property="og:image" content="${abs(`/assets/og-${L.lang}.png`)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 ${gt ? ld(GT.schema(L, gt, abs)) : schema(L, k)}`}
 ${cfg.yandexVerification ? `<meta name="yandex-verification" content="${esc(cfg.yandexVerification)}">` : ''}${cfg.googleVerification ? `<meta name="google-site-verification" content="${esc(cfg.googleVerification)}">` : ''}
@@ -162,7 +164,7 @@ ${langNav(L, pathOf)}<a class="btn gold small" href="${path(L, 'contact')}">${es
 ${navGroups(L).map(([t, xs]) => `<nav aria-label="${esc(t)}"><h2>${esc(t)}</h2>${xs.map((x) => link(x, L.pages[x].nav)).join('')}</nav>`).join('')}
 <div itemscope itemtype="https://schema.org/Organization" class="org"><meta itemprop="name" content="${cfg.brand}"><link itemprop="url" href="${cfg.url}/"><h2>${esc(L.pages.contact.nav)}</h2><a itemprop="telephone" content="${cfg.phones.tr[0]}" href="tel:${cfg.phones.tr[0]}">${cfg.phones.tr[1]}</a><a itemprop="telephone" content="${cfg.phones.ru[0]}" href="tel:${cfg.phones.ru[0]}">${cfg.phones.ru[1]}</a>${cfg.emails.map((e) => `<a itemprop="email" href="mailto:${e}">${e}</a>`).join('')}<h2>${esc(u.office)}</h2><address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><meta itemprop="postalCode" content="${cfg.postalCode}"><span itemprop="streetAddress">${esc(u.address[0])}<br>${esc(u.address[1])}</span><br><span itemprop="addressLocality">${esc(u.address[2].split(', ')[0])}</span>, <span itemprop="addressCountry">${esc(u.address[2].split(', ')[1])}</span></address><a href="${cfg.map}" rel="noopener">${esc(u.map)}</a></div>
 <div><a href="${GT.url(L, 'hub')}">Global Trading</a>${link('about')}</div>
-<p class="legal">© ${new Date().getFullYear()} ${cfg.brand}. ${esc(u.rights)} <a href="${path(L, 'privacy')}">${esc(L.pages.privacy.nav)}</a></p></div></footer>
+<p class="legal">© ${new Date().getFullYear()} ${cfg.brand}. ${esc(u.rights)} <a href="${path(L, 'index')}">${esc(L.pages.index.nav)}</a> <a href="${path(L, 'privacy')}">${esc(L.pages.privacy.nav)}</a></p></div></footer>
 ${k === 'contact' || gt === 'rfq' || gt === 'supplier' ? '' : `<div class="quick"><a href="tel:${cfg.phones[L.lang === 'tr' ? 'tr' : 'ru'][0]}">${esc(u.call)}</a><a href="${wa(u.waText)}" rel="noopener">WhatsApp</a></div>`}
 </body></html>`;
 }
@@ -175,23 +177,30 @@ function markdown(L, k) {
   const sec = (s) => `## ${s.h}\n\n${s.type === 'table' ? `${s.p ? ab(s.p) + '\n\n' : ''}${tbl(s.head, s.rows)}` : s.type === 'text' || s.type === 'znak' ? s.p.map(ab).join('\n\n') : `${s.p ? ab(s.p) + '\n\n' : ''}${s.items.map(([t, x], i) => `${s.type === 'steps' ? i + 1 + '.' : '-'} **${t}:** ${ab(x)}`).join('\n')}`}`;
   const home = k === 'home' ? [`## ${p.fairH}\n\n${p.fairP}\n\n${FAIR.map((x) => `- [${L.pages[x].short}](${abs(path(L, x))}): ${L.pages[x].blurb}`).join('\n')}`, `## ${p.delH}\n\n${p.delP}\n\n${DELEG.map((x) => `- [${L.pages[x].short}](${abs(path(L, x))}): ${L.pages[x].blurb}`).join('\n')}`, `## ${p.setH}\n\n${p.setP}\n\n${SETUP.map((x) => `- [${L.pages[x].short}](${abs(path(L, x))}): ${L.pages[x].blurb}`).join('\n')}`, `## ${p.pathH}\n\n${tbl(p.pathHead, p.paths.map(([a, b, c]) => [a, b, c]))}`] : [];
   const contactMd = k === 'contact' ? [`- ${L.ui.trLine}: ${cfg.phones.tr[1]}\n- ${L.ui.ruLine}: ${cfg.phones.ru[1]}\n- ${L.ui.email}: ${cfg.emails.join(', ')}\n- ${L.ui.office}: ${L.ui.address.join(', ')}\n- ${L.ui.postal}: ${cfg.postalCode}\n- ${L.ui.way}\n- ${L.ui.hours}: ${L.ui.hoursText}. ${L.ui.hoursNote}`] : [];
-  return [`# ${p.h1}`, `${abs(path(L, k))}`, p.lead, ...home, ...contactMd, ...(p.sections ?? []).map(sec), ...(p.faq?.length ? [`## ${L.ui.faq}`, ...p.faq.map(([q, a]) => `### ${q}\n\n${ab(a)}`)] : [])].join('\n\n') + '\n';
+  return [`# ${p.h1}`, `${abs(path(L, k))}`, p.lead, ...home, ...contactMd, ...(k === 'index' ? indexGroups(L).map(([t, xs]) => `## ${t}\n\n${xs.map(([n, u]) => `- [${n}](${abs(u)})`).join('\n')}`) : []), ...(p.sections ?? []).map(sec), ...(p.faq?.length ? [`## ${L.ui.faq}`, ...p.faq.map(([q, a]) => `### ${q}\n\n${ab(a)}`)] : [])].join('\n\n') + '\n';
 }
 
+// Site index groups, shared by the HTML page and its Markdown copy: [heading, [[title, address], ...]].
+function indexGroups(L) {
+  const g = L.pages.index.groups, page = (k) => [L.pages[k].short ?? L.pages[k].nav, path(L, k)], gt = (k) => [GT.meta(L, k)[0].split(' | ')[0], GT.url(L, k)];
+  const open = GT.keys.filter((k) => GT.meta(L, k)[2] !== 'noindex');
+  return [...navGroups(L).map(([t, ks]) => [t, ks.map(page)]), [g.guides, [...keys.filter((k) => L.pages[k].guide).map(page), ...open.filter((k) => k.startsWith('g:')).map(gt)]],
+    [g.trade, open.filter((k) => !/^(p|cat|g):/.test(k)).map(gt)], [g.industries, open.filter((k) => k.startsWith('cat:')).map(gt)], [g.products, open.filter((k) => k.startsWith('p:')).map(gt)], [g.company, ['home', 'about', 'contact', 'privacy'].map(page)]];
+}
 function inner(L, k) {
   const p = L.pages[k];
   const act = SERVICES.includes(k) ? `<div class="btns"><a class="btn gold" href="${path(L, 'contact')}">${esc(L.ui.quote)}</a><a class="btn line" href="${wa(L.ui.waText)}" rel="noopener">${esc(L.ui.whatsapp)}</a></div>` : '';
   return `<section class="page-h"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="${path(L, 'home')}">${esc(L.ui.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.nav)}</span></nav><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>${p.guide ? '' : act}${p.date ? guideMeta(L, p) : ''}</div>${logo('ph-m')}</section>
-${k === 'contact' ? contact(L) : p.sections.map((s) => section(L, s)).join('\n')}${faqBlock(L, p.faq)}${p.guide || p.src ? guideEnd(L, p) : ''}${p.planner ? plannerForm(L) : ''}${hasForm(L, k) ? leadForm(L, k) : ''}${guidesFor[k] ? block(GF[L.lang].guides, serviceRows(L, guidesFor[k])) : ''}${p.related ? block(L.ui.related, serviceRows(L, p.related), 'rel') : ''}${k === 'contact' || k === 'privacy' ? '' : cta(L)}`;
+${k === 'index' ? `<section class="sec"><div class="wrap dir">${indexGroups(L).map(([t, xs]) => `<div><h2>${esc(t)}</h2><ul>${xs.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('')}</div></section>` : k === 'contact' ? contact(L) : p.sections.map((s) => section(L, s)).join('\n')}${faqBlock(L, p.faq)}${p.guide || p.src ? guideEnd(L, p) : ''}${p.planner ? plannerForm(L) : ''}${hasForm(L, k) ? leadForm(L, k) : ''}${guidesFor[k] ? block(GF[L.lang].guides, serviceRows(L, guidesFor[k])) : ''}${p.related ? block(L.ui.related, serviceRows(L, p.related), 'rel') : ''}${k === 'contact' || k === 'privacy' ? '' : cta(L)}`;
 }
 
+const keys = Object.keys(tr.pages);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out + '/assets', { recursive: true });
 cpSync('src/assets', out + '/assets', { recursive: true });
 writeFileSync(out + '/assets/wordmark.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${wordBox}"><path id="w" fill="currentColor" d="${word}"/></svg>`);
 if (existsSync('src/static')) cpSync('src/static', out, { recursive: true });
 
-const keys = Object.keys(tr.pages);
 for (const L of langs) for (const k of keys) {
   const dir = out + path(L, k);
   mkdirSync(dir, { recursive: true });
@@ -207,9 +216,10 @@ for (const L of langs) for (const key of GT.keys) {
 writeFileSync(out + '/404.html', layout(tr, 'home', `<section class="page-h"><div class="wrap">${langs.map((L) => `<div class="nf" lang="${L.lang}">${L === tr ? `<h1>${esc(L.ui.notFoundT)}</h1>` : `<h2>${esc(L.ui.notFoundT)}</h2>`}<p>${esc(L.ui.notFoundP)} <a href="${path(L, 'home')}">${esc(L.ui.backHome)}</a></p></div>`).join('')}</div></section>`, { noindex: true }));
 
 // Sitemap index, then one file per language and page group.
-const smUrl = (pathOf, L, lastmod) => `<url><loc>${abs(pathOf(L))}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${langs.map((M) => `<xhtml:link rel="alternate" hreflang="${M.lang}" href="${abs(pathOf(M))}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(pathOf(tr))}"/></url>`;
+const smUrl = (pathOf, L, lastmod) => `<url><loc>${abs(pathOf(L))}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${langs.map((M) => `<xhtml:link rel="alternate" hreflang="${M.lang}" href="${abs(pathOf(M))}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(pathOf(DEF))}"/></url>`;
 const gtKeys = GT.keys.filter((k) => GT.meta(tr, k)[2] !== 'noindex');
-const groups = { pages: (L) => [...keys.map((k) => smUrl((M) => path(M, k), L)), ...gtKeys.filter((k) => !/^(p|cat):/.test(k)).map((k) => smUrl((M) => GT.url(M, k), L, GT.lastmod))], categories: (L) => gtKeys.filter((k) => k.startsWith('cat:')).map((k) => smUrl((M) => GT.url(M, k), L, GT.lastmod)), products: (L) => gtKeys.filter((k) => k.startsWith('p:')).map((k) => smUrl((M) => GT.url(M, k), L, GT.lastmod)) };
+const pageUrls = (L, ks) => ks.map((k) => smUrl((M) => path(M, k), L, L.pages[k].date)), isGuide = (k) => !!tr.pages[k].guide;
+const groups = { services: (L) => pageUrls(L, SERVICES), guides: (L) => [...pageUrls(L, keys.filter(isGuide)), ...gtKeys.filter((k) => k.startsWith('g:')).map((k) => smUrl((M) => GT.url(M, k), L, GT.lastmod))], company: (L) => pageUrls(L, keys.filter((k) => !SERVICES.includes(k) && !isGuide(k))), trade: (L) => gtKeys.filter((k) => !/^(p|cat|g):/.test(k)).map((k) => smUrl((M) => GT.url(M, k), L, GT.lastmod)), industries: (L) => gtKeys.filter((k) => k.startsWith('cat:')).map((k) => smUrl((M) => GT.url(M, k), L, GT.lastmod)), products: (L) => gtKeys.filter((k) => k.startsWith('p:')).map((k) => smUrl((M) => GT.url(M, k), L, GT.lastmod)) };
 const maps = [];
 for (const L of langs) for (const [g, f] of Object.entries(groups)) {
   const urls = f(L); if (!urls.length) continue;
@@ -220,9 +230,9 @@ writeFileSync(out + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<si
 writeFileSync(`${out}/${cfg.indexNowKey}.txt`, cfg.indexNowKey);
 const rules = 'Allow: /\nDisallow: /admin/\nDisallow: /api/';
 writeFileSync(out + '/robots.txt', `# Search engines and AI assistants are welcome.\nUser-agent: *\n${rules}\n\n# Yandex: ad and filter parameters do not create new pages\nUser-agent: Yandex\n${rules}\nClean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&gclid&ysclid&region\n\nSitemap: ${cfg.url}/sitemap.xml\n`);
-const llmsHead = `# ${cfg.brand}\n\n> ${en.pages.home.lead}\n\n- Office: ${en.ui.address.join(', ')}\n- Phone: ${cfg.phones.ru[1]} (Russia), ${cfg.phones.tr[1]} (Turkey, WhatsApp)\n- Email: ${cfg.emails.join(', ')}\n- Languages: Turkish, English, Russian\n`;
-const llmsList = (L) => `## ${L.name}\n\n${keys.filter((k) => k !== 'privacy').map((k) => `- [${L.pages[k].h1}](${abs(path(L, k))}): ${L.pages[k].desc}`).join('\n')}\n\n### Global Trading (${L.name})\n\n${gtKeys.map((k) => `- [${GT.meta(L, k)[0].split(' | ')[0]}](${abs(GT.url(L, k))}): ${GT.meta(L, k)[1]}`).join('\n')}`;
-writeFileSync(out + '/llms.txt', `${llmsHead}\n${langs.map(llmsList).join('\n\n')}\n`);
+const llmsHead = `# ${cfg.brand}\n\n> ${en.pages.home.lead}\n\n- Office: ${en.ui.address.join(', ')}\n- Phone: ${cfg.phones.ru[1]} (Russia), ${cfg.phones.tr[1]} (Turkey, WhatsApp)\n- Email: ${cfg.emails.join(', ')}\n- Languages: Turkish, English, Russian\n- Website: ${cfg.url}/ (English /en/, Turkish /tr/, Russian /ru/)\n- Markdown copies: ${langs.map((L) => abs(`/md/${L.lang}/index.md`)).join(', ')}\n`;
+const llmsList = (L) => `## ${L.name}\n\n${keys.filter((k) => !['privacy', 'index'].includes(k)).map((k) => `- [${L.pages[k].h1}](${abs(path(L, k))}): ${L.pages[k].desc}`).join('\n')}\n\n### Global Trading (${L.name})\n\n${gtKeys.map((k) => `- [${GT.meta(L, k)[0].split(' | ')[0]}](${abs(GT.url(L, k))}): ${GT.meta(L, k)[1]}`).join('\n')}`;
+writeFileSync(out + '/llms.txt', `${llmsHead}\n${[DEF, ...langs.filter((L) => L !== DEF)].map(llmsList).join('\n\n')}\n`);
 const qa = (xs) => (xs ?? []).map(([q, a]) => `#### ${q}\n\n${plain(a)}`).join('\n\n');
 writeFileSync(out + '/llms-full.txt', `${llmsHead}\nProducts below are sourced on request. Origin, price, capacity and availability are confirmed only in a written quotation.\n\n## Services\n\n${[...SERVICES, ...keys.filter((k) => en.pages[k].guide)].map((k) => { const p = en.pages[k]; return `### ${p.h1}\n\nURL: ${abs(path(en, k))}\n\n${p.lead}\n\n${qa(p.faq)}`; }).join('\n\n')}\n\n## Global Trading products\n\n${GT.products.map((p) => `### ${p.en.name}\n\nURL: ${abs(GT.url(en, 'p:' + p.key))}\nHS heading: ${p.hs}\n\n${p.en.lead}\n\n- Grades: ${p.en.grades.join('; ')}\n- Applications: ${p.en.uses.join('; ')}\n- Values to specify: ${p.en.spec.join('; ')}\n\n${qa(p.en.faq)}`).join('\n\n')}\n\n## Guides\n\n${GT.T.en.guides.map((g, i) => `### ${g[3]}\n\nURL: ${abs(GT.url(en, 'g:' + i))}\n\n${g[4]}\n\n${g[5].map(([h, x]) => `- ${h}: ${x}`).join('\n')}`).join('\n\n')}\n`);
 console.log(`Built ${langs.length * (keys.length + GT.keys.length)} pages into ${out}/ (${GT.keys.length} Global Trading pages per language)`);

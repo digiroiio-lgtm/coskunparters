@@ -6,6 +6,7 @@ const port = process.env.PORT || 3000;
 http.createServer(async (req, res) => {
   const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p.startsWith('/api/')) return handler(req, res);
+  if (p === '/') { const al = req.headers['accept-language'] ?? ''; res.writeHead(307, { location: /^tr/i.test(al) ? '/tr/' : /^(ru|be|kk|uk)/i.test(al) ? '/ru/' : '/en/' }); return res.end(); } // same rule as vercel.json
   const f = 'dist' + (p.endsWith('/') ? p + 'index.html' : p);
   try { if (p.includes('..')) throw 0; const b = await readFile(f); res.setHeader('content-type', T[extname(f)] || 'application/octet-stream'); res.end(b); } catch { res.statusCode = 404; res.end(await readFile('dist/404.html')); }
 }).listen(port, () => console.log(`http://localhost:${port}`));
