@@ -37,7 +37,7 @@ const SETUP = ['company', 'consulting', 'cert', 'sgr', 'znak', 'warehouse', 'inv
 const SERVICES = [...FAIR, ...DELEG, ...SETUP];
 const out = 'dist';
 const hash = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
-const cssV = hash('src/assets/site.css'), jsV = hash('src/assets/site.js'), gcssV = hash('src/assets/gt.css'), gjsV = hash('src/assets/gt.js');
+const cssV = hash('src/assets/site.css'), jsV = hash('src/assets/site.js'), gcssV = hash('src/assets/gt.css'), gjsV = hash('src/assets/gt.js'), gaV = hash('src/assets/ga.js');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const path = (L, k) => `/${L.lang}/` + (L.pages[k].slug ? L.pages[k].slug + '/' : '');
@@ -181,7 +181,7 @@ ${gt ? '' : `<link rel="alternate" type="text/markdown" href="${mdPath(L, k)}">`
 ${gt ? ld(GT.schema(L, gt, abs)) : schema(L, k)}`}
 ${cfg.yandexVerification ? `<meta name="yandex-verification" content="${esc(cfg.yandexVerification)}">` : ''}${cfg.googleVerification ? `<meta name="google-site-verification" content="${esc(cfg.googleVerification)}">` : ''}
 <meta name="theme-color" content="#0d1f36"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${fonts}<link rel="stylesheet" href="/assets/site.css?v=${cssV}">${gt || k === 'home' || hasForm(L, k) || L.pages[k]?.planner ? `<link rel="stylesheet" href="/assets/gt.css?v=${gcssV}">` : ''}${gt === 'fit' ? `<script type="module" src="/assets/fit.js?v=${hash('src/assets/fit.js')}"></script>` : ''}${gt || hasForm(L, k) ? `<script src="/assets/gt.js?v=${gjsV}" defer></script>` : ''}<script src="/assets/site.js?v=${jsV}" defer></script></head>
+${fonts}<link rel="stylesheet" href="/assets/site.css?v=${cssV}">${gt || k === 'home' || hasForm(L, k) || L.pages[k]?.planner ? `<link rel="stylesheet" href="/assets/gt.css?v=${gcssV}">` : ''}${cfg.ga4 ? `<script src="/assets/ga.js?v=${gaV}" data-id="${cfg.ga4}" data-host="${new URL(cfg.url).hostname}" defer></script>` : ''}${gt === 'fit' ? `<script type="module" src="/assets/fit.js?v=${hash('src/assets/fit.js')}"></script>` : ''}${gt || hasForm(L, k) ? `<script src="/assets/gt.js?v=${gjsV}" defer></script>` : ''}<script src="/assets/site.js?v=${jsV}" defer></script></head>
 <body${gt ? ' class="gt"' : ''}><a class="skip" href="#main">${esc(u.skip)}</a>
 <header class="top"><div class="wrap"><a class="brand" href="${path(L, 'home')}" aria-label="${cfg.brand}">${logo()}${wordmark}</a>
 <nav class="desk" aria-label="${esc(u.menu)}">${navGroups(L).map(([t, xs]) => `<details class="drop"${xs.includes(k) && !gt ? ' data-on' : ''}><summary>${esc(t)}</summary><div>${xs.map((x) => link(x, L.pages[x].short)).join('')}</div></details>`).join('')}${GT.mega(L)}${link('about')}${link('contact')}</nav>
@@ -192,8 +192,9 @@ ${langNav(L, pathOf)}<a class="btn gold small" href="${path(L, 'contact')}">${es
 ${navGroups(L).map(([t, xs]) => `<nav aria-label="${esc(t)}"><h2>${esc(t)}</h2>${xs.map((x) => link(x, L.pages[x].nav)).join('')}</nav>`).join('')}
 <div itemscope itemtype="https://schema.org/Organization" class="org"><meta itemprop="name" content="${cfg.brand}"><link itemprop="url" href="${cfg.url}/"><h2>${esc(L.pages.contact.nav)}</h2>${ordered(L).map(([x, c]) => `<b class="who">${esc(PEOPLE[x].name[L.lang])}</b><a itemprop="telephone" content="${c.phone[0]}" href="tel:${c.phone[0]}">${c.phone[1]}</a><a itemprop="email" href="mailto:${c.email}">${c.email}</a>`).join('')}<h2>${esc(u.office)}</h2><address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><meta itemprop="postalCode" content="${cfg.postalCode}"><span itemprop="streetAddress">${esc(u.address[0])}<br>${esc(u.address[1])}</span><br><span itemprop="addressLocality">${esc(u.address[2].split(', ')[0])}</span>, <span itemprop="addressCountry">${esc(u.address[2].split(', ')[1])}</span></address><a href="${cfg.map}" rel="noopener">${esc(u.map)}</a></div>
 <div><a href="${GT.url(L, 'hub')}">Global Trading</a>${link('about')}${link('team')}</div>
-<p class="legal">© ${new Date().getFullYear()} ${cfg.brand}. ${esc(u.rights)} <a href="${path(L, 'faq')}">${esc(L.pages.faq.nav)}</a> <a href="${path(L, 'index')}">${esc(L.pages.index.nav)}</a> <a href="${path(L, 'privacy')}">${esc(L.pages.privacy.nav)}</a><span>${esc(photoNote[L.lang])}</span></p></div></footer>
+<p class="legal">© ${new Date().getFullYear()} ${cfg.brand}. ${esc(u.rights)} <a href="${path(L, 'faq')}">${esc(L.pages.faq.nav)}</a> <a href="${path(L, 'index')}">${esc(L.pages.index.nav)}</a> <a href="${path(L, 'privacy')}">${esc(L.pages.privacy.nav)}</a>${cfg.ga4 ? ` <button type="button" data-consent="open">${esc(u.consent.open)}</button>` : ''}<span>${esc(photoNote[L.lang])}</span></p></div></footer>
 ${k === 'contact' || gt === 'rfq' || gt === 'supplier' ? '' : `<div class="quick"><a href="tel:${cfg.people[owner(L)].phone[0]}">${esc(u.call)}</a><a ${wa(L, gt ?? k, gt ? GT.waName(L, gt) : '')} rel="noopener">WhatsApp</a></div>`}
+${cfg.ga4 ? `<section id="consent" aria-label="${esc(u.consent.open)}" hidden><p>${esc(u.consent.text)} <a href="${path(L, 'privacy')}">${esc(L.pages.privacy.nav)}</a></p><div><button type="button" data-consent="no">${esc(u.consent.no)}</button><button type="button" data-consent="yes">${esc(u.consent.yes)}</button></div></section>` : ''}
 </body></html>`;
 }
 

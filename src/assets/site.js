@@ -26,10 +26,12 @@ form?.addEventListener('submit', async (e) => {
       sent = r.ok;
     } catch {}
     b.disabled = false; b.textContent = label;
-    if (sent) { form.reset(); ok.hidden = false; ok.focus(); } else { err.textContent = d.fail; err.hidden = false; form.querySelector('[value=mail]').hidden = false; }
+    if (sent) { window.cpTrack?.('contact_form', { method: 'form' }); form.reset(); ok.hidden = false; ok.focus(); } else { err.textContent = d.fail; err.hidden = false; form.querySelector('[value=mail]').hidden = false; }
   } else if (via === 'mail') {
+    window.cpTrack?.('contact_form', { method: 'email' });
     location.href = `mailto:${d.mail}?subject=${encodeURIComponent('Coskun Partners – ' + form.topic.value)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
   } else {
+    window.cpTrack?.('contact_form', { method: 'whatsapp' });
     window.open(`https://wa.me/${d.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
 });

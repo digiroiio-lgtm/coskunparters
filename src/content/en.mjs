@@ -1,6 +1,7 @@
 export default {
   lang: 'en', locale: 'en_GB', name: 'English', code: 'EN',
   ui: {
+    consent: { text: 'We would like to use Google Analytics cookies to see how the site is used. They run only if you accept.', yes: 'Accept', no: 'Decline', open: 'Cookie settings' },
     call: 'Call', skip: 'Skip to content', menu: 'Menu', close: 'Close', home: 'Home', services: 'Services', quote: 'Get a quote',
     whatsapp: 'Message us on WhatsApp', faq: 'Frequently asked questions', related: 'Related services', langLabel: 'Language',
     office: 'Moscow office', address: ['Ulitsa Vasilisy Kozhinoy, 1', 'Park Pobedy Business Center', 'Moscow, Russia'],
@@ -294,11 +295,12 @@ export default {
     privacy: {
       slug: 'privacy', nav: 'Privacy', title: 'Privacy Notice | Coskun Partners',
       desc: 'A short notice on how the Coskun Partners website handles personal data and cookies.',
-      h1: 'Privacy notice', lead: 'This website uses no analytics or advertising cookies. What you type in a form is sent to us only to answer your request.',
+      h1: 'Privacy notice', lead: 'This website uses no advertising cookies, and uses analytics cookies only if you accept them. What you type in a form is sent to us only to answer your request.',
       sections: [
         { h: 'Contact form', type: 'text', p: ['When you press “Send”, your name, company, contact details, topic and message reach us through Formspree. The WhatsApp and email buttons open your own app with the message ready, and the details reach us through that app.', 'We use them only to answer your request.'] },
         { h: 'Quotation, supplier and short eligibility forms', type: 'text', p: ['When you submit these forms, what you typed, the page you used and how you reached the site are delivered to us through Formspree. We use them to answer you, research supply and carry out compliance checks. We do not pass them to producers without your permission.', 'Products you add to an enquiry stay in your browser until you submit the form. Forms on the Russian pages do not use Formspree; they open your WhatsApp or email app.'] },
         { h: 'What is Formspree?', type: 'text', p: ['Formspree is a US-based service that delivers form messages by email. Your form details are therefore processed and stored on servers in the United States. If you do not want this, contact us by phone, WhatsApp or email instead.'] },
+        { h: 'Analytics cookies', type: 'text', p: ['If you accept, Google Analytics runs. It measures which pages are opened, how visitors reach the site, approximate location, device type and use of the WhatsApp, email, phone and form buttons. We do not send the name, phone number or email you type into forms to Google Analytics. Google may process the data on servers in other countries.', 'Cookies whose names start with _ga are kept for up to 2 years. If you decline, they are not set and the site works the same way. You can change your choice at any time with “Cookie settings” at the bottom of the page. Your choice is stored in your browser.'] },
         { h: 'Server logs', type: 'text', p: ['The hosting provider may keep technical logs such as IP address and time of visit for security.'] },
         { h: 'Your rights', type: 'text', p: ['To have information you sent us corrected or deleted, write to bora@coskunpartners.com.tr. We will also delete the record at Formspree.'] },
       ], faq: [],

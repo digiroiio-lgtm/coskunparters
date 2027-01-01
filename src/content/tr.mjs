@@ -1,6 +1,7 @@
 export default {
   lang: 'tr', locale: 'tr_TR', name: 'Türkçe', code: 'TR',
   ui: {
+    consent: { text: 'Sitenin nasıl kullanıldığını görmek için Google Analytics çerezi kullanmak istiyoruz. Yalnızca kabul ederseniz çalışır.', yes: 'Kabul et', no: 'Reddet', open: 'Çerez ayarları' },
     call: 'Arayın', skip: 'İçeriğe geç', menu: 'Menü', close: 'Kapat', home: 'Ana sayfa', services: 'Hizmetler', quote: 'Teklif alın',
     whatsapp: 'WhatsApp’tan yazın', faq: 'Sık sorulan sorular', related: 'İlgili hizmetler', langLabel: 'Dil seçimi',
     office: 'Moskova ofisi', address: ['Ulitsa Vasilisy Kojinoy, Dom 1', 'Business Center Park Pobedy', 'Moskova, Rusya'],
@@ -296,11 +297,12 @@ export default {
     privacy: {
       slug: 'gizlilik', nav: 'Gizlilik', title: 'Gizlilik Bilgilendirmesi | Coskun Partners',
       desc: 'Coskun Partners web sitesinde kişisel verilerin ve çerezlerin nasıl ele alındığına dair kısa bilgilendirme.',
-      h1: 'Gizlilik bilgilendirmesi', lead: 'Bu web sitesi analiz veya reklam çerezi kullanmaz. Formlara yazdığınız bilgiler yalnızca talebinizi yanıtlamak için bize iletilir.',
+      h1: 'Gizlilik bilgilendirmesi', lead: 'Bu web sitesi reklam çerezi kullanmaz; analiz çerezlerini yalnızca siz kabul ederseniz kullanır. Formlara yazdığınız bilgiler yalnızca talebinizi yanıtlamak için bize iletilir.',
       sections: [
         { h: 'İletişim formu', type: 'text', p: ['“Gönder” düğmesine bastığınızda adınız, firmanız, iletişim bilginiz, konunuz ve mesajınız Formspree aracılığıyla bize ulaşır. WhatsApp veya e-posta düğmesi ise kendi uygulamanızı hazır mesajla açar; bilgiler o uygulama üzerinden gelir.', 'Bilgilerinizi yalnızca talebinizi yanıtlamak için kullanırız.'] },
         { h: 'Teklif, tedarikçi ve kısa uygunluk formları', type: 'text', p: ['Bu formları gönderdiğinizde yazdığınız bilgiler, formun bulunduğu sayfa ve siteye hangi kaynaktan geldiğiniz Formspree aracılığıyla bize ulaşır. Talebinizi yanıtlamak, tedariki araştırmak ve uygunluk kontrolü yapmak için kullanırız. İzniniz olmadan üreticilere iletmeyiz.', 'Talebe eklediğiniz ürünler, form gönderilene kadar yalnızca tarayıcınızda tutulur. Rusça sayfalardaki formlar Formspree’yi kullanmaz; WhatsApp veya e-posta uygulamanızı açar.'] },
         { h: 'Formspree nedir?', type: 'text', p: ['Formspree, form mesajlarını e-posta olarak ileten ABD merkezli bir hizmettir. Bu nedenle form bilgileriniz ABD’deki sunucularda işlenir ve saklanır. Bunu istemiyorsanız form yerine bize telefon, WhatsApp veya e-postayla ulaşabilirsiniz.'] },
+        { h: 'Analiz çerezleri', type: 'text', p: ['Kabul ederseniz Google Analytics çalışır. Hangi sayfaların açıldığını, siteye nereden gelindiğini, yaklaşık konumu, cihaz türünü ve WhatsApp, e-posta, telefon veya form butonlarının kullanımını ölçer. Formlara yazdığınız ad, telefon ve e-posta bilgilerini Google Analytics’e göndermeyiz. Veriler Google tarafından yurt dışındaki sunucularda işlenebilir.', 'Adı _ga ile başlayan çerezler en fazla 2 yıl saklanır. Reddederseniz bu çerezler oluşmaz ve site aynı şekilde çalışır. Kararınızı sayfanın altındaki “Çerez ayarları” bağlantısından istediğiniz zaman değiştirebilirsiniz. Seçiminiz tarayıcınızda saklanır.'] },
         { h: 'Sunucu kayıtları', type: 'text', p: ['Barındırma hizmeti güvenlik amacıyla IP adresi ve ziyaret zamanı gibi teknik kayıtlar tutabilir.'] },
         { h: 'Haklarınız', type: 'text', p: ['Bize ilettiğiniz bilgilerin silinmesini veya düzeltilmesini istemek için bora@coskunpartners.com.tr adresine yazın. Formspree’deki kaydı da sileriz.'] },
       ], faq: [],
