@@ -34,7 +34,7 @@ Arama hacimleri ölçülmedi. Canlıya geçince Search Console ve Yandex Webmast
 - H2'ler müşterinin sorduğu soru gibi yazılır; cevap hemen altındaki ilk cümlededir.
 - Giriş paragrafı tek başına okunduğunda soruyu yanıtlar.
 - Tarih ve rakamın yanında son kontrol günü bulunur.
-- Doğrulanmamış süre, fiyat, indirim ve referans yazılmaz.
+- Doğrulanmamış süre, fiyat ve indirim yazılmaz. Referans olarak yalnızca ortağın beyan ettiği iş yazılır (`src/content/refs.mjs`); sonuç rakamı ve yorum eklenmez.
 
 ## Teknik altyapı
 | Parça | Amaç |

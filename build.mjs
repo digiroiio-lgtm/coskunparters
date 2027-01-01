@@ -10,6 +10,7 @@ import fairPages, { fairs as FAIRS, homeCopy } from './src/content/fair-pages.mj
 import eventPages from './src/content/event-pages.mjs';
 import sgrPage from './src/content/sgr.mjs';
 import strategyPage from './src/content/strategy.mjs';
+import refsPage, { refs as REFS, refUi as RUI } from './src/content/refs.mjs';
 import packagesPage from './src/content/packages.mjs';
 import deleg, { planner as PLAN } from './src/content/delegation-pages.mjs';
 import { pageImage as PIC, ratio as PRATIO, alt as PALT, photoNote } from './src/content/images.mjs';
@@ -29,7 +30,7 @@ import { publishedState } from './server/catalog-state.mjs';
 
 const langs = [tr, en, ru];
 const GF = {}; // eligibility form copy per language
-for (const L of langs) { const { form, ...rest } = guides[L.lang], pages = { ...exportGuides[L.lang], ...moneyGuides[L.lang], ...guides2027[L.lang], ...guidesS2[L.lang], ...guidesS3[L.lang], ...guidesS4[L.lang], ...rest }; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], eventPages[L.lang], { sgr: sgrPage[L.lang], strategy: strategyPage[L.lang], packages: packagesPage[L.lang], faq: faqHub[L.lang] }, deleg[L.lang], teamPages[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
+for (const L of langs) { const { form, ...rest } = guides[L.lang], pages = { ...exportGuides[L.lang], ...moneyGuides[L.lang], ...guides2027[L.lang], ...guidesS2[L.lang], ...guidesS3[L.lang], ...guidesS4[L.lang], ...rest }; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], eventPages[L.lang], { sgr: sgrPage[L.lang], strategy: strategyPage[L.lang], packages: packagesPage[L.lang], refs: refsPage[L.lang], faq: faqHub[L.lang] }, deleg[L.lang], teamPages[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
 for (const k of Object.keys(PEOPLE)) if (existsSync(`src/assets/img/team-${k}-1000.webp`)) { PIC[k] = `team-${k}`; for (const L of langs) PALT[L.lang][`team-${k}`] = `${PEOPLE[k].name[L.lang]}, Coskun Partners`; }
 const EVENTS = ['mosbuild', 'worldfood'];
 const FAIR = ['fairs', 'stand', 'interp', 'dmc', 'calendar', ...EVENTS];
@@ -77,6 +78,14 @@ const block = (h, body, cls = '', intro = '') => `<section class="sec ${cls}"><d
 
 // Priced packages side by side; each button opens WhatsApp with the package name filled in.
 const packs = (L, s) => `<section class="sec"><div class="wrap"><div class="head"><h2>${esc(s.h)}</h2><p>${rich(L, s.p)}</p></div><div class="packs">${s.items.map(([t, x, price, time, inc]) => `<article><h3>${esc(t)}</h3><p>${esc(x)}</p><p class="price"><strong>${esc(price)}</strong><span>${esc(time)}</span></p><ul>${inc.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><a class="btn navy" ${wa(L, 'packages', ` ${s.pick} ${t}.`)} rel="noopener">${esc(s.ask)}</a></article>`).join('')}</div></div></section>`;
+// Reference work: cards on its own page, a short block on every page an entry lists in `on`, names only on home and About.
+const refCards = (L, xs) => `<div class="refs">${xs.map((r) => { const [sector, job, text, when] = r[L.lang]; return `<article><h3>${esc(r.name)}</h3><p class="rs">${esc(sector)}</p><p class="rj">${esc(job)}</p><p>${esc(text)}</p><p class="rw">${when ? `${esc(when)}<br>` : ''}${esc(RUI[L.lang][6])}: <a href="${path(L, r.who)}">${esc(PEOPLE[r.who].name[L.lang])}</a></p></article>`; }).join('')}</div>`;
+const refMore = (L) => `<p><a class="more" href="${path(L, 'refs')}">${esc(RUI[L.lang][5])}</a></p>`;
+const refBlock = (L, k) => {
+  const u = RUI[L.lang], all = k === 'home' || k === 'about', xs = REFS.filter((r) => all || r.on.includes(k)); if (!xs.length) return '';
+  if (all) return block(u[3], `<ul class="reflist">${xs.map((r) => `<li><b>${esc(r.name)}</b><span>${esc(r[L.lang][1])}</span></li>`).join('')}</ul>${refMore(L)}`, '', esc(u[4]));
+  return block(EVENTS.includes(k) ? u[1] : PEOPLE[k] ? u[2] : u[0], refCards(L, xs) + refMore(L), '', PEOPLE[k] ? '' : esc(u[4]));
+};
 function section(L, s) {
   const intro = s.type !== 'text' && s.type !== 'znak' && s.p ? rich(L, s.p) : '';
   if (s.type === 'text') return block(s.h, `<div class="prose">${paras(L, s.p)}</div>`);
@@ -84,6 +93,7 @@ function section(L, s) {
   if (s.type === 'steps') return block(s.h, steps(L, s.items), 'tint', intro);
   if (s.type === 'table') return block(s.h, table(L, s.head, s.rows.map((r) => r.map(esc))), '', intro);
   if (s.type === 'packs') return packs(L, s);
+  if (s.type === 'refs') return `<section class="sec"><div class="wrap"><div class="head"><h2>${esc(s.h)}</h2></div>${refCards(L, REFS)}</div></section>`;
   if (s.type === 'znak') return block(s.h, `<div class="znak"><figure>${matrix()}<figcaption>${esc(s.caption)}</figcaption></figure><div class="prose">${paras(L, s.p)}</div></div>`);
   throw new Error('unknown section type ' + s.type);
 }
@@ -106,6 +116,7 @@ function home(L) {
 <section class="sec"><div class="wrap trio">${pillar('fair', p.fairH, p.fairP, FAIR.filter((k) => !EVENTS.includes(k)))}${pillar('meeting', p.delH, p.delP, DELEG)}${pillar('documents', p.setH, p.setP, SETUP.filter((k) => k !== 'invest'))}</div></section>
 <section class="sec tint"><div class="wrap"><div class="head"><h2>${esc(p.phasesH)}</h2><p>${esc(p.phasesP)}</p></div><div class="phases">${p.phases.map(([t, items]) => `<div><h3>${esc(t)}</h3><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div><a class="more" href="${path(L, 'fairs')}">${esc(p.phasesLink)}</a></div></section>
 ${p.sections.map((x) => section(L, x)).join('\n')}
+${refBlock(L, 'home')}
 <section class="sec tint"><div class="wrap"><div class="head"><h2>${esc(p.pathH)}</h2><p>${esc(p.pathP)}</p></div>${table(L, p.pathHead, p.paths.map(([a, b, c, k]) => [esc(a), `<a href="${path(L, k)}">${esc(b)}</a>`, esc(c)]), 'paths')}</div></section>
 <section class="sec navy"><div class="wrap two"><div><h2>${esc(p.trH)}</h2>${paras(L, p.trP)}</div><div><h2 class="sm">${esc(p.stepsH)}</h2>${steps(L, p.steps)}</div></div></section>
 ${faqBlock(L, p.faq)}${GT.homeBlock(L)}${cta(L, 'home')}`;
@@ -191,12 +202,12 @@ ${fonts}<link rel="stylesheet" href="/assets/site.css?v=${cssV}">${gt || k === '
 <header class="top"><div class="wrap"><a class="brand" href="${path(L, 'home')}" aria-label="${cfg.brand}">${logo()}${wordmark}</a>
 <nav class="desk" aria-label="${esc(u.menu)}">${navGroups(L).map(([t, xs]) => `<details class="drop"${xs.includes(k) && !gt ? ' data-on' : ''}><summary>${esc(t)}</summary><div>${xs.map((x) => link(x, L.pages[x].short)).join('')}</div></details>`).join('')}${GT.mega(L)}${link('about')}${link('contact')}</nav>
 ${langNav(L, pathOf)}<a class="btn gold small" href="${path(L, 'contact')}">${esc(u.quote)}</a>
-<details class="mob"><summary>${esc(u.menu)}</summary><nav aria-label="${esc(u.menu)}">${navGroups(L).map(([t, xs]) => `<details class="acc" open><summary>${esc(t)}</summary>${xs.map((x) => link(x, L.pages[x].short)).join('')}</details>`).join('')}${GT.mega(L, true)}${link('about')}${link('contact')}</nav></details></div></header>
+<details class="mob"><summary>${esc(u.menu)}</summary><nav aria-label="${esc(u.menu)}">${navGroups(L).map(([t, xs]) => `<details class="acc" open><summary>${esc(t)}</summary>${xs.map((x) => link(x, L.pages[x].short)).join('')}</details>`).join('')}${GT.mega(L, true)}${link('about')}${link('refs')}${link('contact')}</nav></details></div></header>
 <main id="main">${body}</main>
 <footer><div class="wrap"><div class="f-brand"><a class="brand" href="${path(L, 'home')}" aria-label="${cfg.brand}">${logo()}${wordmark}</a><p>${esc(u.footer)}</p></div>
 ${navGroups(L).map(([t, xs]) => `<nav aria-label="${esc(t)}"><h2>${esc(t)}</h2>${xs.map((x) => link(x, L.pages[x].nav)).join('')}</nav>`).join('')}
 <div itemscope itemtype="https://schema.org/Organization" class="org"><meta itemprop="name" content="${cfg.brand}"><link itemprop="url" href="${cfg.url}/"><h2>${esc(L.pages.contact.nav)}</h2>${ordered(L).map(([x, c]) => `<b class="who">${esc(PEOPLE[x].name[L.lang])}</b><a itemprop="telephone" content="${c.phone[0]}" href="tel:${c.phone[0]}">${c.phone[1]}</a><a itemprop="email" href="mailto:${c.email}">${c.email}</a>`).join('')}<h2>${esc(u.office)}</h2><address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><meta itemprop="postalCode" content="${cfg.postalCode}"><span itemprop="streetAddress">${esc(u.address[0])}<br>${esc(u.address[1])}</span><br><span itemprop="addressLocality">${esc(u.address[2].split(', ')[0])}</span>, <span itemprop="addressCountry">${esc(u.address[2].split(', ')[1])}</span></address><a href="${cfg.map}" rel="noopener">${esc(u.map)}</a></div>
-<div><a href="${GT.url(L, 'hub')}">Global Trading</a>${link('about')}${link('team')}</div>
+<div><a href="${GT.url(L, 'hub')}">Global Trading</a>${link('about')}${link('team')}${link('refs')}</div>
 <p class="legal">© ${new Date().getFullYear()} ${cfg.brand}. ${esc(u.rights)} <a href="${path(L, 'faq')}">${esc(L.pages.faq.nav)}</a> <a href="${path(L, 'index')}">${esc(L.pages.index.nav)}</a> <a href="${path(L, 'privacy')}">${esc(L.pages.privacy.nav)}</a>${cfg.ga4 || cfg.metrika ? ` <button type="button" data-consent="open">${esc(u.consent.open)}</button>` : ''}<span>${esc(photoNote[L.lang])}</span></p></div></footer>
 ${k === 'contact' || gt === 'rfq' || gt === 'supplier' ? '' : `<div class="quick"><a href="tel:${cfg.people[owner(L)].phone[0]}">${esc(u.call)}</a><a ${wa(L, gt ?? k, gt ? GT.waName(L, gt) : '')} rel="noopener">WhatsApp</a></div>`}
 ${cfg.ga4 || cfg.metrika ? `<section id="consent" aria-label="${esc(u.consent.open)}" hidden><p>${esc(u.consent.text)} <a href="${path(L, 'privacy')}">${esc(L.pages.privacy.nav)}</a></p><div><button type="button" data-consent="no">${esc(u.consent.no)}</button><button type="button" data-consent="yes">${esc(u.consent.yes)}</button></div></section>` : ''}
@@ -208,7 +219,7 @@ const mdPath = (L, k) => `/md/${L.lang}/${L.pages[k].slug.replace('/', '-') || '
 function markdown(L, k) {
   const p = L.pages[k], ab = (s) => s.replace(/\[\[(\w+)\|(.+?)\]\]/g, (_, x, t) => `[${t}](${abs(path(L, x))})`), row = (r) => `| ${r.map((c) => ab(c)).join(' | ')} |`;
   const tbl = (h, rs) => `${row(h)}\n|${h.map(() => '---').join('|')}|\n${rs.map(row).join('\n')}`;
-  const sec = (s) => `## ${s.h}\n\n${s.type === 'table' ? `${s.p ? ab(s.p) + '\n\n' : ''}${tbl(s.head, s.rows)}` : s.type === 'text' || s.type === 'znak' ? s.p.map(ab).join('\n\n') : `${s.p ? ab(s.p) + '\n\n' : ''}${s.items.map(([t, x, price, time, inc], i) => `${s.type === 'steps' ? i + 1 + '.' : '-'} **${t}:** ${ab(x)}${price ? ` ${price}, ${time}. ${inc.join('; ')}.` : ''}`).join('\n')}`}`;
+  const sec = (s) => `## ${s.h}\n\n${s.type === 'table' ? `${s.p ? ab(s.p) + '\n\n' : ''}${tbl(s.head, s.rows)}` : s.type === 'refs' ? REFS.map((r) => `- **${r.name}** (${r[L.lang][0]}): ${r[L.lang][1]}. ${r[L.lang][2]}${r[L.lang][3] ? ` ${r[L.lang][3]}.` : ''} ${RUI[L.lang][6]}: ${PEOPLE[r.who].name[L.lang]}.`).join('\n') : s.type === 'text' || s.type === 'znak' ? s.p.map(ab).join('\n\n') : `${s.p ? ab(s.p) + '\n\n' : ''}${s.items.map(([t, x, price, time, inc], i) => `${s.type === 'steps' ? i + 1 + '.' : '-'} **${t}:** ${ab(x)}${price ? ` ${price}, ${time}. ${inc.join('; ')}.` : ''}`).join('\n')}`}`;
   const home = k === 'home' ? [`## ${p.fairH}\n\n${p.fairP}\n\n${FAIR.map((x) => `- [${L.pages[x].short}](${abs(path(L, x))}): ${L.pages[x].blurb}`).join('\n')}`, `## ${p.delH}\n\n${p.delP}\n\n${DELEG.map((x) => `- [${L.pages[x].short}](${abs(path(L, x))}): ${L.pages[x].blurb}`).join('\n')}`, `## ${p.setH}\n\n${p.setP}\n\n${SETUP.map((x) => `- [${L.pages[x].short}](${abs(path(L, x))}): ${L.pages[x].blurb}`).join('\n')}`, `## ${p.pathH}\n\n${tbl(p.pathHead, p.paths.map(([a, b, c]) => [a, b, c]))}`] : [];
   const contactMd = k === 'contact' ? [`${ordered(L).map(([k, x]) => `- ${PEOPLE[k].name[L.lang]}, ${L.ui.phoneWa} (${waLangs[L.lang][k]}): ${x.phone[1]}, ${x.email}`).join('\n')}\n- ${L.ui.office}: ${L.ui.address.join(', ')}\n- ${L.ui.postal}: ${cfg.postalCode}\n- ${L.ui.way}\n- ${L.ui.hours}: ${L.ui.hoursText}. ${L.ui.hoursNote}`] : [];
   return [`# ${p.h1}`, `${abs(path(L, k))}`, ...(p.role ? [p.role] : []), p.lead, ...(p.people ? Object.keys(PEOPLE).map((x) => `- [${PEOPLE[x].name[L.lang]}](${abs(path(L, x))}), ${L.pages[x].role}: ${L.pages[x].blurb}`) : []), ...home, ...contactMd, ...(k === 'index' ? indexGroups(L).map(([t, xs]) => `## ${t}\n\n${xs.map(([n, u]) => `- [${n}](${abs(u)})`).join('\n')}`) : []), ...(k === 'faq' ? hubList(L).map(([t, ps]) => `## ${t}\n\n${ps.map(([x, qs]) => `### ${L.pages[x].short ?? L.pages[x].nav}\n\n${qs.map(([q, a]) => `- [${q}](${abs(a)})`).join('\n')}`).join('\n\n')}`) : []), ...(p.sections ?? []).map(sec), ...(p.faq?.length ? [`## ${L.ui.faq}`, ...p.faq.map(([q, a]) => `### ${q}\n\n${ab(a)}`)] : [])].join('\n\n') + '\n';
@@ -219,7 +230,7 @@ function indexGroups(L) {
   const g = L.pages.index.groups, page = (k) => [L.pages[k].short ?? L.pages[k].nav, path(L, k)], gt = (k) => [GT.meta(L, k)[0].split(' | ')[0], GT.url(L, k)];
   const open = GT.keys.filter((k) => GT.meta(L, k)[2] !== 'noindex');
   return [...navGroups(L).map(([t, ks]) => [t, ks.map(page)]), [g.guides, [...keys.filter((k) => L.pages[k].guide).map(page), ...open.filter((k) => k.startsWith('g:')).map(gt)]],
-    [g.trade, open.filter((k) => !/^(p|cat|g):/.test(k)).map(gt)], [g.industries, open.filter((k) => k.startsWith('cat:')).map(gt)], [g.products, open.filter((k) => k.startsWith('p:')).map(gt)], [g.company, ['home', 'faq', 'about', 'team', 'bora', 'ismet', 'contact', 'privacy'].map(page)]];
+    [g.trade, open.filter((k) => !/^(p|cat|g):/.test(k)).map(gt)], [g.industries, open.filter((k) => k.startsWith('cat:')).map(gt)], [g.products, open.filter((k) => k.startsWith('p:')).map(gt)], [g.company, ['home', 'faq', 'about', 'team', 'refs', 'bora', 'ismet', 'contact', 'privacy'].map(page)]];
 }
 // Partners side by side; the profile page carries the detail.
 const peopleBlock = (L) => `<section class="sec duo-s"><div class="wrap"><div class="head"><h2>${esc(TUI[L.lang].h)}</h2><p>${esc(TUI[L.lang].p)}</p></div><div class="duo">${Object.entries(PEOPLE).map(([k, x]) => { const p = L.pages[k]; return `<article>${PIC[k] ? `<figure>${picture(L, PIC[k], '(max-width:56rem) 92vw, 38rem')}</figure>` : ''}<h3><a href="${path(L, k)}">${esc(x.name[L.lang])}</a></h3><p class="role">${esc(p.role)}</p><p>${esc(p.blurb)}</p><p class="acts"><a href="${path(L, k)}">${esc(TUI[L.lang].more)}</a> <a href="mailto:${x.email}">${esc(TUI[L.lang].write)}</a></p></article>`; }).join('')}</div></div></section>`;
@@ -237,7 +248,7 @@ function inner(L, k) {
   const face = p.person && !pic && PEOPLE[p.person].portrait;
   const head = face ? `<section class="page-h person"><div class="wrap"><picture class="face"><source type="image/avif" srcset="/assets/img/${face[0]}.avif"><img src="/assets/img/${face[0]}.webp" width="${face[1]}" height="${face[1]}" alt="${esc(PEOPLE[p.person].portraitAlt[L.lang])}" fetchpriority="high" decoding="async"></picture>${text}</div></section>` : pic ? `<section class="split-h"><div class="sh-t"><div>${text}</div></div><figure class="sh-i">${picture(L, pic, '(max-width:56rem) 100vw, 44vw', true)}</figure></section>` : `<section class="page-h${p.guide ? ' read' : ''}"><div class="wrap">${text}</div>${p.guide ? '' : logo('ph-m')}</section>`;
   return `${head}${p.people ? peopleBlock(L) : ''}
-${k === 'index' ? `<section class="sec"><div class="wrap dir">${indexGroups(L).map(([t, xs]) => `<div><h2>${esc(t)}</h2><ul>${xs.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('')}</div></section>` : k === 'faq' ? hub(L) : k === 'contact' ? contact(L) : p.sections.map((s) => section(L, s)).join('\n')}${faqBlock(L, p.faq)}${p.guide || p.src ? guideEnd(L, p) : ''}${p.planner ? plannerForm(L) : ''}${hasForm(L, k) ? leadForm(L, k) : ''}${guidesFor[k] ? block(GF[L.lang].guides, serviceRows(L, guidesFor[k])) : ''}${p.related ? block(L.ui.related, serviceRows(L, p.related), 'rel') : ''}${k === 'contact' || k === 'privacy' ? '' : cta(L, k)}`;
+${k === 'index' ? `<section class="sec"><div class="wrap dir">${indexGroups(L).map(([t, xs]) => `<div><h2>${esc(t)}</h2><ul>${xs.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('')}</div></section>` : k === 'faq' ? hub(L) : k === 'contact' ? contact(L) : p.sections.map((s) => section(L, s)).join('\n')}${refBlock(L, k)}${faqBlock(L, p.faq)}${p.guide || p.src ? guideEnd(L, p) : ''}${p.planner ? plannerForm(L) : ''}${hasForm(L, k) ? leadForm(L, k) : ''}${guidesFor[k] ? block(GF[L.lang].guides, serviceRows(L, guidesFor[k])) : ''}${p.related ? block(L.ui.related, serviceRows(L, p.related), 'rel') : ''}${k === 'contact' || k === 'privacy' ? '' : cta(L, k)}`;
 }
 
 const keys = Object.keys(tr.pages);

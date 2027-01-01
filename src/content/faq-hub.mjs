@@ -6,7 +6,7 @@ export const hubGroups = {
   export: ['consulting', 'packages', 'strategy', 'gExport', 'gCustoms', 'gPay', 'gTry', 'b2b', 'gFind'],
   docs: ['cert', 'gEac', 'sgr', 'gSgr', 'znak', 'gZnak', 'gMark', 'gBrand'],
   online: ['warehouse', 'gMarket', 'gCross'],
-  fairs: ['fairs', 'stand', 'interp', 'dmc', 'gVisa', 'calendar', 'mosbuild', 'worldfood'],
+  fairs: ['fairs', 'refs', 'stand', 'interp', 'dmc', 'gVisa', 'calendar', 'mosbuild', 'worldfood'],
   delegation: ['heyet', 'urge', 'heyetcal', 'gSupport'],
   import: ['gImport', 'gIndia'],
 };
