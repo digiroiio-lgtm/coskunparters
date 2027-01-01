@@ -6,7 +6,7 @@ import en from './src/content/en.mjs';
 import ru from './src/content/ru.mjs';
 import WA from './src/content/wa-messages.mjs';
 const errors = [], seen = { title: new Map(), desc: new Map() };
-const files = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html'));
+const files = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html') && !/^yandex_\w+\.html$/.test(f));
 for (const f of files) {
   const h = readFileSync('dist/' + f, 'utf8');
   const fail = (m) => errors.push(`${f}: ${m}`);

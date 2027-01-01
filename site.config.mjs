@@ -15,7 +15,7 @@ export default {
   // true = forms use our own /api/ and database instead, for every language without Formspree. Needs docs/KURULUM.md.
   formApi: false,
   // Codes from Yandex Webmaster and Google Search Console. Leave empty until you have them.
-  yandexVerification: '',
+  yandexVerification: 'ba0f51af2fc8782c',
   googleVerification: '',
   // Google Analytics 4 measurement ID. Empty it to remove analytics and the cookie notice from the site.
   ga4: 'G-8PNEZMFHNG',
