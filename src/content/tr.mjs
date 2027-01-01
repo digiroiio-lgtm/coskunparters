@@ -141,6 +141,13 @@ export default {
         { h: 'Rusya’da şirket kurma maliyeti hangi kalemlerden oluşur?', type: 'table', p: 'Toplamı tek rakamla vermek yanıltıcı olur. Teklifte her kalemi ayrı gösteririz.', head: ['Kalem', 'Ne zaman ödenir?', 'Not'], rows: [['Devlet harcı', 'Başvuruda', '4.000 ruble; elektronik başvuruda koşullar değişebilir'], ['Apostil, tercüme, noter', 'Evrak aşamasında', 'Belge sayısına göre değişir'], ['Yasal adres', 'Kuruluşta ve her yıl', 'Ofis veya adres hizmeti'], ['Sermaye', 'Tescilden sonra en geç 4 ay', 'En az 10.000 ruble; şirketin kendi parasıdır'], ['Genel müdür ve muhasebe', 'Her ay', 'Şirket çalıştığı sürece devam eder']] },
         { h: '2027’de Rusya’da şirket vergileri', type: 'table', p: 'Genel vergi sistemi için ana oranlar. Son kontrol: 1 Ocak 2027.', head: ['Vergi', 'Oran', 'Not'], rows: [['Kâr vergisi', '%25', 'Genel oran'], ['KDV', '%22', 'Bazı gıda ve ilaçlarda %10'], ['Basitleştirilmiş sistem (USN)', 'Koşullara bağlı', 'Başka bir şirketin payı %25’i aşarsa kullanılamaz']] },
         { h: 'Banka hesabı açarken nelere dikkat edilir?', type: 'text', p: ['Banka; ortakları, paranın kaynağını, faaliyetinizi ve yaptırım listelerini kontrol eder. Türkiye’deki şirket belgelerini, son mali tabloları ve beklenen ödeme akışını başvurudan önce hazırlayın.', 'Her banka her ülkeye ödeme yapamaz. İhtiyacınız olan para birimi ve ülkeyi başvurmadan önce sorun. Kuruluştan sonraki düzen için [[gTax|aylık vergi ve muhasebe işleri]] rehberine bakın.'] },
+        { h: 'Şirketiniz zaten var mı? 2027 şirket kontrolü', type: 'list', p: 'Ocak ve martta değişen kurallar, kurulu şirketleri de etkiliyor. Tek görüşmede eksikleri çıkarır, öncelik sırasına koyarız. Vergi ve çalışma izni konularını yetkili muhasebeci ve avukat değerlendirir.', items: [
+          ['Kâr payı', 'Yabancı kişi ortakta vergi %30’a çıktı. [[gProfit|Mukimlik belgesi]] ödemeden önce hazır mı?'],
+          ['Ortaklık yapısı', 'Kişi veya şirket ortaklığının vergi sistemine etkisi kontrol edilir.'],
+          ['KDV sınırı', '2026 geliriniz 20 milyon rubleyi aştı mı? [[gTax|KDV yükümlülüğü]] buna göre değişebilir.'],
+          ['Yabancı çalışanın geliri', '1 Ocak’tan itibaren kayıtlı geliri bölgesel asgari geçim tutarının altında kalan yabancının çalışma izni iptal edilebilir.'],
+          ['Yabancı genel müdürün maaşı', 'Yüksek nitelikli uzman izninde alt sınır 1 Mart’ta çoğu meslek için ayda 717.000 rubleye çıkıyor.'],
+          ['Marka ve ürün kodları', '[[gBrand|Marka tescili]] ve [[gZnak|yeni Chestny Znak tarihleri]] ürünlerinizle karşılaştırılır.'] ] },
         { h: 'Kuruluş paketinde neler var?', type: 'list', items: [
           ['Evrak ve tescil', 'Ana sözleşme, tercüme, noter ve vergi idaresi başvurusu.'],
           ['Yerel yönetim', 'Rusya’da yaşayan genel müdür ihtiyacı için aday, sözleşme ve yetki yapısının kurulması.'],
@@ -203,7 +210,7 @@ export default {
       sections: [
         { h: 'Chestny Znak nasıl çalışır?', type: 'znak', p: ['Kodu ürünün kimlik numarası gibi düşünebilirsiniz. Üretimden veya ithalattan başlar, depo ve mağazadan geçer, kasada okutulunca satıştan düşülür. Alıcı da telefonuyla okutup ürünün kayıtlı olup olmadığını görebilir.'],
           caption: 'Temsilî kod görünümü. Gerçek kod her ürün için sistemden alınır.' },
-        { h: 'Hangi ürünlerde zorunlu?', type: 'text', p: ['Kapsam her yıl genişliyor. Giyim ve ayakkabı, parfüm, kozmetik ve ev kimyasalları, süt ürünleri, su ve içecekler, takviye edici gıdalar, oyuncak, motor yağı, bazı yapı malzemeleri ve elektronik ürünler kapsamda ya da aşamalı olarak alınıyor.',
+        { h: 'Hangi ürünlerde zorunlu?', type: 'text', p: ['Kapsam her yıl genişliyor. Mutfak eşyası 1 Nisan 2027’de, radyatör, kablo ve bazı borular 1 Haziran’da ekleniyor; tarihler [[gZnak|2027 takviminde]]. Giyim ve ayakkabı, parfüm, kozmetik ve ev kimyasalları, süt ürünleri, su ve içecekler, takviye edici gıdalar, oyuncak, motor yağı, bazı yapı malzemeleri ve elektronik ürünler kapsamda ya da aşamalı olarak alınıyor.',
           'Zorunluluk ve başlangıç tarihi GTİP koduna göre belirlenir. Sevkiyattan önce kodunuzu yürürlükteki kararla karşılaştırıyoruz.'] },
         { h: 'Kayıt ve kod süreci', type: 'steps', items: [
           ['Kapsam kontrolü', 'GTİP kodunuza göre zorunluluğu ve tarihini doğrularız.'],
@@ -213,6 +220,7 @@ export default {
           ['Basım ve bildirim', 'Kodlar ürüne uygulanır, ürünlerin dolaşıma girdiği sisteme bildirilir.'] ] },
       ],
       faq: [
+        ['Mutfak eşyasında Chestny Znak ne zaman zorunlu?', '1 Nisan 2027’de. Kayıt 1 Mart’ta açılıyor. 31 Mart’a kadar Rusya’ya giren kodsuz mal 1 Ekim 2027’ye kadar satılabilir. Kodlar ve tarihler [[gZnak|burada]].'],
         ['Chestny Znak kodu olmadan Rusya’da satış yapılabilir mi?', 'Ürün kapsamdaysa yapılamaz. Kodsuz satışta para cezası ve ürüne el koyma riski vardır; online pazaryerleri de ürünü yayından kaldırabilir.'],
         ['Kodlar Türkiye’deki fabrikada basılabilir mi?', 'Evet. Kodlar Rusya’daki ithalatçı tarafından alınıp fabrikanıza dijital olarak gönderilebilir ve üretimde etikete basılabilir. Alternatif olarak gümrük işleminden önce depoda etiketleme yapılabilir.'],
         ['Chestny Znak kaydını kim yapar?', 'İthal ürünlerde sorumluluk Rusya’daki ithalatçıdadır. Kendi şirketiniz yoksa kayıt, çalıştığınız ithalatçı üzerinden yürür.'],
@@ -240,6 +248,7 @@ export default {
           ['E-ticaret sitesi', 'Kendi markanız için Rusça site ve satış altyapısı.'] ] },
       ],
       faq: [
+        ['Türkiye’den paketle mi satmalıyım, Rusya’da stok mu tutmalıyım?', 'Düzenli satılan, ağır veya iadesi çok olan üründe depo daha uygun olabilir. Yeni %22 KDV kuralı paketle satışın fiyat avantajını azaltır. [[gCross|İki modeli karşılaştırın]].'],
         ['Markam tescilli değilse Wildberries veya Ozon’da satabilir miyim?', 'Satış mümkün olabilir, ama korumanız olmaz. 1 Mart 2027’den itibaren marka sahibi olduğunu belirten satıcının bilgisi resmî sicilden kontrol edilecek. [[gBrand|Marka tescili rehberine]] bakın.'],
         ['Online satışta ürün belgesi kontrol ediliyor mu?', 'Evet. 1 Eylül 2026’dan beri zorunlu belgesi olan ürünün sayfasında resmî sicil bağlantısı gerekiyor. Belge sicilde geçerli görünmezse ürün yayından kaldırılabilir. Önce [[gEac|EAC rehberini]] okuyun.'],
         ['Rusya’da şirketim yok, online satış yapabilir miyim?', 'Deneme aşamasında ürününüzü bizim satış kanallarımızdan sunabiliriz. Ürünün Rusya’ya yasal ithalatı ve gerekli belgeleri yine tamamlanmalıdır.'],

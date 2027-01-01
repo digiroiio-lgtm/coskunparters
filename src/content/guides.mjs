@@ -119,4 +119,4 @@ export default {
   },
 };
 // Guides shown on service pages.
-export const guidesFor = { company: ['gDocs', 'gTax', 'gProfit', 'gBrand'], cert: ['gEac', 'gExport'], sgr: ['gSgr', 'gEac'], znak: ['gEac', 'gExport'], consulting: ['gExport', 'gImport', 'gBrand', 'gProfit'], warehouse: ['gTry', 'gBrand', 'gExport'], b2b: ['gExport', 'gImport'], fairs: ['gSgr', 'gExport', 'gBrand'] };
+export const guidesFor = { company: ['gDocs', 'gTax', 'gProfit', 'gBrand'], cert: ['gEac', 'gZnak', 'gExport'], sgr: ['gSgr', 'gEac'], znak: ['gZnak', 'gEac', 'gExport'], consulting: ['gExport', 'gImport', 'gBrand', 'gProfit'], warehouse: ['gCross', 'gTry', 'gBrand', 'gZnak'], b2b: ['gExport', 'gImport'], fairs: ['gSgr', 'gExport', 'gBrand'] };

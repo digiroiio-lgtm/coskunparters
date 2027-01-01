@@ -15,6 +15,7 @@ import teamPages, { people as PEOPLE, ui as TUI } from './src/content/team.mjs';
 import { waText, waTopic, waHello, waLangs } from './src/content/wa-messages.mjs';
 import siteIndex from './src/content/site-index.mjs';
 import guides, { guidesFor } from './src/content/guides.mjs';
+import guides2027 from './src/content/guides-2027.mjs';
 import moneyGuides from './src/content/guides-money.mjs';
 import exportGuides from './src/content/guides-export.mjs';
 import { globalTrading, T as GTT } from './src/gt/render.mjs';
@@ -22,7 +23,7 @@ import { publishedState } from './server/catalog-state.mjs';
 
 const langs = [tr, en, ru];
 const GF = {}; // eligibility form copy per language
-for (const L of langs) { const { form, ...rest } = guides[L.lang], pages = { ...exportGuides[L.lang], ...moneyGuides[L.lang], ...rest }; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], eventPages[L.lang], { sgr: sgrPage[L.lang] }, deleg[L.lang], teamPages[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
+for (const L of langs) { const { form, ...rest } = guides[L.lang], pages = { ...exportGuides[L.lang], ...moneyGuides[L.lang], ...guides2027[L.lang], ...rest }; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], eventPages[L.lang], { sgr: sgrPage[L.lang] }, deleg[L.lang], teamPages[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
 for (const k of Object.keys(PEOPLE)) if (existsSync(`src/assets/img/team-${k}-1000.webp`)) { PIC[k] = `team-${k}`; for (const L of langs) PALT[L.lang][`team-${k}`] = `${PEOPLE[k].name[L.lang]}, Coskun Partners`; }
 const EVENTS = ['mosbuild', 'worldfood'];
 const FAIR = ['fairs', 'stand', 'interp', 'dmc', 'calendar', ...EVENTS];

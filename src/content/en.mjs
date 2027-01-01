@@ -139,6 +139,13 @@ export default {
         { h: 'What makes up the cost?', type: 'table', p: 'A single total would mislead you. Our quotation shows each item separately.', head: ['Item', 'When is it paid?', 'Note'], rows: [['State fee', 'On filing', 'RUB 4,000; terms can differ for electronic filing'], ['Apostille, translation, notary', 'Document stage', 'Depends on the number of papers'], ['Legal address', 'At formation and yearly', 'Office or address service'], ['Capital', 'Within 4 months of registration', 'At least RUB 10,000; it stays the company’s money'], ['Director and accounting', 'Monthly', 'Continues as long as the company operates']] },
         { h: 'Company taxes in Russia in 2027', type: 'table', p: 'Main rates under the general regime. Last checked: 1 January 2027.', head: ['Tax', 'Rate', 'Note'], rows: [['Profit tax', '25%', 'General rate'], ['VAT', '22%', '10% for some foods and medicines'], ['Simplified regime (USN)', 'Conditions apply', 'Not available if another company holds more than 25%']] },
         { h: 'What should you prepare for the bank account?', type: 'text', p: ['The bank checks shareholders, source of funds, your activity and sanctions lists. Have company papers, recent accounts and expected payment flows ready before you apply.', 'Not every bank can pay every country. Ask about the currency and country you need first. For what comes after, see [[gTax|monthly tax and accounting tasks]].'] },
+        { h: 'Already have a company? The 2027 check', type: 'list', p: 'Rules changing in January and March also affect existing companies. In one review we list the gaps and put them in order of priority. Licensed accountants and lawyers assess tax and work permit matters.', items: [
+          ['Dividends', 'Tax for individual owners abroad rose to 30%. Is the [[gProfit|residence certificate]] ready before payment?'],
+          ['Ownership structure', 'We check how individual or corporate ownership affects the tax regime.'],
+          ['VAT limit', 'Was your 2026 income above RUB 20 million? Your [[gTax|VAT position]] may change.'],
+          ['Income of foreign staff', 'From 1 January a work permit can be cancelled if recorded income is below the regional subsistence minimum.'],
+          ['Salary of a foreign director', 'For highly qualified specialists the minimum rises to RUB 717,000 per month on 1 March for most roles.'],
+          ['Trademark and product codes', 'We compare your products with [[gBrand|trademark rules]] and the [[gZnak|new Chestny Znak dates]].'] ] },
         { h: 'What is in the formation package?', type: 'list', items: [
           ['Paperwork and filing', 'Articles, translation, notary and the tax service application.'],
           ['Local management', 'Candidate, contract and authority structure for a general director resident in Russia.'],
@@ -201,7 +208,7 @@ export default {
       sections: [
         { h: 'How does Chestny Znak work?', type: 'znak', p: ['Think of the code as the product’s identity number. It starts at production or import, travels through warehouse and shop, and is retired when scanned at the till. Shoppers can scan it with a phone to see whether the item is registered.'],
           caption: 'Illustration only. Real codes are issued by the system for each item.' },
-        { h: 'Which products are covered?', type: 'text', p: ['The list grows every year. Clothing and footwear, perfume, cosmetics and household chemicals, dairy, water and drinks, food supplements, toys, motor oil, some building materials and electronics are covered or being phased in.',
+        { h: 'Which products are covered?', type: 'text', p: ['The list grows every year. Kitchenware is added on 1 April 2027, and radiators, cable and some pipes on 1 June; see the [[gZnak|2027 calendar]]. Clothing and footwear, perfume, cosmetics and household chemicals, dairy, water and drinks, food supplements, toys, motor oil, some building materials and electronics are covered or being phased in.',
           'The obligation and start date depend on the HS code. Before shipment we compare your code with the decree in force.'] },
         { h: 'Registration and codes', type: 'steps', items: [
           ['Coverage check', 'We confirm the obligation and date for your HS code.'],
@@ -211,6 +218,7 @@ export default {
           ['Printing and reporting', 'Codes are applied and the goods’ entry into circulation is reported.'] ] },
       ],
       faq: [
+        ['When does Chestny Znak start for kitchenware?', 'On 1 April 2027. Registration opens on 1 March. Goods imported without codes by 31 March can be sold until 1 October 2027. See [[gZnak|codes and dates]].'],
         ['Can I sell in Russia without Chestny Znak codes?', 'Not if your product is covered. Selling without codes risks fines and confiscation, and online marketplaces may take the listing down.'],
         ['Can codes be printed at my factory?', 'Yes. The Russian importer obtains the codes, sends them digitally and your factory prints them on the label. Goods can also be labelled in a warehouse before customs clearance.'],
         ['Who registers with Chestny Znak?', 'For imported goods the Russian importer is responsible. If you have no company of your own, registration runs through the importer you work with.'],
@@ -238,6 +246,7 @@ export default {
           ['E-commerce site', 'A Russian website and sales platform for your own brand.'] ] },
       ],
       faq: [
+        ['Should I ship parcels from abroad or hold stock in Russia?', 'Stock can suit products that sell regularly, are heavy or have many returns. The new 22% VAT rule reduces the price advantage of parcels. [[gCross|Compare the two models]].'],
         ['Can I sell on Wildberries or Ozon without a registered trademark?', 'It may be possible, but you have no protection. From 1 March 2027 sellers who state they own a brand will be checked against the official register. See the [[gBrand|trademark guide]].'],
         ['Do marketplaces check certificates?', 'Yes. Since 1 September 2026 a product that needs a mandatory document must link to the official register. If the record is not valid the product can be removed. Read the [[gEac|EAC guide]] first.'],
         ['I have no Russian company. Can I sell online?', 'During a trial we can offer your product through our sales channels. Legal import and the required documents still have to be in place.'],
