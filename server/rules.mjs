@@ -1,6 +1,6 @@
 // Trade rules with no I/O, so they can be tested on their own.
 export const STAGES = ['New Enquiry', 'Qualified Lead', 'Supplier Matching', 'Compliance Review', 'Quotation Preparation', 'Quotation Sent', 'Sample Requested', 'Negotiation', 'Contract', 'Order Confirmed', 'Shipment', 'Delivered', 'Payment Received', 'Commission Received', 'Repeat Order', 'Lost Opportunity'];
-export const CHECKS = ['company_verification', 'beneficial_ownership', 'product_classification', 'hs_code', 'country_of_origin', 'destination_restrictions', 'sanctions_screening', 'export_control', 'end_user', 'end_use', 'certifications', 'import_permits', 'banking_eligibility', 'shipping_eligibility', 'commercial_authorization'];
+export const CHECKS = ['company_verification', 'beneficial_ownership', 'product_classification', 'hs_code', 'country_of_origin', 'raw_material_origin', 'destination_restrictions', 'sanctions_screening', 'export_control', 'end_user', 'end_use', 'certifications', 'import_permits', 'banking_eligibility', 'shipping_eligibility', 'commercial_authorization'];
 export const CHECK_STATUS = ['Pending', 'Under Review', 'Approved', 'Restricted', 'Rejected'];
 export const LOST = 16, WON_FROM = 10;
 const n = (x) => (x === null || x === undefined || x === '' ? null : Number(x));

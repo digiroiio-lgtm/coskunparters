@@ -130,8 +130,8 @@ ${faq(L, t.faq)}${g >= 0 ? `<section class="sec"><div class="wrap split"><div cl
 <section class="sec"><div class="wrap">${head(d.related)}<ul class="pcards">${rel.map((x) => prodCard(L, x)).join('')}</ul><p class="note">${esc(d.img)}</p></div></section>${finalCta(L)}`;
     },
     g(L, id) {
-      const G = T[L.lang], g = G.guides[+id];
-      return top(L, 'g:' + id, g[3], g[4], { extra: `<p class="by">${esc(G.by)}. ${esc(G.updated)}: <time datetime="${CONTENT_DATE}">${new Date(CONTENT_DATE + 'T12:00Z').toLocaleDateString(L.locale.replace('_', '-'), { dateStyle: 'long', timeZone: 'UTC' })}</time></p>` }) + `<article class="sec"><div class="wrap art">${g[5].map(([h, x]) => `<h2>${esc(h)}</h2><p>${esc(x)}</p>`).join('')}${g[6] ? '' : `<p class="note">${esc(G.source)}: <a href="${G.src[1]}" rel="noopener">${esc(G.src[0])}</a></p>`}<p>${g[6] ? a(L, 'p:' + g[6], products.find((p) => p.key === g[6])?.[L.lang].name ?? G.find, 'btn dark') : a(L, 'rfq', G.rfq, 'btn dark')}</p></div></article>${finalCta(L)}`;
+      const G = T[L.lang], g = G.guides[+id], x7 = g[7] ?? {}, date = x7.date ?? CONTENT_DATE, src = x7.src ?? (g[6] ? [] : [G.src]);
+      return top(L, 'g:' + id, g[3], g[4], { extra: `<p class="by">${esc(G.by)}. ${esc(G.updated)}: <time datetime="${date}">${new Date(date + 'T12:00Z').toLocaleDateString(L.locale.replace('_', '-'), { dateStyle: 'long', timeZone: 'UTC' })}</time></p>` }) + `<article class="sec"><div class="wrap art">${g[5].map(([h, x]) => `<h2>${esc(h)}</h2><p>${esc(x)}</p>`).join('')}${src.length ? `<p class="note">${esc(G.source)}: ${src.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join(', ')}</p>` : ''}<p>${g[6] ? a(L, 'p:' + g[6], products.find((p) => p.key === g[6])?.[L.lang].name ?? G.find, 'btn dark') : a(L, 'rfq', G.rfq, 'btn dark')}</p></div></article>${finalCta(L)}`;
     },
   };
 
@@ -160,7 +160,7 @@ ${faq(L, t.faq)}${g >= 0 ? `<section class="sec"><div class="wrap split"><div cl
       if (p.status === 'verified') g.push({ '@type': 'Product', '@id': u + '#product', name: p[L.lang].name, description: p[L.lang].desc, image: abs(`/assets/gt/${p.img}.webp`), category: categories.find((c) => c.key === p.cats[0])[L.lang].name, ...(p.facts.origin ? { countryOfOrigin: p.facts.origin } : {}) });
       g.push({ '@type': 'FAQPage', mainEntity: p[L.lang].faq.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) });
     }
-    if (t === 'g') g.push({ '@type': 'Article', headline: G.guides[+id][3], description: desc, inLanguage: L.lang, datePublished: CONTENT_DATE, dateModified: CONTENT_DATE, author: org, publisher: org, mainEntityOfPage: u });
+    if (t === 'g') g.push({ '@type': 'Article', headline: G.guides[+id][3], description: desc, inLanguage: L.lang, datePublished: G.guides[+id][7]?.date ?? CONTENT_DATE, dateModified: G.guides[+id][7]?.date ?? CONTENT_DATE, author: org, publisher: org, mainEntityOfPage: u });
     return { '@context': 'https://schema.org', '@graph': g };
   };
   const render = (L, key) => { const [t, id] = key.split(':'); return subnav(L, key) + (id === undefined ? body[t](L) : body[t](L, id)); };

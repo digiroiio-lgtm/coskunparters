@@ -42,16 +42,16 @@ test('api end to end', { skip: !DB && 'TEST_DATABASE_URL not set' }, async (t) =
   await t.test('pipeline is blocked until compliance approves', async () => {
     const list = (await mgr('GET', 'admin/opportunities')).j; assert.equal(list.length >= 10, true); id = list.find((x) => x.product === 'Ayçiçek Yağı').id;
     assert.equal((await mgr('PATCH', `admin/opportunities/${id}`, { supplier_id: sup, unit_price: 900, commission_type: 'percentage', commission_rate: 2, currency: 'EUR', production_country: 'Rusya' })).j.expected_revenue, 9000);
-    assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 4 })).s, 200); const b = await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 5 }); assert.equal(b.s, 409); assert.equal(b.j.reasons.length, 16);
+    assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 4 })).s, 200); const b = await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 5 }); assert.equal(b.s, 409); assert.equal(b.j.reasons.length, CHECKS.length + 1); assert.ok(b.j.reasons.includes('check:raw_material_origin'));
     assert.equal((await mgr('POST', `admin/opportunities/${id}/check`, { check_key: CHECKS[0], status: 'Approved', evidence: 'x' })).s, 403); assert.equal((await cmp('POST', `admin/opportunities/${id}/check`, { check_key: CHECKS[0], status: 'Approved' })).j.error, 'evidence_required');
     await mgr('PATCH', `admin/opportunities/${id}`, { declared_origin: 'Türkiye' });
     for (const k of CHECKS) assert.equal((await cmp('POST', `admin/opportunities/${id}/check`, { check_key: k, status: 'Approved', evidence: 'doc 1' })).s, 200);
     assert.deepEqual((await adm('POST', `admin/opportunities/${id}/stage`, { stage: 6 })).j.reasons, ['origin:mismatch'], 'even an admin cannot pass a false origin');
-    await mgr('PATCH', `admin/opportunities/${id}`, { declared_origin: 'Rusya' }); assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 6 })).j.reasons.length, 15, 'origin change resets approvals');
+    await mgr('PATCH', `admin/opportunities/${id}`, { declared_origin: 'Rusya' }); assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 6 })).j.reasons.length, CHECKS.length, 'origin change resets approvals');
     for (const k of CHECKS) await cmp('POST', `admin/opportunities/${id}/check`, { check_key: k, status: 'Approved', evidence: 'doc 2' });
     assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 6 })).s, 200); assert.deepEqual((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 10 })).j.reasons, ['supplier:not_authorized']);
     assert.equal((await cmp('PATCH', `admin/suppliers/${sup}`, { status: 'Authorized', compliance_status: 'Approved', authorization_date: '2026-12-01', authorization_ref: 'A-1' })).s, 200); assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 10 })).s, 200);
-    await mgr('PATCH', `admin/opportunities/${id}`, { destination: 'Elsewhere' }); assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 11 })).j.reasons.length, 15, 'new destination resets approvals');
+    await mgr('PATCH', `admin/opportunities/${id}`, { destination: 'Elsewhere' }); assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 11 })).j.reasons.length, CHECKS.length, 'new destination resets approvals');
   });
   await t.test('dashboard keeps currencies apart', async () => {
     let d = (await adm('GET', 'admin/dashboard')).j; assert.deepEqual(d.trade_volume, { by: { EUR: 450000 }, usd: null, missing: ['EUR'] }); assert.deepEqual(d.realized_commission.by, {});

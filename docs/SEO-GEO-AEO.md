@@ -129,3 +129,9 @@ Dört sayfa, dört ayrı arama niyeti. Aynı niyete ikinci sayfa açılmaz.
 - Heyet takvimi haftalık kontrol edilmeli: İTHİB, İHKİB, İDMİB, BAİB, GAİB, AKİB, OAİB, UİB, İMMİB, EİB, DKİB, DAİB ve TİM duyuruları.
 - UR-GE tutarları 2026 değeridir. 2027 tablosu yayımlanınca güncellenir.
 - Yazılmayanlar: kaynağı doğrulanamayan heyet sonuç rakamları, hizmet fiyatı, referans ve birlik ortaklığı.
+
+## EUDR ve hammadde menşei (1 Ocak 2027)
+
+- Rehber: /uluslararasi-ticaret/ altında "EUDR: AB'ye ahşap ve kağıt". Hedef aramalar: EUDR nedir, EUDR ahşap, EUDR kağıt ihracatı, EUDR Türkiye, Rus kerestesi AB'ye satılır mı.
+- EUDR mineral veya metal kapsamaz. Metalde ayrı AB yaptırım kuralları geçerlidir: çelik (833/2014 madde 3g, girdi menşei dahil) ve işlenmemiş alüminyum (madde 3i, 7601).
+- **30 Haziran 2027'de** küçük firma tarihi, **30 Aralık 2027'de** yeni eklenen ürünler için rehberi güncelleyin.

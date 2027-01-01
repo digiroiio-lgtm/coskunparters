@@ -40,3 +40,6 @@ ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS payer TEXT;
 
 -- Short eligibility form on corporate pages
 CREATE TABLE IF NOT EXISTS leads (id SERIAL PRIMARY KEY, number TEXT UNIQUE NOT NULL, request_id UUID UNIQUE, full_name TEXT NOT NULL, contact TEXT NOT NULL, product TEXT NOT NULL, goal TEXT, stage TEXT, timing TEXT, lang TEXT NOT NULL, page TEXT, source JSONB NOT NULL DEFAULT '{}', consent_at TIMESTAMPTZ NOT NULL, mail_team TEXT NOT NULL DEFAULT 'pending', opportunity_id INT REFERENCES opportunities ON DELETE SET NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+
+-- Raw-material origin check, added for records opened before it existed
+INSERT INTO compliance_checks (opportunity_id, check_key) SELECT id, 'raw_material_origin' FROM opportunities ON CONFLICT DO NOTHING;
