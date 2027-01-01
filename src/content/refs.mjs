@@ -5,9 +5,9 @@
 // Sources (1 January 2027): the partners themselves; company activity and the Mebel 2026 dates from the companies' and organiser's sites.
 export const refs = [
   { key: 'avar', name: 'AVAR Kompozit', who: 'bora', on: ['fairs', 'company', 'consulting', 'bora'],
-    tr: ['Kablo makinesi parçaları', 'Rusya’daki şirketin kuruluşu ve iki fuar', 'Pazar araştırması, izinler, tedarik ve dağıtım düzeninin kurulması. Firmanın Rusya’daki iki fuar katılımının yönetimi.', '2024–2025, Bora’nın firmadaki yöneticilik döneminde'],
-    en: ['Parts for cable machinery', 'Company set-up in Russia and two trade fairs', 'Market research, permits, supply and distribution. Management of the company’s participation in two fairs in Russia.', '2024–2025, while Bora held a management role at the company'],
-    ru: ['Детали для кабельных машин', 'Запуск компании в России и две выставки', 'Анализ рынка, разрешения, организация поставок и сбыта. Руководство участием компании в двух выставках в России.', '2024–2025, когда Бора занимал руководящую должность в компании'] },
+    tr: ['Kablo makinesi parçaları', 'Rusya’daki şirketin kuruluşu ve iki fuar', 'Pazar araştırması, izinler, tedarik ve dağıtım düzeninin kurulması. 2024 fuar katılımının yürütülmesi, 2025 fuarına destek.', '2024–2025; kuruluş, Bora’nın firmadaki yöneticilik döneminde'],
+    en: ['Parts for cable machinery', 'Company set-up in Russia and two trade fairs', 'Market research, permits, supply and distribution. Led the 2024 trade fair participation and supported the 2025 fair.', '2024–2025; the set-up took place while Bora held a management role at the company'],
+    ru: ['Детали для кабельных машин', 'Запуск компании в России и две выставки', 'Анализ рынка, разрешения, организация поставок и сбыта. Руководство участием в выставке 2024 года и поддержка на выставке 2025 года.', '2024–2025; запуск прошёл, когда Бора занимал руководящую должность в компании'] },
   { key: 'naturiga', name: 'Naturiga', who: 'bora', on: ['fairs', 'worldfood', 'warehouse', 'b2b', 'bora'],
     tr: ['Glutensiz ve vegan gıda', 'Rusya’da dağıtım ve iki fuar', 'Toptan satış, tedarik ve distribütör görüşmeleri. Moskova’da Prodexpo 2026 ve 2026 HoReCa fuarı çalışmaları.', 'Dağıtım 2025’ten beri; Prodexpo 9–12 Şubat 2026'],
     en: ['Gluten-free and vegan food', 'Distribution in Russia and two trade fairs', 'Wholesale, supply and talks with distributors. Work at Prodexpo 2026 and a 2026 HoReCa fair in Moscow.', 'Distribution since 2025; Prodexpo 9–12 February 2026'],
