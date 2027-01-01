@@ -40,7 +40,7 @@ export function globalTrading({ langs, cfg, esc, home, mainPath, wa, overrides }
     return `<li class="pcard" data-cats="${p.cats.join(' ')}" data-q="${esc(hay)}"${Object.entries(p.facts).filter(([, v]) => v != null).map(([k, v]) => ` data-f-${k.toLowerCase()}="${esc([v].flat().join('|'))}"`).join('')}>${img(p.img)}<div><h3>${a(L, 'p:' + p.key, t.name)}</h3><p class="meta">${esc(c.name)}${p.facts.origin ? ` · ${esc(p.facts.origin)}` : ''}</p><p class="st ${p.status}">${esc(G.status[p.status])}</p><p>${esc(t.grades.join(', '))}</p><div class="acts"><button class="btn dark small" type="button" data-add="${p.key}" data-unit="${p.units[0]}" data-on="${esc(G.added)}">${esc(G.add)}</button>${a(L, 'p:' + p.key, G.details, 'txt')}</div></div></li>`;
   };
   const finalCta = (L) => { const G = T[L.lang]; return `<section class="cta"><div class="wrap"><div><h2>${esc(G.finalH)}</h2></div><div class="btns">${a(L, 'rfq', G.rfq, 'btn gold')}<a class="btn line" href="${wa(L.ui.waText)}" rel="noopener" data-ev="contact_trade_team">${esc(G.team)}</a></div></div></section>`; };
-  const faq = (L, items) => items?.length ? `<section class="sec faq-sec"><div class="wrap split"><div class="sec-h"><h2>${esc(L.ui.faq)}</h2></div><div class="sec-b"><div class="faq">${items.map(([q, x]) => `<details open><summary><h3>${esc(q)}</h3></summary><p>${esc(x)}</p></details>`).join('')}</div></div></div></section>` : '';
+  const faq = (L, items) => items?.length ? `<section class="sec faq-sec"><div class="wrap split"><div class="sec-h"><h2>${esc(L.ui.faq)}</h2></div><div class="sec-b"><div class="faq">${items.map(([q, x], i) => `<details${i ? '' : ' open'}><summary><h3>${esc(q)}</h3></summary><p>${esc(x)}</p></details>`).join('')}</div></div></div></section>` : '';
   const crumbs = (L, key) => {
     const c = [[L.ui.home, home(L)], ['Global Trading', url(L, 'hub')]];
     const [t, id] = key.split(':'), G = T[L.lang];
@@ -72,7 +72,7 @@ export function globalTrading({ langs, cfg, esc, home, mainPath, wa, overrides }
     return `<details class="drop mega"><summary>Global Trading</summary><div><div class="mg-i"><a class="mg-o" href="${url(L, 'hub')}">${esc(G.eyebrow)}<span>${esc(G.tag)}</span></a>${cols.map(([h, xs]) => `<div><p>${esc(h)}</p>${xs.map(link).join('')}</div>`).join('')}</div></div></details>`;
   };
 
-  const homeBlock = (L) => { const G = T[L.lang]; return `<section class="gt-home">${img('rail', { w: 1400, h: 1000, sizes: '(max-width:56rem) 100vw, 50vw' })}<div><h2>${esc(G.home[0])}</h2><p>${esc(G.home[1])}</p><a class="btn gold" href="${url(L, 'hub')}">${esc(G.home[2])}</a></div></section>`; };
+  const homeBlock = (L) => { const G = T[L.lang]; return `<section class="gt-home">${img('hero', { w: 1600, h: 1000, sizes: '(max-width:56rem) 100vw, 50vw' })}<div><h2>${esc(G.home[0])}</h2><p>${esc(G.home[1])}</p><a class="btn gold" href="${url(L, 'hub')}">${esc(G.home[2])}</a></div></section>`; };
 
   const map = (L) => {
     const G = T[L.lang];

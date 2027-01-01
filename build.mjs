@@ -9,6 +9,7 @@ import { mark, markBox, word, wordBox } from './src/logo.mjs';
 import fairPages, { fairs as FAIRS, homeCopy } from './src/content/fair-pages.mjs';
 import sgrPage from './src/content/sgr.mjs';
 import deleg, { planner as PLAN } from './src/content/delegation-pages.mjs';
+import { pageImage as PIC, ratio as PRATIO, alt as PALT, photoNote } from './src/content/images.mjs';
 import siteIndex from './src/content/site-index.mjs';
 import guides, { guidesFor } from './src/content/guides.mjs';
 import { globalTrading, T as GTT } from './src/gt/render.mjs';
@@ -65,7 +66,12 @@ function section(L, s) {
   if (s.type === 'znak') return block(s.h, `<div class="znak"><figure>${matrix()}<figcaption>${esc(s.caption)}</figcaption></figure><div class="prose">${paras(L, s.p)}</div></div>`);
   throw new Error('unknown section type ' + s.type);
 }
-const faqBlock = (L, faq) => faq.length ? block(L.ui.faq, `<div class="faq">${faq.map(([q, a]) => `<details open><summary><h3>${esc(q)}</h3></summary><p>${rich(L, a)}</p></details>`).join('')}</div>`, 'faq-sec') : '';
+// Photograph with AVIF and WebP sources. Header images load first; everything else is lazy.
+function picture(L, name, sizes, eager) {
+  const [w, h] = PRATIO[name] ?? [1600, 1200], set = (x) => [640, 1000, 1600].map((n) => `/assets/img/${name}-${n}.${x} ${n}w`).join(', ');
+  return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><img src="/assets/img/${name}-1000.webp" srcset="${set('webp')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(PALT[L.lang][name])}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+}
+const faqBlock = (L, faq) => faq.length ? block(L.ui.faq, `<div class="faq">${faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary><h3>${esc(q)}</h3></summary><p>${rich(L, a)}</p></details>`).join('')}</div>`, 'faq-sec') : '';
 
 const serviceRows = (L, keys) => `<ul class="index">${keys.map((k) => { const p = L.pages[k]; return `<li><a href="${path(L, k)}"><span class="ix-t">${esc(p.short)}</span><span class="ix-d">${esc(p.blurb)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>`; }).join('')}</ul>`;
 
@@ -74,9 +80,9 @@ const cta = (L) => `<section class="cta"><div class="wrap"><div><h2>${esc(L.ui.c
 
 function home(L) {
   const p = L.pages.home;
-  return `<section class="hero"><div class="wrap"><div class="hero-t"><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="btns"><a class="btn gold" href="${path(L, 'contact')}">${esc(L.ui.quote)}</a><a class="btn line" href="${wa(L.ui.waText)}" rel="noopener">${esc(L.ui.whatsapp)}</a></div></div></div><svg class="hero-m" viewBox="${markBox}" aria-hidden="true"><path pathLength="1" d="${mark}"/></svg></section>
-<section class="sec"><div class="wrap pillars"><div><h2>${esc(p.fairH)}</h2><p>${esc(p.fairP)}</p>${serviceRows(L, FAIR)}</div><div><h2>${esc(p.setH)}</h2><p>${esc(p.setP)}</p>${serviceRows(L, SETUP.filter((k) => k !== 'invest'))}</div></div></section>
-<section class="sec"><div class="wrap split"><div class="sec-h"><h2>${esc(p.delH)}</h2><p>${esc(p.delP)}</p></div><div class="sec-b">${serviceRows(L, DELEG)}</div></div></section>
+  const pillar = (pic, h, t, ks) => `<div><figure>${picture(L, pic, '(max-width:56rem) 92vw, 26rem')}</figure><h2>${esc(h)}</h2><p>${esc(t)}</p><ul>${ks.map((k) => `<li><a href="${path(L, k)}">${esc(L.pages[k].short)}</a></li>`).join('')}</ul></div>`;
+  return `<section class="split-h hero"><div class="sh-t"><div><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="btns"><a class="btn gold" href="${path(L, 'contact')}">${esc(L.ui.quote)}</a><a class="btn line" href="${wa(L.ui.waText)}" rel="noopener">${esc(L.ui.whatsapp)}</a></div></div></div><figure class="sh-i">${picture(L, PIC.home, '(max-width:56rem) 100vw, 50vw', true)}</figure></section>
+<section class="sec"><div class="wrap trio">${pillar('fair', p.fairH, p.fairP, FAIR)}${pillar('meeting', p.delH, p.delP, DELEG)}${pillar('documents', p.setH, p.setP, SETUP.filter((k) => k !== 'invest'))}</div></section>
 <section class="sec tint"><div class="wrap"><div class="head"><h2>${esc(p.phasesH)}</h2><p>${esc(p.phasesP)}</p></div><div class="phases">${p.phases.map(([t, items]) => `<div><h3>${esc(t)}</h3><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div><a class="more" href="${path(L, 'fairs')}">${esc(p.phasesLink)}</a></div></section>
 <section class="sec"><div class="wrap"><div class="head"><h2>${esc(p.pathH)}</h2><p>${esc(p.pathP)}</p></div>${table(L, p.pathHead, p.paths.map(([a, b, c, k]) => [esc(a), `<a href="${path(L, k)}">${esc(b)}</a>`, esc(c)]), 'paths')}</div></section>
 <section class="sec navy"><div class="wrap two"><div><h2>${esc(p.trH)}</h2>${paras(L, p.trP)}</div><div><h2 class="sm">${esc(p.stepsH)}</h2>${steps(L, p.steps)}</div></div></section>
@@ -164,7 +170,7 @@ ${langNav(L, pathOf)}<a class="btn gold small" href="${path(L, 'contact')}">${es
 ${navGroups(L).map(([t, xs]) => `<nav aria-label="${esc(t)}"><h2>${esc(t)}</h2>${xs.map((x) => link(x, L.pages[x].nav)).join('')}</nav>`).join('')}
 <div itemscope itemtype="https://schema.org/Organization" class="org"><meta itemprop="name" content="${cfg.brand}"><link itemprop="url" href="${cfg.url}/"><h2>${esc(L.pages.contact.nav)}</h2><a itemprop="telephone" content="${cfg.phones.tr[0]}" href="tel:${cfg.phones.tr[0]}">${cfg.phones.tr[1]}</a><a itemprop="telephone" content="${cfg.phones.ru[0]}" href="tel:${cfg.phones.ru[0]}">${cfg.phones.ru[1]}</a>${cfg.emails.map((e) => `<a itemprop="email" href="mailto:${e}">${e}</a>`).join('')}<h2>${esc(u.office)}</h2><address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><meta itemprop="postalCode" content="${cfg.postalCode}"><span itemprop="streetAddress">${esc(u.address[0])}<br>${esc(u.address[1])}</span><br><span itemprop="addressLocality">${esc(u.address[2].split(', ')[0])}</span>, <span itemprop="addressCountry">${esc(u.address[2].split(', ')[1])}</span></address><a href="${cfg.map}" rel="noopener">${esc(u.map)}</a></div>
 <div><a href="${GT.url(L, 'hub')}">Global Trading</a>${link('about')}</div>
-<p class="legal">© ${new Date().getFullYear()} ${cfg.brand}. ${esc(u.rights)} <a href="${path(L, 'index')}">${esc(L.pages.index.nav)}</a> <a href="${path(L, 'privacy')}">${esc(L.pages.privacy.nav)}</a></p></div></footer>
+<p class="legal">© ${new Date().getFullYear()} ${cfg.brand}. ${esc(u.rights)} <a href="${path(L, 'index')}">${esc(L.pages.index.nav)}</a> <a href="${path(L, 'privacy')}">${esc(L.pages.privacy.nav)}</a><span>${esc(photoNote[L.lang])}</span></p></div></footer>
 ${k === 'contact' || gt === 'rfq' || gt === 'supplier' ? '' : `<div class="quick"><a href="tel:${cfg.phones[L.lang === 'tr' ? 'tr' : 'ru'][0]}">${esc(u.call)}</a><a href="${wa(u.waText)}" rel="noopener">WhatsApp</a></div>`}
 </body></html>`;
 }
@@ -190,7 +196,9 @@ function indexGroups(L) {
 function inner(L, k) {
   const p = L.pages[k];
   const act = SERVICES.includes(k) ? `<div class="btns"><a class="btn gold" href="${path(L, 'contact')}">${esc(L.ui.quote)}</a><a class="btn line" href="${wa(L.ui.waText)}" rel="noopener">${esc(L.ui.whatsapp)}</a></div>` : '';
-  return `<section class="page-h"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="${path(L, 'home')}">${esc(L.ui.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.nav)}</span></nav><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>${p.guide ? '' : act}${p.date ? guideMeta(L, p) : ''}</div>${logo('ph-m')}</section>
+  const pic = PIC[k], text = `<nav class="crumb" aria-label="Breadcrumb"><a href="${path(L, 'home')}">${esc(L.ui.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.nav)}</span></nav><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>${p.guide ? '' : act}${p.date ? guideMeta(L, p) : ''}`;
+  const head = pic ? `<section class="split-h"><div class="sh-t"><div>${text}</div></div><figure class="sh-i">${picture(L, pic, '(max-width:56rem) 100vw, 44vw', true)}</figure></section>` : `<section class="page-h${p.guide ? ' read' : ''}"><div class="wrap">${text}</div>${p.guide ? '' : logo('ph-m')}</section>`;
+  return `${head}
 ${k === 'index' ? `<section class="sec"><div class="wrap dir">${indexGroups(L).map(([t, xs]) => `<div><h2>${esc(t)}</h2><ul>${xs.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('')}</div></section>` : k === 'contact' ? contact(L) : p.sections.map((s) => section(L, s)).join('\n')}${faqBlock(L, p.faq)}${p.guide || p.src ? guideEnd(L, p) : ''}${p.planner ? plannerForm(L) : ''}${hasForm(L, k) ? leadForm(L, k) : ''}${guidesFor[k] ? block(GF[L.lang].guides, serviceRows(L, guidesFor[k])) : ''}${p.related ? block(L.ui.related, serviceRows(L, p.related), 'rel') : ''}${k === 'contact' || k === 'privacy' ? '' : cta(L)}`;
 }
 
