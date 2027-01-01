@@ -4,7 +4,7 @@ export default {
     call: 'Call', skip: 'Skip to content', menu: 'Menu', close: 'Close', home: 'Home', services: 'Services', quote: 'Get a quote',
     whatsapp: 'Message us on WhatsApp', faq: 'Frequently asked questions', related: 'Related services', langLabel: 'Language',
     office: 'Moscow office', address: ['Ulitsa Vasilisy Kozhinoy, 1', 'Park Pobedy Business Center', 'Moscow, Russia'],
-    map: 'Open map', phone: 'Phone', email: 'Email', hours: 'Office hours', hoursText: 'Monday to Friday, 09:00 – 18:00',
+    map: 'Open map', phone: 'Phone', email: 'Email', hours: 'Office hours', hoursText: 'Monday to Friday, 09:00 – 18:00', hoursNote: 'During fairs and field work you can reach our team outside these hours too.', way: 'About a 10-minute walk from Park Pobedy metro station.', postal: 'Postcode',
     trLine: 'Turkey line and WhatsApp', ruLine: 'Russia line', rights: 'All rights reserved.',
     footer: 'Trade fair operations, company formation, certification and market entry consulting in Russia.',
     ctaH: 'Tell us your product and your goal, and we will work out the first step together',

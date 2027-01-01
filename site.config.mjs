@@ -9,5 +9,7 @@ export default {
   yandexVerification: '',
   googleVerification: '',
   indexNowKey: '5f0c7b3e9a1d4c62b8e47a90d3f6112c',
-  map: 'https://yandex.com/maps/-/CXs2uB6O',
+  // Opens the building itself; the old short link (CXs2uB6O) opened a view shifted to the east of Moscow.
+  map: 'https://yandex.com/maps/org/park_pobedy/101344541926/',
+  postalCode: '121096', geo: [55.737527, 37.505166],
 };

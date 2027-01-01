@@ -4,7 +4,7 @@ export default {
     call: 'Arayın', skip: 'İçeriğe geç', menu: 'Menü', close: 'Kapat', home: 'Ana sayfa', services: 'Hizmetler', quote: 'Teklif alın',
     whatsapp: 'WhatsApp’tan yazın', faq: 'Sık sorulan sorular', related: 'İlgili hizmetler', langLabel: 'Dil seçimi',
     office: 'Moskova ofisi', address: ['Ulitsa Vasilisy Kojinoy, Dom 1', 'Business Center Park Pobedy', 'Moskova, Rusya'],
-    map: 'Haritada aç', phone: 'Telefon', email: 'E-posta', hours: 'Çalışma saatleri', hoursText: 'Pazartesi – Cuma, 09:00 – 18:00',
+    map: 'Haritada aç', phone: 'Telefon', email: 'E-posta', hours: 'Çalışma saatleri', hoursText: 'Pazartesi – Cuma, 09:00 – 18:00', hoursNote: 'Fuar ve saha dönemlerinde ekibimize bu saatler dışında da ulaşabilirsiniz.', way: 'Park Pobedy metro istasyonuna yaklaşık 10 dakika yürüme mesafesinde.', postal: 'Posta kodu',
     trLine: 'Türkiye hattı ve WhatsApp', ruLine: 'Rusya hattı', rights: 'Tüm hakları saklıdır.',
     footer: 'Rusya’da fuar operasyonu, şirket kuruluşu, sertifikasyon ve pazara giriş danışmanlığı.',
     ctaH: 'Ürününüzü ve hedefinizi yazın, ilk adımı birlikte belirleyelim',
