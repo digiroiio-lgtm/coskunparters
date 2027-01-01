@@ -7,6 +7,7 @@ import en from './src/content/en.mjs';
 import ru from './src/content/ru.mjs';
 import { mark, markBox, word, wordBox } from './src/logo.mjs';
 import fairPages, { fairs as FAIRS, homeCopy } from './src/content/fair-pages.mjs';
+import eventPages from './src/content/event-pages.mjs';
 import sgrPage from './src/content/sgr.mjs';
 import deleg, { planner as PLAN } from './src/content/delegation-pages.mjs';
 import { pageImage as PIC, ratio as PRATIO, alt as PALT, photoNote } from './src/content/images.mjs';
@@ -20,9 +21,10 @@ import { publishedState } from './server/catalog-state.mjs';
 
 const langs = [tr, en, ru];
 const GF = {}; // eligibility form copy per language
-for (const L of langs) { const { form, ...rest } = guides[L.lang], pages = { ...exportGuides[L.lang], ...rest }; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], { sgr: sgrPage[L.lang] }, deleg[L.lang], teamPages[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
+for (const L of langs) { const { form, ...rest } = guides[L.lang], pages = { ...exportGuides[L.lang], ...rest }; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], eventPages[L.lang], { sgr: sgrPage[L.lang] }, deleg[L.lang], teamPages[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
 for (const k of Object.keys(PEOPLE)) if (existsSync(`src/assets/img/team-${k}-1000.webp`)) { PIC[k] = `team-${k}`; for (const L of langs) PALT[L.lang][`team-${k}`] = `${PEOPLE[k].name[L.lang]}, Coskun Partners`; }
-const FAIR = ['fairs', 'stand', 'interp', 'dmc', 'calendar'];
+const EVENTS = ['mosbuild', 'worldfood'];
+const FAIR = ['fairs', 'stand', 'interp', 'dmc', 'calendar', ...EVENTS];
 const DEF = langs.find((L) => L.lang === cfg.defaultLang);
 const DELEG = ['heyet', 'urge', 'b2b', 'heyetcal'];
 const SETUP = ['company', 'consulting', 'cert', 'sgr', 'znak', 'warehouse', 'invest'];
@@ -90,7 +92,7 @@ function home(L) {
   const p = L.pages.home;
   const pillar = (pic, h, t, ks) => `<div><figure>${picture(L, pic, '(max-width:56rem) 92vw, 26rem')}</figure><h2>${esc(h)}</h2><p>${esc(t)}</p><ul>${ks.map((k) => `<li><a href="${path(L, k)}">${esc(L.pages[k].short)}</a></li>`).join('')}</ul></div>`;
   return `<section class="split-h hero"><div class="sh-t"><div><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="btns"><a class="btn gold" href="${path(L, 'contact')}">${esc(L.ui.quote)}</a><a class="btn line" ${wa(L, 'home')} rel="noopener">${esc(L.ui.whatsapp)}</a></div></div></div><figure class="sh-i">${picture(L, PIC.home, '(max-width:56rem) 100vw, 50vw', true)}</figure></section>
-<section class="sec"><div class="wrap trio">${pillar('fair', p.fairH, p.fairP, FAIR)}${pillar('meeting', p.delH, p.delP, DELEG)}${pillar('documents', p.setH, p.setP, SETUP.filter((k) => k !== 'invest'))}</div></section>
+<section class="sec"><div class="wrap trio">${pillar('fair', p.fairH, p.fairP, FAIR.filter((k) => !EVENTS.includes(k)))}${pillar('meeting', p.delH, p.delP, DELEG)}${pillar('documents', p.setH, p.setP, SETUP.filter((k) => k !== 'invest'))}</div></section>
 <section class="sec tint"><div class="wrap"><div class="head"><h2>${esc(p.phasesH)}</h2><p>${esc(p.phasesP)}</p></div><div class="phases">${p.phases.map(([t, items]) => `<div><h3>${esc(t)}</h3><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div><a class="more" href="${path(L, 'fairs')}">${esc(p.phasesLink)}</a></div></section>
 <section class="sec"><div class="wrap"><div class="head"><h2>${esc(p.pathH)}</h2><p>${esc(p.pathP)}</p></div>${table(L, p.pathHead, p.paths.map(([a, b, c, k]) => [esc(a), `<a href="${path(L, k)}">${esc(b)}</a>`, esc(c)]), 'paths')}</div></section>
 <section class="sec navy"><div class="wrap two"><div><h2>${esc(p.trH)}</h2>${paras(L, p.trP)}</div><div><h2 class="sm">${esc(p.stepsH)}</h2>${steps(L, p.steps)}</div></div></section>
@@ -136,14 +138,14 @@ function schema(L, k) {
     { '@type': 'ProfessionalService', '@id': org, name: cfg.brand, alternateName: ['Coşkun Partners', 'Coskun Partners Global'], url: abs(path(DEF, 'home')), logo: abs('/assets/logo.png'), image: abs(`/assets/og-${L.lang}.png`), description: L.pages.home.desc,
       email: mails(L)[0], telephone: ordered(L).map(([, x]) => x.phone[0]), address: { '@type': 'PostalAddress', streetAddress: L.ui.address.slice(0, 2).join(', '), addressLocality: L.lang === 'tr' ? 'Moskova' : L.lang === 'ru' ? 'Москва' : 'Moscow', postalCode: cfg.postalCode, addressCountry: 'RU' },
       geo: { '@type': 'GeoCoordinates', latitude: cfg.geo[0], longitude: cfg.geo[1] }, hasMap: cfg.map, openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
-      areaServed: [{ '@type': 'Country', name: 'Russia' }, { '@type': 'Country', name: 'Türkiye' }], knowsLanguage: ['tr', 'ru', 'en'], knowsAbout: SERVICES.map((s) => L.pages[s].short) },
+      areaServed: [{ '@type': 'Country', name: 'Russia' }, { '@type': 'Country', name: 'Türkiye' }], knowsLanguage: ['tr', 'ru', 'en'], knowsAbout: SERVICES.filter((s) => !EVENTS.includes(s)).map((s) => L.pages[s].short) },
     { '@type': 'WebSite', '@id': cfg.url + '/#website', url: cfg.url + '/', name: cfg.brand, alternateName: 'Coskun Partners Global', publisher: { '@id': org }, inLanguage: ['tr', 'en', 'ru'] },
     { '@type': p.person ? 'ProfilePage' : p.people ? 'AboutPage' : k === 'contact' ? 'ContactPage' : 'WebPage', '@id': url + '#webpage', url, name: p.title, description: p.desc, inLanguage: L.lang, isPartOf: { '@id': cfg.url + '/#website' }, about: { '@id': p.person ? personId(p.person) : org }, ...(p.person ? { mainEntity: { '@id': personId(p.person) } } : k === 'team' ? { mainEntity: { '@id': org } } : {}), ...(p.date ? { dateModified: p.date } : {}) },
   ];
   if (p.people || p.person) { const ks = p.person ? [p.person] : Object.keys(PEOPLE); g[0].employee = ks.map((x) => ({ '@id': personId(x) })); g.push(...ks.map((x) => personLd(L, x))); }
   if (k !== 'home') g.push({ '@type': 'BreadcrumbList', itemListElement: [['home', L.ui.home], ...(p.parent ? [[p.parent, L.pages[p.parent].nav]] : []), [k, p.nav]].map(([x, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path(L, x)) })) });
   if (SERVICES.includes(k)) g.push({ '@type': 'Service', '@id': url + '#service', name: p.short, serviceType: p.short, description: p.lead, url, provider: { '@id': org }, areaServed: { '@type': 'Country', name: 'Russia' } });
-  if (p.calendar) FAIRS.forEach((f) => g.push({ '@type': 'Event', name: `${f.name} 2027`, startDate: f.start, endDate: f.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: 'Crocus Expo', address: { '@type': 'PostalAddress', addressLocality: 'Krasnogorsk', addressRegion: 'Moscow Oblast', addressCountry: 'RU' } } }));
+  if (p.calendar || p.event) FAIRS.filter((f) => p.calendar || f.key === p.event).forEach((f) => g.push({ '@type': 'Event', name: `${f.name} 2027`, ...(p.event ? { description: p.desc, url, image: abs(`/assets/img/${PIC[k]}-1600.webp`), eventStatus: 'https://schema.org/EventScheduled', organizer: { '@type': 'Organization', name: 'ITE Group', url: 'https://ite.group/' } } : {}), startDate: f.start, endDate: f.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: 'Crocus Expo', address: { '@type': 'PostalAddress', addressLocality: 'Krasnogorsk', addressRegion: 'Moscow Oblast', addressCountry: 'RU' } } }));
   if (p.guide) g.push({ '@type': 'Article', headline: p.h1, description: p.desc, inLanguage: L.lang, datePublished: p.date, dateModified: p.date, author: { '@id': org }, publisher: { '@id': org }, mainEntityOfPage: url });
   if (p.faq?.length) g.push({ '@type': 'FAQPage', '@id': url + '#faq', inLanguage: L.lang, mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
   return ld({ '@context': 'https://schema.org', '@graph': g });

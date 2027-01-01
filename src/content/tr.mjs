@@ -80,7 +80,7 @@ export default {
           ['Teklif ve numuneyi takip ederiz', 'Fiyat teklifinizi iletir, soruları size Türkçe aktarırız.'],
           ['Yerinde ziyaret ederiz', 'Gerekirse alıcının ofisine veya tesisine gider, Türkiye’deki fabrikanıza ziyareti planlarız.'],
           ['Sonucu raporlarız', 'Hangi alıcıyla hangi aşamada olduğunuzu düzenli olarak görürsünüz.'] ] },
-        { h: 'Hangi Moskova fuarına katılmalısınız?', type: 'text', p: ['Gıda için Prodexpo ve WorldFood, yapı için MosBuild, ambalaj için RosUpack, kozmetik için InterCHARM öne çıkar. Tarihler ve hazırlık önerileri [[calendar|2027 Moskova fuar takviminde]].'] },
+        { h: 'Hangi Moskova fuarına katılmalısınız?', type: 'text', p: ['Gıda için Prodexpo ve [[worldfood|WorldFood]], yapı için [[mosbuild|MosBuild]], ambalaj için RosUpack, kozmetik için InterCHARM öne çıkar. Tarihler ve hazırlık önerileri [[calendar|2027 Moskova fuar takviminde]].'] },
       ],
       faq: [
         ['Milli katılımla giden firmaya da hizmet veriyor musunuz?', 'Evet. Stant ve nakliye birlik paketinde olsa da tercüman, otel, transfer, alıcı randevusu ve fuar sonrası takip için bizimle çalışabilirsiniz.'],

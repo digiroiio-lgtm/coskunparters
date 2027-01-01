@@ -79,7 +79,7 @@ export default {
           ['We follow quotes and samples', 'We pass on your quotation and bring the questions back to you in English.'],
           ['We visit in person', 'Where needed we go to the buyer’s office or plant and arrange a visit to your factory.'],
           ['We report the outcome', 'You see regularly which stage each buyer has reached.'] ] },
-        { h: 'Which Moscow fair is right for you?', type: 'text', p: ['Prodexpo and WorldFood lead for food, MosBuild for building, RosUpack for packaging and InterCHARM for cosmetics. Dates and advice are in the [[calendar|2027 Moscow fair calendar]].'] },
+        { h: 'Which Moscow fair is right for you?', type: 'text', p: ['Prodexpo and [[worldfood|WorldFood]] lead for food, [[mosbuild|MosBuild]] for building, RosUpack for packaging and InterCHARM for cosmetics. Dates and advice are in the [[calendar|2027 Moscow fair calendar]].'] },
       ],
       faq: [
         ['Do you support companies in a national pavilion?', 'Yes. Even if stand and freight are in the pavilion package, we can provide interpreters, hotels, transfers, appointments and follow-up.'],
