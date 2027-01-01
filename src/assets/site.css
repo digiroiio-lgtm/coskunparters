@@ -213,3 +213,7 @@ footer .brand{color:var(--gold)}.f-brand p{margin-top:1.25rem;max-width:22rem}ad
 .duo-s+.sec:not(.tint){padding-top:0}.by-t{margin-left:1.5rem}
 @media (max-width:56rem){.duo{grid-template-columns:minmax(0,1fr)}.by-t{display:block;margin:.35rem 0 0}}
 footer .who{display:block;font-weight:500;color:#fff;margin-top:.5rem}
+.person .wrap{position:relative}.face img{display:block;width:11rem;height:auto}
+@media (min-width:56.01rem){.face{position:absolute;right:max(var(--gut),9%);top:50%;transform:translateY(-50%)}}
+@media (max-width:56rem){.face{display:block;margin-bottom:1.5rem}.face img{width:7rem}.person .crumb{margin-bottom:0}.person .wrap{display:flex;flex-direction:column}.person .crumb{order:-2}.person .face{order:-1;margin-top:1.75rem}}
+@media (min-width:56.01rem){.person .lead,.person h1{max-width:min(44rem,calc(91% - 14rem))}}
