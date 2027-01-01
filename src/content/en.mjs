@@ -78,8 +78,9 @@ export default {
           ['We follow quotes and samples', 'We pass on your quotation and bring the questions back to you in English.'],
           ['We visit in person', 'Where needed we go to the buyer’s office or plant and arrange a visit to your factory.'],
           ['We report the outcome', 'You see regularly which stage each buyer has reached.'] ] },
-        { h: 'Major trade fairs in Moscow', type: 'table', p: 'Dates change every year. We confirm the current dates and available space with the organiser before you commit.', head: ['Fair', 'Sector', 'Season'], rows: [
-          ['Prodexpo', 'Food and drink', 'Late winter – spring'], ['MosBuild', 'Building and interior materials', 'Spring'], ['RosUpack', 'Packaging', 'Early summer'], ['WorldFood Moscow', 'Food and drink', 'September'], ['InterCHARM', 'Cosmetics and beauty', 'Autumn'] ] },
+        { h: 'Major trade fairs in Moscow', type: 'table', p: 'Dates change every year. We confirm the current dates and available space with the organiser before you commit.', head: ['Fair', 'Sector', '2027 date', 'What you can still book'], rows: [
+          ['Prodexpo', 'Food and drink', '1–4 March', 'Interpreter, transfers, post-fair follow-up'], ['MosBuild', 'Building and interiors', '30 March – 2 April', 'Interpreter, on-site support, post-fair follow-up'], ['RosUpack', 'Packaging', 'Early summer, to be confirmed', 'Stand, interpreter, follow-up'], ['WorldFood Moscow', 'Food and drink', 'September, to be confirmed', 'Stand, certification, sales follow-up'], ['InterCHARM', 'Cosmetics and beauty', 'Autumn, to be confirmed', 'Stand, certification, sales follow-up'] ] },
+        { h: 'Post-fair follow-up package', type: 'list', p: 'You can book this package on its own, even if another company builds your stand. The price is quoted in writing by number of contacts.', items: [['Business cards into a list', 'Name, company, meeting notes and priority in one table.'], ['First message and call in Russian', 'The buyer is contacted in their language with a reminder of the meeting.'], ['Quotation and sample follow-up', 'Questions reach you in English and your answers go back in Russian.'], ['Status report', 'You see regularly which stage each buyer has reached.']] },
       ],
       faq: [
         ['How far ahead should I prepare?', 'We recommend at least four to six months. Good stand locations and nearby hotels fill early, and customs for samples and a Russian catalogue also take time.'],
@@ -281,10 +282,10 @@ export default {
     privacy: {
       slug: 'privacy', nav: 'Privacy', title: 'Privacy Notice | Coskun Partners',
       desc: 'A short notice on how the Coskun Partners website handles personal data and cookies.',
-      h1: 'Privacy notice', lead: 'This website uses no analytics or advertising cookies. The contact form stores nothing; the Global Trading quotation and supplier forms save the details you submit.',
+      h1: 'Privacy notice', lead: 'This website uses no analytics or advertising cookies. The contact form stores nothing; the Global Trading quotation and supplier forms and the short eligibility form save the details you submit.',
       sections: [
         { h: 'Enquiry form', type: 'text', p: ['What you type stays in your browser. The send buttons open your WhatsApp or email app with the message ready. If you send it, your details reach us through that app and are used only to answer your enquiry.'] },
-        { h: 'Global Trading forms', type: 'text', p: ['When you submit a quotation request or supplier application, your name, company, contact details, request and any attached file are saved in our secured database. We use them to answer you, research supply and carry out compliance checks. We do not pass your details to producers without your permission.', 'Products you add to an enquiry stay in your browser until you submit the form. The campaign that brought you to the site is saved with the request.'] },
+        { h: 'Forms that save data', type: 'text', p: ['When you submit a quotation request, supplier application or short eligibility form, your name, company, contact details, request and any attached file are saved in our secured database. We use them to answer you, research supply and carry out compliance checks. We do not pass your details to producers without your permission.', 'Products you add to an enquiry stay in your browser until you submit the form. The campaign that brought you to the site is saved with the request.'] },
         { h: 'Server logs', type: 'text', p: ['The hosting provider may keep technical logs such as IP address and time of visit for security.'] },
         { h: 'Your rights', type: 'text', p: ['To have information you sent us corrected or deleted, write to bora@coskunpartners.com.tr.'] },
       ], faq: [],

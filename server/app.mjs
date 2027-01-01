@@ -121,6 +121,27 @@ async function createApplication(req) {
   return [201, { number, confirmation_sent: await notify('supplier_applications', id, number, v, `${number}\n${v.company}, ${v.country}\n${v.full_name}, ${v.email}, ${v.phone}\n\n${v.products}`) }];
 }
 
+async function createLead(req) {
+  const b = await readBody(req);
+  if (b.fax) return [201, { number: null }];
+  await limit('lead:' + ip(req), 10, 60);
+  const v = { full_name: str(b.full_name, 120), contact: str(b.contact, 200), product: str(b.product, 300), goal: str(b.goal, 120), stage: str(b.stage, 120), timing: str(b.timing, 120), lang: LANGS.includes(b.lang) ? b.lang : 'tr', page: str(b.page, 200) };
+  need({ ...v, consent: b.consent === true }, ['full_name', 'contact', 'product', 'consent']);
+  const to = email(v.contact); if (!to && v.contact.replace(/\D/g, '').length < 7) throw new Http(400, 'invalid', { fields: ['contact'] });
+  const rid = uuid(b.request_id), old = rid && (await q('SELECT number FROM leads WHERE request_id=$1', [rid]))[0];
+  if (old) return [201, { number: old.number, confirmation_sent: false }];
+  const { id, number } = await tx(async (run) => {
+    const number = await nextNumber(run, 'CP-LD'), c = Object.keys(v);
+    const [o] = await run('INSERT INTO opportunities (title,buyer,product,notes) VALUES ($1,$2,$3,$4) RETURNING id', [`${number} ${v.goal ?? ''}`.trim(), v.full_name, v.product, [v.stage, v.timing].filter(Boolean).join(' / ')]);
+    for (const k of CHECKS) await run('INSERT INTO compliance_checks (opportunity_id,check_key) VALUES ($1,$2)', [o.id, k]);
+    const [r] = await run(`INSERT INTO leads (number,request_id,consent_at,source,opportunity_id,${c.join(',')}) VALUES ($1,$2,now(),$3,$4,${c.map((_, i) => '$' + (i + 5)).join(',')}) RETURNING id`, [number, rid, JSON.stringify(srcOf(b.source)), o.id, ...Object.values(v)]);
+    await log(run, null, 'create', 'lead', r.id, { number }); return { id: r.id, number };
+  });
+  const [s, t] = ACK[v.lang](number, v.full_name), [buyer, team] = await Promise.all([to ? mail(to, s, t) : 'no_email', mail(process.env.MAIL_TO, `${number} | ${v.goal ?? ''}`, `${v.full_name}, ${v.contact}\n${v.product}\n${v.goal} / ${v.stage} / ${v.timing}\n${v.page ?? ''}`, to ?? undefined)]);
+  await q('UPDATE leads SET mail_team=$1 WHERE id=$2', [team, id]);
+  return [201, { number, confirmation_sent: buyer === 'sent' }];
+}
+
 // ---------- admin ----------
 const cookie = (req) => /(?:^|;\s*)cp_admin=([a-f0-9]{64})/.exec(req.headers.cookie || '')?.[1];
 async function auth(req, roles) {
@@ -260,6 +281,7 @@ async function admin(req, res, seg, method) {
   if (a === 'suppliers') { if (method === 'GET') return [200, nid ? (await q('SELECT * FROM suppliers WHERE id=$1', [nid]))[0] : await q('SELECT * FROM suppliers ORDER BY legal_name')]; role(['admin', 'manager', 'compliance']); if (id === 'import') { if (!Array.isArray(body.rows) || body.rows.length > 500) throw new Http(400, 'invalid'); let added = 0, skipped = 0; for (const r of body.rows) { if ((await q('SELECT 1 FROM suppliers WHERE lower(legal_name)=lower($1)', [str(r?.legal_name, 200) ?? ''])).length) { skipped++; continue; } const { status, verification_status, compliance_status, authorization_date, authorization_ref, ...safe } = r; await saveSupplier(user, null, safe); added++; } return [200, { added, skipped }]; } return [method === 'POST' ? 201 : 200, await saveSupplier(user, method === 'POST' ? null : nid ?? 0, body)]; }
   if (a === 'products') { if (method === 'GET') return [200, await q('SELECT * FROM products ORDER BY status DESC, name')]; role(['admin', 'manager', 'compliance']); return [method === 'POST' ? 201 : 200, await saveProduct(user, method === 'POST' ? null : id, body)]; }
   if (a === 'rfqs') { if (!nid) return [200, await q("SELECT r.*, (SELECT json_agg(json_build_object('name',i.name,'quantity',i.quantity,'unit',i.unit,'requirements',i.requirements) ORDER BY i.id) FROM rfq_items i WHERE i.rfq_id=r.id) items, (SELECT json_agg(json_build_object('id',f.id,'name',f.name)) FROM files f WHERE f.owner_type='rfq' AND f.owner_id=r.id) files FROM rfqs r ORDER BY id DESC LIMIT 500")]; if (method === 'DELETE') { role(['admin']); await tx(async (run) => { await run("DELETE FROM files WHERE owner_type='rfq' AND owner_id=$1", [nid]); await run('DELETE FROM rfqs WHERE id=$1', [nid]); await log(run, user, 'delete_personal_data', 'rfq', nid); }); return [200, {}]; } }
+  if (a === 'leads') { if (method === 'GET') return [200, await q('SELECT * FROM leads ORDER BY id DESC LIMIT 500')]; if (method === 'DELETE' && nid) { role(['admin']); await tx(async (run) => { const [x] = await run('DELETE FROM leads WHERE id=$1 RETURNING opportunity_id', [nid]); if (!x) throw new Http(404, 'not_found'); if (x.opportunity_id) await run("UPDATE opportunities SET buyer='-' WHERE id=$1", [x.opportunity_id]); await log(run, user, 'delete_personal_data', 'lead', nid); }); return [200, {}]; } }
   if (a === 'applications') { if (method === 'GET') return [200, await q('SELECT * FROM supplier_applications ORDER BY id DESC LIMIT 500')]; if (sub === 'convert') { role(WRITE); const [x] = await q('SELECT * FROM supplier_applications WHERE id=$1', [nid]); if (!x) throw new Http(404, 'not_found'); if (x.supplier_id) throw new Http(409, 'already_converted'); const s = await saveSupplier(user, null, { legal_name: x.company, country: x.country, city: x.city, website: x.website, product_portfolio: x.products, production_capacity: x.capacity, certifications: x.certifications, private_label: x.private_label, available_markets: x.target_markets, commercial_contact: `${x.full_name}, ${x.email}, ${x.phone}`, internal_notes: x.number }); await q('UPDATE supplier_applications SET supplier_id=$1 WHERE id=$2', [s.id, nid]); return [201, s]; } }
   if (a === 'opportunities') {
     if (method === 'GET') { if (!nid) return [200, (await q('SELECT o.*, s.legal_name supplier_name, u.name manager_name, (SELECT count(*)::int FROM compliance_checks c WHERE c.opportunity_id=o.id AND c.status=\'Approved\') approved FROM opportunities o LEFT JOIN suppliers s ON s.id=o.supplier_id LEFT JOIN users u ON u.id=o.manager_id ORDER BY o.updated_at DESC')).map(oppOut)]; const [o] = await q('SELECT * FROM opportunities WHERE id=$1', [nid]); if (!o) throw new Http(404, 'not_found'); return [200, { ...oppOut(o), checks: await q('SELECT c.*, u.name checked_by_name FROM compliance_checks c LEFT JOIN users u ON u.id=c.checked_by WHERE opportunity_id=$1', [nid]), files: await q("SELECT id,name,size,created_at FROM files WHERE owner_type='opportunity' AND owner_id=$1", [nid]), history: await q("SELECT at,actor,action,changes FROM audit_log WHERE entity='opportunity' AND entity_id=$1 ORDER BY id DESC LIMIT 50", [String(nid)]) }]; }
@@ -288,6 +310,7 @@ export default async function handler(req, res) {
     if (!process.env.DATABASE_URL) return send(503, { error: 'not_configured' });
     let r;
     if (seg[0] === 'rfq' && method === 'POST') r = await createRfq(req);
+    else if (seg[0] === 'lead' && method === 'POST') r = await createLead(req);
     else if (seg[0] === 'supplier-application' && method === 'POST') r = await createApplication(req);
     else if (seg[0] === 'admin') r = await admin(req, res, seg.slice(1), method);
     else throw new Http(404, 'not_found');

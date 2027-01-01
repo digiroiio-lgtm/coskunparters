@@ -25,6 +25,7 @@ for (const f of files) {
 const sm = readdirSync('dist').filter((f) => /^sitemap-.*xml$/.test(f)).flatMap((f) => [...readFileSync('dist/' + f, 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]));
 if (new Set(sm).size !== sm.length) errors.push('duplicate sitemap url');
 for (const u of sm) { const f = 'dist' + u.replace(cfg.url, '') + 'index.html'; if (!existsSync(f)) errors.push('sitemap target missing ' + u); else if (/content="noindex/.test(readFileSync(f, 'utf8'))) errors.push('noindex page in sitemap ' + u); }
+import('./src/content/guides.mjs').then(({ default: g }) => { for (const L of ['tr', 'en', 'ru']) for (const p of Object.values(g[L])) if (p.draft && files.some((f) => f.includes(p.slug))) { console.error('draft guide was published: ' + p.slug); process.exitCode = 1; } });
 const shape = (L) => Object.fromEntries(Object.entries(L.pages).map(([k, p]) => [k, (p.sections || []).map((s) => s.type + (s.items || s.rows || s.p).length).join()]));
 for (const L of [en, ru]) for (const [k, v] of Object.entries(shape(tr))) if (shape(L)[k] !== v) errors.push(`${L.lang}/${k}: sections differ from tr`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

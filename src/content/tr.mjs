@@ -79,8 +79,9 @@ export default {
           ['Teklif ve numuneyi takip ederiz', 'Fiyat teklifinizi iletir, soruları size Türkçe aktarırız.'],
           ['Yerinde ziyaret ederiz', 'Gerekirse alıcının ofisine veya tesisine gider, Türkiye’deki fabrikanıza ziyareti planlarız.'],
           ['Sonucu raporlarız', 'Hangi alıcıyla hangi aşamada olduğunuzu düzenli olarak görürsünüz.'] ] },
-        { h: 'Moskova’daki başlıca sektör fuarları', type: 'table', p: 'Tarihler her yıl değişir. Katılım kararı vermeden önce güncel tarihi ve boş stant alanını organizatörden teyit ederiz.', head: ['Fuar', 'Sektör', 'Dönem'], rows: [
-          ['Prodexpo', 'Gıda ve içecek', 'Kış sonu – ilkbahar'], ['MosBuild', 'Yapı ve iç mekân malzemeleri', 'İlkbahar'], ['RosUpack', 'Ambalaj', 'Yaz başı'], ['WorldFood Moscow', 'Gıda ve içecek', 'Eylül'], ['InterCHARM', 'Kozmetik ve güzellik', 'Sonbahar'] ] },
+        { h: 'Moskova’daki başlıca sektör fuarları', type: 'table', p: 'Tarihler her yıl değişir. Katılım kararı vermeden önce güncel tarihi ve boş stant alanını organizatörden teyit ederiz.', head: ['Fuar', 'Sektör', '2027 tarihi', 'Şimdi alabileceğiniz hizmet'], rows: [
+          ['Prodexpo', 'Gıda ve içecek', '1–4 Mart', 'Tercüman, transfer, fuar sonrası takip'], ['MosBuild', 'Yapı ve iç mekân', '30 Mart – 2 Nisan', 'Tercüman, saha desteği, fuar sonrası takip'], ['RosUpack', 'Ambalaj', 'Yaz başı, teyit edilecek', 'Stant, tercüman, takip'], ['WorldFood Moscow', 'Gıda ve içecek', 'Eylül, teyit edilecek', 'Stant, sertifika, satış takibi'], ['InterCHARM', 'Kozmetik ve güzellik', 'Sonbahar, teyit edilecek', 'Stant, sertifika, satış takibi'] ] },
+        { h: 'Fuar sonrası takip paketi', type: 'list', p: 'Standınızı başka bir firma kursa da bu paketi tek başına alabilirsiniz. Fiyat, kontak sayısına göre yazılı teklifle verilir.', items: [['Kartvizitlerin listeye alınması', 'Ad, firma, görüşme notu ve öncelik tek tabloda toplanır.'], ['Rusça ilk mesaj ve arama', 'Alıcıya kendi dilinde, görüşmeyi hatırlatan mesaj gönderilir ve aranır.'], ['Teklif ve numune takibi', 'Sorular size Türkçe aktarılır, yanıtınız Rusça iletilir.'], ['Durum raporu', 'Hangi alıcının hangi aşamada olduğunu düzenli olarak görürsünüz.']] },
       ],
       faq: [
         ['Rusya’daki bir fuara ne kadar önce hazırlanmalıyım?', 'En az dört ila altı ay önce başlamanızı öneririz. İyi stant yerleri ve fuar alanına yakın oteller erken dolar; numunelerin gümrüğü ve Rusça katalog da zaman ister.'],
@@ -283,10 +284,10 @@ export default {
     privacy: {
       slug: 'gizlilik', nav: 'Gizlilik', title: 'Gizlilik Bilgilendirmesi | Coskun Partners',
       desc: 'Coskun Partners web sitesinde kişisel verilerin ve çerezlerin nasıl ele alındığına dair kısa bilgilendirme.',
-      h1: 'Gizlilik bilgilendirmesi', lead: 'Bu web sitesi analiz veya reklam çerezi kullanmaz. İletişim formu kayıt tutmaz; Global Trading teklif ve tedarikçi formları ise gönderdiğiniz bilgileri kaydeder.',
+      h1: 'Gizlilik bilgilendirmesi', lead: 'Bu web sitesi analiz veya reklam çerezi kullanmaz. İletişim formu kayıt tutmaz; Global Trading teklif ve tedarikçi formları ile kısa uygunluk formu ise gönderdiğiniz bilgileri kaydeder.',
       sections: [
         { h: 'Talep formu', type: 'text', p: ['Forma yazdığınız bilgiler tarayıcınızda kalır. Gönder butonuna bastığınızda WhatsApp veya e-posta uygulamanız hazır mesajla açılır. Mesajı gönderirseniz bilgileriniz bize o uygulama üzerinden ulaşır ve yalnızca talebinizi yanıtlamak için kullanılır.'] },
-        { h: 'Global Trading formları', type: 'text', p: ['Teklif ve tedarikçi formunu gönderdiğinizde adınız, firmanız, iletişim bilgileriniz, talebiniz ve eklediğiniz dosya güvenli veri tabanımıza kaydedilir. Bu bilgileri talebinizi yanıtlamak, tedariki araştırmak ve uygunluk kontrolü yapmak için kullanırız. Bilgilerinizi izniniz olmadan üreticilere iletmeyiz.', 'Talebe eklediğiniz ürünler, form açılana kadar yalnızca tarayıcınızda tutulur. Siteye hangi kampanyadan geldiğiniz, gönderdiğiniz taleple birlikte kaydedilir.'] },
+        { h: 'Kayıt tutan formlar', type: 'text', p: ['Teklif formunu, tedarikçi formunu veya kısa uygunluk formunu gönderdiğinizde adınız, firmanız, iletişim bilgileriniz, talebiniz ve eklediğiniz dosya güvenli veri tabanımıza kaydedilir. Bu bilgileri talebinizi yanıtlamak, tedariki araştırmak ve uygunluk kontrolü yapmak için kullanırız. Bilgilerinizi izniniz olmadan üreticilere iletmeyiz.', 'Talebe eklediğiniz ürünler, form açılana kadar yalnızca tarayıcınızda tutulur. Siteye hangi kampanyadan geldiğiniz, gönderdiğiniz taleple birlikte kaydedilir.'] },
         { h: 'Sunucu kayıtları', type: 'text', p: ['Barındırma hizmeti güvenlik amacıyla IP adresi ve ziyaret zamanı gibi teknik kayıtlar tutabilir.'] },
         { h: 'Haklarınız', type: 'text', p: ['Bize ilettiğiniz bilgilerin silinmesini veya düzeltilmesini istemek için bora@coskunpartners.com.tr adresine yazabilirsiniz.'] },
       ], faq: [],

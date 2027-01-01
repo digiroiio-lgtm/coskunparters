@@ -6,10 +6,13 @@ import tr from './src/content/tr.mjs';
 import en from './src/content/en.mjs';
 import ru from './src/content/ru.mjs';
 import { mark, markBox, word, wordBox } from './src/logo.mjs';
-import { globalTrading } from './src/gt/render.mjs';
+import guides, { guidesFor } from './src/content/guides.mjs';
+import { globalTrading, T as GTT } from './src/gt/render.mjs';
 import { publishedState } from './server/catalog-state.mjs';
 
 const langs = [tr, en, ru];
+const GF = {}; // eligibility form copy per language
+for (const L of langs) { const { form, ...pages } = guides[L.lang]; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; }
 const SERVICES = ['fairs', 'consulting', 'company', 'cert', 'znak', 'warehouse', 'invest'];
 const out = 'dist';
 const hash = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
@@ -86,6 +89,16 @@ function contact(L) {
 <p class="note full">${esc(f.note)}</p></form></div><div>${contactFacts(L)}</div></div></section>`;
 }
 
+// Five-question form. Saved through /api/lead/ when the database is connected; otherwise it offers WhatsApp and email.
+function leadForm(L, k) {
+  const g = GF[L.lang], f = GTT[L.lang].f, sel = (n, label, xs) => `<label>${esc(label)}<select name="${n}">${xs.map((x) => `<option>${esc(x)}</option>`).join('')}</select></label>`;
+  const data = { t: { ...f, okNoMail: g.reply }, ok: g.ok, wa: cfg.whatsapp, mail: cfg.emails.join(','), lang: L.lang };
+  return `<section class="sec tint" id="form"><div class="wrap split"><div class="sec-h"><h2>${esc(g.h)}</h2><p>${esc(g.p)}</p></div><div class="sec-b"><form id="leadq" class="rfq" novalidate><div class="g2"><label>${esc(g.product)}<input name="product" required></label>${sel('goal', g.goal, g.goals)}${sel('stage', g.stage, g.stages)}${sel('timing', g.when, g.whens)}<label>${esc(f.name)}<input name="full_name" autocomplete="name" required></label><label>${esc(L.form.contact)}<input name="contact" required></label><label class="hp" aria-hidden="true">Fax<input name="fax" tabindex="-1" autocomplete="off"></label><label class="ck full"><input type="checkbox" name="consent" required> <span>${esc(f.consent)} <a href="${path(L, 'privacy')}">${esc(f.privacy)}</a></span></label></div><p class="err" role="alert" hidden></p><button class="btn gold">${esc(g.send)}</button><div class="res" role="status" tabindex="-1" hidden></div></form></div></div></section><script type="application/json" id="gtd">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+}
+const hasForm = (L, k) => k === 'company' || !!L.pages[k]?.guide;
+const guideMeta = (L, p) => `<p class="by">${esc(GF[L.lang].updated)}: <time datetime="${p.date}">${new Date(p.date + 'T12:00Z').toLocaleDateString(L.locale.replace('_', '-'), { dateStyle: 'long', timeZone: 'UTC' })}</time></p>`;
+const guideEnd = (L, p) => `<section class="sec"><div class="wrap"><p class="note">${esc(GF[L.lang].note)}${p.src ? ` ${esc(GF[L.lang].source)}: ${p.src.map((u) => `<a href="${u}" rel="noopener">${new URL(u).host.replace('www.', '')}</a>`).join(', ')}.` : ''}</p></div></section>`;
+
 function schema(L, k) {
   const p = L.pages[k], url = abs(path(L, k)), org = cfg.url + '/#organization';
   const g = [
@@ -98,6 +111,7 @@ function schema(L, k) {
   ];
   if (k !== 'home') g.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: L.ui.home, item: abs(path(L, 'home')) }, { '@type': 'ListItem', position: 2, name: p.nav, item: url }] });
   if (SERVICES.includes(k)) g.push({ '@type': 'Service', '@id': url + '#service', name: p.short, serviceType: p.short, description: p.lead, url, provider: { '@id': org }, areaServed: { '@type': 'Country', name: 'Russia' } });
+  if (p.guide) g.push({ '@type': 'Article', headline: p.h1, description: p.desc, inLanguage: L.lang, datePublished: p.date, dateModified: p.date, author: { '@id': org }, publisher: { '@id': org }, mainEntityOfPage: url });
   if (p.faq?.length) g.push({ '@type': 'FAQPage', '@id': url + '#faq', inLanguage: L.lang, mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
   return ld({ '@context': 'https://schema.org', '@graph': g });
 }
@@ -124,7 +138,7 @@ ${langs.map((M) => `<link rel="alternate" hreflang="${M.lang}" href="${abs(pathO
 ${gt ? ld(GT.schema(L, gt, abs)) : schema(L, k)}`}
 ${cfg.yandexVerification ? `<meta name="yandex-verification" content="${esc(cfg.yandexVerification)}">` : ''}${cfg.googleVerification ? `<meta name="google-site-verification" content="${esc(cfg.googleVerification)}">` : ''}
 <meta name="theme-color" content="#0d1f36"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-${fonts}<link rel="stylesheet" href="/assets/site.css?v=${cssV}">${gt || k === 'home' ? `<link rel="stylesheet" href="/assets/gt.css?v=${gcssV}">` : ''}${gt ? `<script src="/assets/gt.js?v=${gjsV}" defer></script>` : ''}<script src="/assets/site.js?v=${jsV}" defer></script></head>
+${fonts}<link rel="stylesheet" href="/assets/site.css?v=${cssV}">${gt || k === 'home' || hasForm(L, k) ? `<link rel="stylesheet" href="/assets/gt.css?v=${gcssV}">` : ''}${gt || hasForm(L, k) ? `<script src="/assets/gt.js?v=${gjsV}" defer></script>` : ''}<script src="/assets/site.js?v=${jsV}" defer></script></head>
 <body${gt ? ' class="gt"' : ''}><a class="skip" href="#main">${esc(u.skip)}</a>
 <header class="top"><div class="wrap"><a class="brand" href="${path(L, 'home')}" aria-label="${cfg.brand}">${logo()}${wordmark}</a>
 <nav class="desk" aria-label="${esc(u.menu)}">${link('fairs')}<details class="drop"><summary>${esc(u.services)}</summary><div>${sub.map((x) => link(x, L.pages[x].short)).join('')}</div></details>${GT.mega(L)}${link('about')}${link('contact')}</nav>
@@ -143,8 +157,8 @@ ${k === 'contact' || gt === 'rfq' || gt === 'supplier' ? '' : `<div class="quick
 function inner(L, k) {
   const p = L.pages[k];
   const act = SERVICES.includes(k) ? `<div class="btns"><a class="btn gold" href="${path(L, 'contact')}">${esc(L.ui.quote)}</a><a class="btn line" href="${wa(L.ui.waText)}" rel="noopener">${esc(L.ui.whatsapp)}</a></div>` : '';
-  return `<section class="page-h"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="${path(L, 'home')}">${esc(L.ui.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.nav)}</span></nav><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>${act}</div>${logo('ph-m')}</section>
-${k === 'contact' ? contact(L) : p.sections.map((s) => section(L, s)).join('\n')}${faqBlock(L, p.faq)}${p.related ? block(L.ui.related, serviceRows(L, p.related), 'rel') : ''}${k === 'contact' || k === 'privacy' ? '' : cta(L)}`;
+  return `<section class="page-h"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="${path(L, 'home')}">${esc(L.ui.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.nav)}</span></nav><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>${p.guide ? guideMeta(L, p) : act}</div>${logo('ph-m')}</section>
+${k === 'contact' ? contact(L) : p.sections.map((s) => section(L, s)).join('\n')}${faqBlock(L, p.faq)}${p.guide ? guideEnd(L, p) : ''}${hasForm(L, k) ? leadForm(L, k) : ''}${guidesFor[k] ? block(GF[L.lang].guides, serviceRows(L, guidesFor[k])) : ''}${p.related ? block(L.ui.related, serviceRows(L, p.related), 'rel') : ''}${k === 'contact' || k === 'privacy' ? '' : cta(L)}`;
 }
 
 rmSync(out, { recursive: true, force: true });
@@ -183,5 +197,5 @@ const llmsHead = `# ${cfg.brand}\n\n> ${en.pages.home.lead}\n\n- Office: ${en.ui
 const llmsList = (L) => `## ${L.name}\n\n${keys.filter((k) => k !== 'privacy').map((k) => `- [${L.pages[k].h1}](${abs(path(L, k))}): ${L.pages[k].desc}`).join('\n')}\n\n### Global Trading (${L.name})\n\n${gtKeys.map((k) => `- [${GT.meta(L, k)[0].split(' | ')[0]}](${abs(GT.url(L, k))}): ${GT.meta(L, k)[1]}`).join('\n')}`;
 writeFileSync(out + '/llms.txt', `${llmsHead}\n${langs.map(llmsList).join('\n\n')}\n`);
 const qa = (xs) => (xs ?? []).map(([q, a]) => `#### ${q}\n\n${plain(a)}`).join('\n\n');
-writeFileSync(out + '/llms-full.txt', `${llmsHead}\nProducts below are sourced on request. Origin, price, capacity and availability are confirmed only in a written quotation.\n\n## Services\n\n${SERVICES.map((k) => { const p = en.pages[k]; return `### ${p.h1}\n\nURL: ${abs(path(en, k))}\n\n${p.lead}\n\n${qa(p.faq)}`; }).join('\n\n')}\n\n## Global Trading products\n\n${GT.products.map((p) => `### ${p.en.name}\n\nURL: ${abs(GT.url(en, 'p:' + p.key))}\nHS heading: ${p.hs}\n\n${p.en.lead}\n\n- Grades: ${p.en.grades.join('; ')}\n- Applications: ${p.en.uses.join('; ')}\n- Values to specify: ${p.en.spec.join('; ')}\n\n${qa(p.en.faq)}`).join('\n\n')}\n\n## Guides\n\n${GT.T.en.guides.map((g, i) => `### ${g[3]}\n\nURL: ${abs(GT.url(en, 'g:' + i))}\n\n${g[4]}\n\n${g[5].map(([h, x]) => `- ${h}: ${x}`).join('\n')}`).join('\n\n')}\n`);
+writeFileSync(out + '/llms-full.txt', `${llmsHead}\nProducts below are sourced on request. Origin, price, capacity and availability are confirmed only in a written quotation.\n\n## Services\n\n${[...SERVICES, ...keys.filter((k) => en.pages[k].guide)].map((k) => { const p = en.pages[k]; return `### ${p.h1}\n\nURL: ${abs(path(en, k))}\n\n${p.lead}\n\n${qa(p.faq)}`; }).join('\n\n')}\n\n## Global Trading products\n\n${GT.products.map((p) => `### ${p.en.name}\n\nURL: ${abs(GT.url(en, 'p:' + p.key))}\nHS heading: ${p.hs}\n\n${p.en.lead}\n\n- Grades: ${p.en.grades.join('; ')}\n- Applications: ${p.en.uses.join('; ')}\n- Values to specify: ${p.en.spec.join('; ')}\n\n${qa(p.en.faq)}`).join('\n\n')}\n\n## Guides\n\n${GT.T.en.guides.map((g, i) => `### ${g[3]}\n\nURL: ${abs(GT.url(en, 'g:' + i))}\n\n${g[4]}\n\n${g[5].map(([h, x]) => `- ${h}: ${x}`).join('\n')}`).join('\n\n')}\n`);
 console.log(`Built ${langs.length * (keys.length + GT.keys.length)} pages into ${out}/ (${GT.keys.length} Global Trading pages per language)`);

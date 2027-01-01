@@ -19,6 +19,10 @@ test('api end to end', { skip: !DB && 'TEST_DATABASE_URL not set' }, async (t) =
     let last; for (let i = 0; i < 12; i++) last = await web('POST', 'rfq/', { ...form, file: null, request_id: randomUUID() }, { 'x-real-ip': 'flood' }); assert.equal(last.s, 429);
   });
   await t.test('supplier application', async () => { const r = await web('POST', 'supplier-application/', { company: 'Mill', country: 'Russia', products: 'Oil', full_name: 'A', email: 'a@example.com', phone: '1', consent: true, lang: 'ru' }); assert.match(r.j.number, /^CP-SUP-/); });
+  await t.test('short lead form', async () => {
+    const f = { full_name: 'Ayşe', contact: '+90 532 000 00 00', product: 'Sos', goal: 'Şirket kurmak', stage: 'Araştırıyorum', timing: 'Hemen', consent: true, lang: 'tr', request_id: randomUUID() }, r = await web('POST', 'lead/', f); assert.match(r.j.number, /^CP-LD-\d{4}-00001$/); assert.equal((await web('POST', 'lead/', f)).j.number, r.j.number);
+    for (const bad of [{ contact: 'abc' }, { consent: false }, { product: '' }]) assert.equal((await web('POST', 'lead/', { ...f, request_id: randomUUID(), ...bad })).s, 400);
+  });
   await t.test('access control', async () => {
     assert.equal((await adm('GET', 'admin/dashboard')).s, 401); assert.equal((await adm('POST', 'admin/setup', { token: 'wrong', email: 'a@example.com', name: 'A', password: 'long-password-1' })).s, 403);
     const su = await adm('POST', 'admin/setup', { token: 'test-token-0123456789', email: 'admin@example.com', name: 'Admin', password: 'long-password-1' }); assert.equal(su.s, 200); assert.match(su.h.get('set-cookie'), /HttpOnly; SameSite=Strict/);
@@ -60,6 +64,7 @@ test('api end to end', { skip: !DB && 'TEST_DATABASE_URL not set' }, async (t) =
   });
   await t.test('files, audit, personal data removal', async () => {
     const r = (await adm('GET', 'admin/rfqs')).j.at(-1); assert.equal(r.email, 'buyer@example.com'); assert.deepEqual(r.source, { utm_source: 'google' }); const f = await vie('GET', `admin/files/${r.files[0].id}`); assert.equal(f.s, 200); assert.match(f.h.get('content-disposition'), /^attachment/); assert.equal((await web('GET', `admin/files/${r.files[0].id}`)).s, 401);
+    const l = (await adm('GET', 'admin/leads')).j[0]; assert.ok((await adm('GET', 'admin/opportunities')).j.some((o) => o.id === l.opportunity_id && o.buyer === 'Ayşe')); assert.equal((await mgr('DELETE', `admin/leads/${l.id}`)).s, 403); assert.equal((await adm('DELETE', `admin/leads/${l.id}`)).s, 200); assert.ok(!JSON.stringify((await adm('GET', 'admin/opportunities')).j).includes('Ayşe'));
     assert.ok((await adm('GET', 'admin/audit')).j.some((x) => x.action === 'stage')); assert.equal((await mgr('DELETE', `admin/rfqs/${r.id}`)).s, 403); assert.equal((await adm('DELETE', `admin/rfqs/${r.id}`)).s, 200); assert.equal((await vie('GET', `admin/files/${r.files[0].id}`)).s, 404);
   });
   srv.close();

@@ -60,6 +60,10 @@ const V = {
         el('p', {}, 'Kaynak: ' + (Object.entries(r.source).map(([k, v]) => `${k}=${v}`).join(', ') || 'doğrudan')), can('admin') ? el('div', { className: 'btns' }, btn('Kişisel veriyi sil', async () => { if (!confirm(`${r.number} ve dosyaları kalıcı olarak silinecek. Emin misiniz?`)) return; await api('DELETE', 'rfqs/' + r.id); toast('Silindi.'); V.talepler(); }, 'gold')) : null);
     }));
   },
+  async anketler() {
+    const rows = await api('GET', 'leads');
+    main('Kısa form talepleri', null, el('p', { className: 'info' }, 'Her talep Fırsatlar bölümünde de açılır.'), table(rows, [['No', 'number', 'num'], ['Tarih', (r) => day(r.created_at)], ['Ad', 'full_name'], ['İletişim', 'contact'], ['Ürün', 'product'], ['Hedef', 'goal'], ['Aşama', 'stage'], ['Zaman', 'timing'], ['Sayfa', 'page'], ['', (r) => (can('admin') ? btn('Kişisel veriyi sil', async () => { if (!confirm(`${r.number} kalıcı olarak silinecek. Emin misiniz?`)) return; await api('DELETE', 'leads/' + r.id); toast('Silindi.'); V.anketler(); }, 'gold') : '')]]));
+  },
   async firsatlar() {
     const rows = await api('GET', 'opportunities'); let f = '';
     const box = el('div'); const draw = () => box.replaceChildren(table(rows.filter((r) => !f || r.stage === +f), [['Fırsat', 'title'], ['Aşama', (r) => el('span', { className: 'tag' }, `${r.stage}. ${STAGE[r.stage - 1]}`)], ['Alıcı', 'buyer'], ['Tedarikçi', 'supplier_name'], ['Tutar', (r) => (r.total_value == null ? '–' : `${fmt(r.total_value)} ${r.currency}`), 'num'], ['Beklenen gelir', (r) => (r.expected_revenue == null ? '–' : `${fmt(r.expected_revenue)} ${r.currency}`), 'num'], ['Uygunluk', (r) => `${r.approved}/15`, 'num'], ['Takip', (r) => day(r.follow_up)]], (r) => V.firsat(r.id)));
@@ -114,7 +118,7 @@ const V = {
   },
   async kayitlar() { main('İşlem geçmişi', null, table(await api('GET', 'audit'), [['Zaman', (r) => when(r.at)], ['Kişi', 'actor'], ['İşlem', 'action'], ['Kayıt', (r) => `${r.entity} ${r.entity_id ?? ''}`], ['Değişiklik', (r) => JSON.stringify(r.changes ?? {}).slice(0, 260)]])); },
 };
-const MENU = [['ozet', 'Özet'], ['talepler', 'Teklif talepleri'], ['firsatlar', 'Fırsatlar (CRM)'], ['ureticiler', 'Üreticiler'], ['urunler', 'Ürünler'], ['basvurular', 'Başvurular'], ['kurlar', 'Kurlar'], ['kullanicilar', 'Kullanıcılar'], ['kayitlar', 'İşlem geçmişi', 'admin', 'compliance']];
+const MENU = [['ozet', 'Özet'], ['talepler', 'Teklif talepleri'], ['anketler', 'Kısa form'], ['firsatlar', 'Fırsatlar (CRM)'], ['ureticiler', 'Üreticiler'], ['urunler', 'Ürünler'], ['basvurular', 'Başvurular'], ['kurlar', 'Kurlar'], ['kullanicilar', 'Kullanıcılar'], ['kayitlar', 'İşlem geçmişi', 'admin', 'compliance']];
 function shell() {
   const nav = el('nav', { className: 'side', 'aria-label': 'Yönetim' }, el('b', {}, 'Global Trading'), MENU.filter((m) => m.length < 3 || m.slice(2).includes(me.role)).map(([k, t]) => el('button', { type: 'button', 'data-k': k, onclick: run(async () => { nav.querySelectorAll('button').forEach((b) => b.removeAttribute('aria-current')); nav.querySelector(`[data-k=${k}]`).setAttribute('aria-current', 'page'); await V[k](); }) }, t)), el('button', { type: 'button', onclick: run(async () => { await api('POST', 'logout'); me = null; login(); }) }, 'Çıkış'), el('small', {}, me.name));
   app.replaceChildren(el('div', { className: 'shell' }, nav, el('main', { className: 'main' }))); nav.querySelector('[data-k]').click();

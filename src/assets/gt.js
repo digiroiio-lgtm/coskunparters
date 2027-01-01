@@ -135,5 +135,7 @@ if (rfq) {
   }, (b) => ['Global Trading', ...b.items.map((x) => `- ${x.name}: ${x.quantity ?? '?'} ${D.units[x.unit]}${x.requirements ? ` (${x.requirements})` : ''}`), b.sample ? '+ ' + $('[name=sample]', rfq).parentNode.textContent.trim() : '', ...labels(rfq, b)].filter(Boolean).join('\n'));
   rfq.addEventListener('saved', () => { basket = []; save(); draw(); });
 }
+const lead = $('#leadq');
+if (lead) wire(lead, '/api/lead/', 'submit_lead', () => ({ ...values(lead), consent: lead.consent.checked }), (b) => ['Coskun Partners', ...labels(lead, b)].join('\n'));
 const sup = $('#sup');
 if (sup) wire(sup, '/api/supplier-application/', 'supplier_application', () => ({ ...values(sup), consent: sup.consent.checked, private_label: sup.private_label.checked }), (b) => ['Global Trading', ...labels(sup, b)].join('\n'));
