@@ -35,13 +35,12 @@ export default {
       ],
       phasesLink: 'Fuar hizmetinin tamamı',
       pathH: 'Rusya’ya hangi yoldan girmelisiniz?',
-      pathP: 'Doğru başlangıç, ürününüze ve ayırabileceğiniz bütçeye bağlıdır. Taahhüdü en düşük olandan en yükseğe doğru dört yol:',
+      pathP: 'Doğru başlangıç, ürününüze ve ayırabileceğiniz bütçeye bağlıdır. Taahhüdü en düşük olandan en yükseğe doğru üç yol:',
       pathHead: ['Durumunuz', 'Önerdiğimiz başlangıç', 'Ne yapıyoruz'],
       paths: [
         ['Pazarı ve alıcıları görmek istiyorum', 'Sektör fuarına katılım', 'Stant, tercüman, konaklama ve fuar sonrası takip', 'fairs'],
         ['Şirket kurmadan ürünümü denemek istiyorum', 'Online mağazalarımızda deneme satışı', 'Belge kontrolü, depolama, satış ve sonuç raporu', 'warehouse'],
         ['Düzenli satış için Rusya’da şirket istiyorum', 'Rus limited şirketi (OOO)', 'Kuruluş, yönetim yapısı, muhasebe, hukuk ve banka', 'company'],
-        ['Rusya’da üretim yapmak istiyorum', 'Bölge ve teşvik araştırması', 'Yer seçimi, teşvik dosyası, tesis kurulumu', 'invest'],
       ],
       servicesH: 'Rusya’da verdiğimiz hizmetler',
       trH: 'Türkiye’deki firmalar için nasıl çalışıyoruz?',
@@ -64,10 +63,10 @@ export default {
       lead: 'Rusya’daki bir fuara katılmak için stant, tercüman, konaklama, transfer ve alıcı takibini tek ekipten alabilirsiniz. Hazırlığı biz yaparız, fuar günlerinde standınızda oluruz, sonrasında toplanan kontakları siparişe kadar izleriz.',
       sections: [
         { h: 'Fuar hizmetine neler dahil?', type: 'list', items: [
-          ['Stant planlama ve kurulum', 'Yerleşim planı, tasarım koordinasyonu, kurulum ve söküm takibi.'],
+          ['Stant planlama ve kurulum', 'Yerleşim planı, tasarım koordinasyonu, [[stand|kurulum ve söküm takibi]].'],
           ['Ekipman ve ikram', 'TV ekranı, kahve makinesi ve misafir alanı için ihtiyaç duyulan malzemeler.'],
-          ['Otel ve transfer', 'Birlikte çalıştığımız otellerde fuar alanına uygun konaklama, havalimanı karşılama ve günlük ulaşım.'],
-          ['Tercüman', 'Türkçe ve Rusçayı ana dil düzeyinde konuşan, ürününüzün teknik bilgisine önceden hazırlanan kişiler.'],
+          ['Otel ve transfer', 'Fuar alanına uygun konaklama, havalimanı karşılama ve günlük ulaşım. [[dmc|Karşılama hizmetinin ayrıntıları]].'],
+          ['Tercüman', 'Türkçe ve Rusçayı ana dil düzeyinde konuşan, ürününüzün teknik bilgisine önceden hazırlanan [[interp|fuar tercümanı]].'],
           ['Stant ekibi', 'Ekibimiz fuarda bizzat bulunur. İhtiyaca göre hostes, stant görevlisi ve tanıtım ekibi eklenir.'],
           ['Alıcı görüşmeleri', 'Fuar öncesi randevu, fuar sırasında görüşme notu ve kontak kaydı.'],
           ['Moskova programı', 'Müşteri yemeği, restoran rezervasyonu ve şehir programı.'] ] },
@@ -79,8 +78,7 @@ export default {
           ['Teklif ve numuneyi takip ederiz', 'Fiyat teklifinizi iletir, soruları size Türkçe aktarırız.'],
           ['Yerinde ziyaret ederiz', 'Gerekirse alıcının ofisine veya tesisine gider, Türkiye’deki fabrikanıza ziyareti planlarız.'],
           ['Sonucu raporlarız', 'Hangi alıcıyla hangi aşamada olduğunuzu düzenli olarak görürsünüz.'] ] },
-        { h: 'Moskova’daki başlıca sektör fuarları', type: 'table', p: 'Tarihler her yıl değişir. Katılım kararı vermeden önce güncel tarihi ve boş stant alanını organizatörden teyit ederiz.', head: ['Fuar', 'Sektör', '2027 tarihi', 'Şimdi alabileceğiniz hizmet'], rows: [
-          ['Prodexpo', 'Gıda ve içecek', '1–4 Mart', 'Tercüman, transfer, fuar sonrası takip'], ['MosBuild', 'Yapı ve iç mekân', '30 Mart – 2 Nisan', 'Tercüman, saha desteği, fuar sonrası takip'], ['RosUpack', 'Ambalaj', 'Yaz başı, teyit edilecek', 'Stant, tercüman, takip'], ['WorldFood Moscow', 'Gıda ve içecek', 'Eylül, teyit edilecek', 'Stant, sertifika, satış takibi'], ['InterCHARM', 'Kozmetik ve güzellik', 'Sonbahar, teyit edilecek', 'Stant, sertifika, satış takibi'] ] },
+        { h: 'Hangi Moskova fuarına katılmalısınız?', type: 'text', p: ['Gıda için Prodexpo ve WorldFood, yapı için MosBuild, ambalaj için RosUpack, kozmetik için InterCHARM öne çıkar. Tarihler ve hazırlık önerileri [[calendar|2027 Moskova fuar takviminde]].'] },
         { h: 'Fuar sonrası takip paketi', type: 'list', p: 'Standınızı başka bir firma kursa da bu paketi tek başına alabilirsiniz. Fiyat, kontak sayısına göre yazılı teklifle verilir.', items: [['Kartvizitlerin listeye alınması', 'Ad, firma, görüşme notu ve öncelik tek tabloda toplanır.'], ['Rusça ilk mesaj ve arama', 'Alıcıya kendi dilinde, görüşmeyi hatırlatan mesaj gönderilir ve aranır.'], ['Teklif ve numune takibi', 'Sorular size Türkçe aktarılır, yanıtınız Rusça iletilir.'], ['Durum raporu', 'Hangi alıcının hangi aşamada olduğunu düzenli olarak görürsünüz.']] },
       ],
       faq: [
@@ -144,7 +142,7 @@ export default {
           ['Banka hesabı', 'Banka seçimi ve hesap açılışında destek.'],
           ['Muhasebe ve hukuk', 'Aylık muhasebe, beyannameler ve sektöre uygun avukat.'],
           ['Kuruluş sonrası', 'Personel, [[cert|sertifikasyon]], [[znak|Chestny Znak kaydı]] ve [[warehouse|depolama]].'] ] },
-        { h: 'Genel müdür Rus vatandaşı olmak zorunda mı?', type: 'text', p: ['Genel kural olarak hayır. Ancak Türk vatandaşı bir genel müdürün Rusya’da çalışma izni alması gerekir ve bu süreç kuruluşu uzatabilir. Bu nedenle birçok firma Rusya’da yaşayan bir genel müdürle başlar.',
+        { h: 'Rusya’da genel müdür atama: Rus vatandaşı şart mı?', type: 'text', p: ['Genel kural olarak hayır. Ancak Türk vatandaşı bir genel müdürün Rusya’da çalışma izni alması gerekir ve bu süreç kuruluşu uzatabilir. Bu nedenle birçok firma Rusya’da yaşayan bir genel müdürle başlar.',
           'Genel müdür kâğıt üzerinde bir isim olamaz: şirketi temsil eder, imza atar ve hukuki sorumluluk taşır. Göreve başlamadan önce yetki sınırlarını, onay gereken işlemleri ve raporlama düzenini ana sözleşmede ve iş sözleşmesinde netleştiriyoruz.'] },
       ],
       faq: [
@@ -238,7 +236,7 @@ export default {
       title: 'Rusya’da Fabrika Kurmak ve Yatırım Teşvikleri | Coskun Partners',
       desc: 'Rusya’da üretim yatırımı yapacak Türk firmaları için bölge seçimi, özel ekonomik bölgeler, arazi kiralama, finansman ve teşvik başvuru desteği.',
       h1: 'Rusya’da üretim yatırımı ve teşvikler',
-      lead: 'Rusya’da fabrika kuran yatırımcılar bölgeye ve sektöre göre vergi indirimi, uzun süreli arazi kiralama, uygun finansman ve gider desteğinden yararlanabilir. Projenize uygun bölgeyi araştırır, bölge yönetimleriyle görüşmeleri ve başvuru dosyasını yürütürüz.',
+      lead: 'Rusya’da fabrika kuran yatırımcılar bölgeye ve sektöre göre vergi indirimi, uzun süreli arazi kiralama, uygun finansman ve gider desteğinden yararlanabilir. Projenize uygun bölgeyi araştırır, resmî başvuru kanallarını ve gereken belgeleri hazırlarız.',
       sections: [
         { h: 'Başlıca teşvik türleri', type: 'list', p: 'Oran ve şartlar bölgeye, sektöre, yatırım tutarına ve başvuru yılına göre değişir. Hiçbir teşvik başvuru onaylanmadan kesin değildir.', items: [
           ['Özel ekonomik bölgeler', 'Vergi ve gümrük avantajı, hazır altyapı.'],
@@ -249,7 +247,7 @@ export default {
         { h: 'Yatırım süreci nasıl ilerler?', type: 'steps', items: [
           ['Proje özeti', 'Ürün, kapasite, yatırım tutarı, enerji ve personel ihtiyacı yazılır.'],
           ['Bölge karşılaştırması', 'Lojistik, iş gücü, arazi ve teşvikler yan yana konur.'],
-          ['Yerinde ziyaret', 'Aday sahaları gezer, bölge yönetimi ve yatırım ajansıyla görüşürüz.'],
+          ['Yerinde ziyaret', 'Aday sahaları gezer, resmî yatırım ofisinden şartları yazılı isteriz.'],
           ['Şirket ve başvuru', '[[company|Rus şirketi]] kurulur, teşvik dosyası hazırlanır.'],
           ['Tesis kurulumu', 'Makine ithalatı, izinler, personel ve üretime geçiş koordine edilir.'] ] },
       ],

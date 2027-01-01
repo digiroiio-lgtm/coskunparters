@@ -34,13 +34,12 @@ export default {
       ],
       phasesLink: 'See the full fair service',
       pathH: 'Which route into Russia fits you?',
-      pathP: 'The right start depends on your product and budget. Four routes, from the lowest commitment to the highest:',
+      pathP: 'The right start depends on your product and budget. Three routes, from the lowest commitment to the highest:',
       pathHead: ['Your situation', 'Where to start', 'What we do'],
       paths: [
         ['I want to see the market and meet buyers', 'Exhibit at a sector fair', 'Stand, interpreter, hotel and post-fair follow-up', 'fairs'],
         ['I want to test my product without a company', 'Trial sales in our online stores', 'Compliance check, storage, sales and a results report', 'warehouse'],
         ['I need a Russian company for regular sales', 'Russian limited company (OOO)', 'Formation, management, accounting, legal and banking', 'company'],
-        ['I want to manufacture in Russia', 'Region and incentive study', 'Site selection, incentive file, plant set-up', 'invest'],
       ],
       servicesH: 'Our services in Russia',
       trH: 'How do we work with companies in Turkey and abroad?',
@@ -63,10 +62,10 @@ export default {
       lead: 'To exhibit in Russia you can get your stand, interpreter, hotel, transfers and buyer follow-up from a single team. We handle preparation, stay on your stand during the fair and pursue the contacts until they become orders.',
       sections: [
         { h: 'What does the service include?', type: 'list', items: [
-          ['Stand planning and build', 'Layout, design coordination, build and dismantling supervision.'],
+          ['Stand planning and build', 'Layout, design coordination, [[stand|build and dismantling supervision]].'],
           ['Equipment and catering', 'TV screen, coffee machine and supplies for the guest area.'],
-          ['Hotel and transfers', 'Suitable rooms at the hotels we work with, airport pick-up and daily transport.'],
-          ['Interpreters', 'People with native-level Russian and Turkish, plus English, briefed on your technical details in advance.'],
+          ['Hotel and transfers', 'Suitable rooms, airport pick-up and daily transport. [[dmc|See our Moscow DMC service]].'],
+          ['Interpreters', 'People with native-level Russian and Turkish, plus English, briefed on your product: [[interp|fair interpreters]].'],
           ['Stand team', 'Our own team is at the fair in person. Hostesses, stand staff and promoters are added as needed.'],
           ['Buyer meetings', 'Appointments before the fair, meeting notes and contact records during it.'],
           ['Moscow programme', 'Client dinners, restaurant bookings and city plans.'] ] },
@@ -78,8 +77,7 @@ export default {
           ['We follow quotes and samples', 'We pass on your quotation and bring the questions back to you in English.'],
           ['We visit in person', 'Where needed we go to the buyer’s office or plant and arrange a visit to your factory.'],
           ['We report the outcome', 'You see regularly which stage each buyer has reached.'] ] },
-        { h: 'Major trade fairs in Moscow', type: 'table', p: 'Dates change every year. We confirm the current dates and available space with the organiser before you commit.', head: ['Fair', 'Sector', '2027 date', 'What you can still book'], rows: [
-          ['Prodexpo', 'Food and drink', '1–4 March', 'Interpreter, transfers, post-fair follow-up'], ['MosBuild', 'Building and interiors', '30 March – 2 April', 'Interpreter, on-site support, post-fair follow-up'], ['RosUpack', 'Packaging', 'Early summer, to be confirmed', 'Stand, interpreter, follow-up'], ['WorldFood Moscow', 'Food and drink', 'September, to be confirmed', 'Stand, certification, sales follow-up'], ['InterCHARM', 'Cosmetics and beauty', 'Autumn, to be confirmed', 'Stand, certification, sales follow-up'] ] },
+        { h: 'Which Moscow fair is right for you?', type: 'text', p: ['Prodexpo and WorldFood lead for food, MosBuild for building, RosUpack for packaging and InterCHARM for cosmetics. Dates and advice are in the [[calendar|2027 Moscow fair calendar]].'] },
         { h: 'Post-fair follow-up package', type: 'list', p: 'You can book this package on its own, even if another company builds your stand. The price is quoted in writing by number of contacts.', items: [['Business cards into a list', 'Name, company, meeting notes and priority in one table.'], ['First message and call in Russian', 'The buyer is contacted in their language with a reminder of the meeting.'], ['Quotation and sample follow-up', 'Questions reach you in English and your answers go back in Russian.'], ['Status report', 'You see regularly which stage each buyer has reached.']] },
       ],
       faq: [
@@ -143,7 +141,7 @@ export default {
           ['Bank account', 'Help choosing the bank and opening the account.'],
           ['Accounting and legal', 'Monthly accounting, filings and a lawyer suited to your sector.'],
           ['After formation', 'Hiring, [[cert|certification]], [[znak|Chestny Znak registration]] and [[warehouse|storage]].'] ] },
-        { h: 'Must the general director be a Russian citizen?', type: 'text', p: ['As a general rule, no. A director from outside the Eurasian Economic Union does need permission to work in Russia, which can lengthen the set-up. Many companies therefore start with a director who already lives there.',
+        { h: 'Appointing a general director in Russia: must they be a citizen?', type: 'text', p: ['As a general rule, no. A director from outside the Eurasian Economic Union does need permission to work in Russia, which can lengthen the set-up. Many companies therefore start with a director who already lives there.',
           'The director cannot be a name on paper: they represent the company, sign for it and carry legal liability. Before the appointment we set out limits of authority, transactions that need your approval and reporting duties in the articles and employment contract.'] },
       ],
       faq: [
@@ -237,7 +235,7 @@ export default {
       title: 'Manufacturing Investment and Incentives in Russia | Coskun Partners',
       desc: 'Region selection, special economic zones, land lease, finance and incentive applications for companies planning a factory in Russia.',
       h1: 'Manufacturing investment and incentives in Russia',
-      lead: 'Depending on region and sector, investors who build a factory in Russia may qualify for tax relief, long land leases, favourable finance and cost support. We research the right region, handle talks with regional authorities and prepare the application.',
+      lead: 'Depending on region and sector, investors who build a factory in Russia may qualify for tax relief, long land leases, favourable finance and cost support. We research the right region and prepare the documents for the official application channels.',
       sections: [
         { h: 'Main types of incentive', type: 'list', p: 'Rates and terms vary by region, sector, investment size and year. No incentive is certain until the application is approved.', items: [
           ['Special economic zones', 'Tax and customs advantages with ready infrastructure.'],
@@ -248,7 +246,7 @@ export default {
         { h: 'How does an investment project run?', type: 'steps', items: [
           ['Project summary', 'Product, capacity, budget, energy and staffing needs in writing.'],
           ['Region comparison', 'Logistics, labour, land and incentives side by side.'],
-          ['Site visits', 'We tour candidate sites and meet the regional administration and investment agency.'],
+          ['Site visits', 'We tour candidate sites and request terms in writing from the official investment office.'],
           ['Company and application', 'The [[company|Russian company]] is formed and the incentive file prepared.'],
           ['Plant set-up', 'Machinery import, permits, staffing and start of production are coordinated.'] ] },
       ],
