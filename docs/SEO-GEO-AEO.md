@@ -72,3 +72,13 @@ Aynı niyetli aramalar: rusyada şirket kurma, rusya'da şirket açma, rusya'da 
 **Hedeflenmeyen arama:** "Rusya'da para kazandıran işler". Arayan kişi genellikle firma değil, iş fikri arıyor.
 
 **Reklam:** İlk sıralarda dört reklamveren var. Organik sonuç için rehber ve dış kaynaklardan gerçek bağlantı gerekir; yeni bir sitenin ilk sayfaya çıkması aylar sürebilir.
+
+## "Moskova fuar tercümanı" arama analizi (1 Ocak 2027)
+
+Kaynak: araç üzerinden web araması. Google Türkiye ekranı değildir; gerçek sonuç sayfası gelince güncellenmeli.
+
+- Türkçe sonuçlarda tek bir tercüman ajansı (moskovatercuman.ru) birçok sektör yazısıyla baskın.
+- Öne çıkan sorular: günlük fiyat, en az kaç saat, hostes-tercüman farkı, sektör terimleri, Crocus Expo.
+- Rusça sonuçlarda çeviri büroları fiyat tablosu yayınlıyor.
+- Sayfaya piyasa aralığı, en kısa süre, sektör listesi ve rezervasyon adımları eklendi. Aralık iki ajansın ilan ettiği tarifedir; müşteri kendi fiyatını verince değiştirilmeli.
+- Rakibin açığı: fuar sonrası takip ve görüşme notu. Bizim ana farkımız budur.

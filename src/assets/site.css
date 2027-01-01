@@ -179,3 +179,4 @@ footer .brand{color:var(--gold)}.f-brand p{margin-top:1.25rem;max-width:22rem}ad
 }
 @media (max-width:23rem){.lg-word{height:1.25rem}.lg-mark{height:2.2rem}.langs a{min-width:1.9rem}h1{font-size:1.9rem}}
 @media print{.top,.cta,footer nav{display:none}}
+.page-h .btns+.by{margin-top:1.5rem}.by{color:#b3c0d2;margin-top:1rem}
