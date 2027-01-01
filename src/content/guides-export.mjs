@@ -67,6 +67,7 @@ export default {
           ['Düzenli satış varsa', '[[company|Rusya’da şirket]] fiyatı ve stoku size bırakır.'], ['Belge eksikse', 'Önce [[gEac|EAC belgesi fiyatını ve süresini]] öğrenin.'] ] },
       ],
       faq: [
+        ['Gümrükte öncelikli hat var mı?', 'Türkiye ile Rusya arasında gönüllü Basitleştirilmiş Gümrük Hattı (BGH) bulunuyor. Sevkiyat bilgileri TİM üzerinden önceden iletilir ve öncelikli geçiş amaçlanır. Güncel koşulları TİM’den teyit edin.'], ['Markamı ihracattan önce tescil ettirmeli miyim?', 'Evet. Türkiye tescili Rusya’da korumaz ve distribütör markayı kendi adına alabilir. [[gBrand|Marka tescili rehberinde]] ücret ve destek var.'],
         ['Türk mallarına indirimli gümrük vergisi var mı?', 'Hayır. Türkiye 12 Ekim 2021’de Avrasya Ekonomik Birliği’nin indirimli vergi listesinden çıkarıldı. Genel oranlar uygulanıyor.'],
         ['Rusya’da KDV oranı kaç?', 'Genel oran %22’dir. Bazı gıdalar, çocuk ürünleri, kitaplar, ilaçlar ve tıbbi ürünlerde %10 uygulanır.'],
         ['Avrupa’dan aldığım malı Türkiye üzerinden Rusya’ya gönderebilir miyim?', 'Önce hukukçunuza sorun. AB menşeli birçok ürün yaptırım kapsamındadır ve Avrupalı satıcının sözleşmesinde Rusya’ya satış yasağı bulunabilir. Bu tür sevkiyatlara aracılık etmiyoruz.'],
@@ -132,6 +133,7 @@ export default {
           ['Sales are regular', '[[company|Your own Russian company]] gives you control of price and stock.'], ['Documents are missing', 'First check [[gEac|EAC cost and timing]].'] ] },
       ],
       faq: [
+        ['Should I register my trademark before exporting?', 'Yes. Protection at home does not cover Russia, and a distributor could register the brand first. See the [[gBrand|trademark guide]].'],
         ['Is there a reduced customs duty for my country?', 'It depends on origin. In October 2021 the Eurasian Economic Union removed 75 countries, including Türkiye and China, from its preference list. Ask your broker about your country and product.'],
         ['What is the VAT rate in Russia?', 'The standard rate is 22%. Some foods, children’s products, books, medicines and medical goods are taxed at 10%.'],
         ['Can I send EU goods to Russia through Türkiye?', 'Ask a lawyer first. Many EU products are under sanctions and the European seller’s contract may forbid resale to Russia. We do not handle such shipments.'],
@@ -197,6 +199,7 @@ export default {
           ['Поставщик хочет работать сам', 'Ему может подойти [[company|своя компания в России]].'], ['Нет документов', 'Сначала узнайте [[gEac|стоимость и сроки ЕАС]].'] ] },
       ],
       faq: [
+        ['Нужен ли товарный знак для импорта бренда?', 'Если товар продаётся под брендом фабрики, получите её письменное разрешение или лицензию. Подробнее — в [[gBrand|руководстве о товарном знаке]].'],
         ['Есть ли льготная пошлина на турецкие товары?', 'Нет. С 12 октября 2021 года Турция исключена из списка стран с тарифными преференциями ЕАЭС. Действуют общие ставки.'],
         ['Какой НДС при ввозе?', 'Общая ставка — 22%. Для части продуктов, детских товаров, книг, лекарств и медицинских изделий — 10%.'],
         ['Можно ли ввезти европейский товар через Турцию?', 'Сначала посоветуйтесь с юристом. Многие товары из ЕС попадают под санкции, а договор европейского продавца может запрещать продажу в Россию. Такими поставками мы не занимаемся.'],

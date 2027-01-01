@@ -1,0 +1,15 @@
+# Tarihi geçebilecek bilgiler
+
+Son kontrol: 1 Ocak 2027. Sayfayı güncelleyince `date` alanını da değiştirin.
+
+| Ne zaman | Neyi kontrol edin? | Dosya |
+|---|---|---|
+| Ocak 2027 | Ayçiçek yağı ihracat vergisi üst sınırı uzatıldı mı? | `guides-money.mjs`, gImport |
+| Ocak–şubat 2027 | Bakanlığın 2027 destek üst limitleri (belge, kira, marka, fuar) | `guides-export.mjs`, `guides-money.mjs`, `event-pages.mjs`, `tr.mjs` |
+| 25 Ocak ve 25 Şubat 2027 | MosBuild hazırlık adımları (geçen tarihler) | `event-pages.mjs` |
+| 1 Mart 2027 | VKS maaş sınırı, pazaryerinde marka kontrolü: "olacak" yerine "oldu" | `tr/en/ru.mjs`, gBrand |
+| İlkbahar 2027 | WorldFood milli katılım duyurusu ve bedeli | `event-pages.mjs` |
+| 3 Nisan 2027 | MosBuild sayfasını 2028'e çevirin | `event-pages.mjs` |
+| 31 Mayıs 2027 | Ayçiçeği tarife kontenjanı bitiyor | gImport |
+| 1 Ocak 2028 | Boya için Avrasya düzenlemesi başlıyor | `event-pages.mjs` |
+| Her 6 ayda bir | EAC başlangıç fiyatları, KDV ve kâr payı oranları | `guides-export.mjs`, `guides-money.mjs` |

@@ -119,6 +119,8 @@ export default {
           ['Uzun vadeli strateji', '5 yıllık marka stratejisi için uzman firma seçimi, hedef ve KPI takip yazılımının kurulması.'] ] },
       ],
       faq: [
+        ['Gümrükte bekleme süresi kısaltılabilir mi?', 'Türkiye ve Rusya gümrükleri arasında Basitleştirilmiş Gümrük Hattı (BGH) adlı gönüllü bir sistem var. İhracatçı bilgileri TİM üzerinden önceden gönderir; öncelikli geçiş ve daha az fiziki kontrol amaçlanır. Güncel başvuru koşulunu TİM’den teyit edin.'],
+        ['Rusya’dan ürün alımında da destek veriyor musunuz?', 'Evet. Üreticiyi araştırır, yerinde görür ve görüşmeyi Rusça yürütürüz. Vergi ve belgeler için [[gImport|Rusya’dan ithalat rehberine]] bakın.'],
         ['Rusya pazarı araştırması neleri içerir?', 'Ürününüzün Rusya’daki rakiplerini, perakende ve online fiyatlarını, belge zorunluluğunu, dağıtım kanallarını ve olası alıcıları içerir. Sonunda hangi modelle girmenizin mantıklı olduğunu yazılı olarak alırsınız.'],
         ['Rusya ile ticarette yaptırımlar beni etkiler mi?', 'Ürüne, alıcıya, bankaya ve varsa AB veya ABD bağlantılarınıza göre değişir. Sevkiyat ve ödeme planından önce ürün kodunun, alıcının ve bankanın güncel listelerde kontrol edilmesi ve gerekirse hukuki görüş alınması gerekir.'],
         ['Rusya’dan ödeme nasıl alınır?', 'Ödeme yolu, tarafların bankalarına ve güncel kurallara göre değişir. Çalışan kanalı ilk sevkiyattan önce bankalarla teyit etmenizi öneririz; bu görüşmelerde size yardımcı oluyoruz.'],
@@ -150,6 +152,9 @@ export default {
           'Genel müdür kâğıt üzerinde bir isim olamaz: şirketi temsil eder, imza atar ve hukuki sorumluluk taşır. Göreve başlamadan önce yetki sınırlarını, onay gereken işlemleri ve raporlama düzenini ana sözleşmede ve iş sözleşmesinde netleştiriyoruz.'] },
       ],
       faq: [
+        ['Şirketin kârını Türkiye’ye nasıl alırım?', 'Kâr payı olarak. 2027’de Rusya’da yaşamayan kişiye ödenen kâr payında vergi %30’a çıktı; Türkiye mukimlik belgesiyle %10 uygulanır. Adımlar [[gProfit|kâr payı transferi rehberinde]].'],
+        ['Türk bir genel müdür için maaş şartı var mı?', 'Yüksek nitelikli uzman (VKS) izniyle çalışacaksa evet. Çoğu meslekte alt sınır 750.000 ruble/çeyrekti; 1 Mart 2027’de ayda 717.000 rubleye çıkıyor. Normal çalışma izninde bu tutar aranmaz, ama izin daha kısa sürelidir.'],
+        ['Rusya’daki ofis veya depo kirası için destek var mı?', 'Evet. Ticaret Bakanlığı yurt dışı birim kirasını %50, hedef ülkede %70 oranında, en çok 4 yıl destekliyor. 2026 üst limiti birim başına 9.862.972 TL idi. Kira sözleşmesini imzalamadan önce şartları birliğinizden teyit edin.'],
         ['Türkiye’deki şirketim Rusya’da şirket kurabilir mi?', 'Evet, Türk şirketi OOO’nun ortağı olabilir. Yalnız bu durumda basitleştirilmiş vergi sistemi genellikle kullanılamaz, çünkü başka bir şirketin payı %25’i aşar.'],
         ['Sermaye ne zaman ödenir?', 'OOO’da sermayenin tamamı tescilden sonra en geç 4 ay içinde ödenir. Ana sözleşmede daha kısa süre yazılabilir.'],
         ['Hazır şirket satın almak daha hızlı olmaz mı?', 'Hızlı görünebilir, ancak eski vergi borcu, dava ve banka kısıtı sizinle gelir. Yeni OOO tescili zaten kısa sürdüğü için çoğu durumda yeni şirket daha güvenlidir.'],
@@ -235,6 +240,8 @@ export default {
           ['E-ticaret sitesi', 'Kendi markanız için Rusça site ve satış altyapısı.'] ] },
       ],
       faq: [
+        ['Markam tescilli değilse Wildberries veya Ozon’da satabilir miyim?', 'Satış mümkün olabilir, ama korumanız olmaz. 1 Mart 2027’den itibaren marka sahibi olduğunu belirten satıcının bilgisi resmî sicilden kontrol edilecek. [[gBrand|Marka tescili rehberine]] bakın.'],
+        ['Online satışta ürün belgesi kontrol ediliyor mu?', 'Evet. 1 Eylül 2026’dan beri zorunlu belgesi olan ürünün sayfasında resmî sicil bağlantısı gerekiyor. Belge sicilde geçerli görünmezse ürün yayından kaldırılabilir. Önce [[gEac|EAC rehberini]] okuyun.'],
         ['Rusya’da şirketim yok, online satış yapabilir miyim?', 'Deneme aşamasında ürününüzü bizim satış kanallarımızdan sunabiliriz. Ürünün Rusya’ya yasal ithalatı ve gerekli belgeleri yine tamamlanmalıdır.'],
         ['Deneme için ne kadar ürün göndermeliyim?', 'Miktar; ürünün fiyatına, raf ömrüne ve nakliye maliyetine göre belirlenir. Önce rakip analizini yapar, ardından ilk parti için bir aralık öneririz.'],
         ['Soğuk zincir ürünleri depolayabilir misiniz?', 'Sıcaklık kontrollü ürünlerde uygun 3PL deposu ararız. Ürünü, sıcaklık aralığını ve palet sayısını iletmeniz gerekir.'],

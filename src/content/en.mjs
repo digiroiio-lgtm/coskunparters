@@ -117,6 +117,8 @@ export default {
           ['Long-term strategy', 'Selecting a specialist firm for a 5-year brand strategy, and software to track goals and KPIs.'] ] },
       ],
       faq: [
+        ['Do you also help with buying from Russia?', 'Yes. We research and visit producers and negotiate in Russian. For duty and documents see the [[gImport|guide to importing from Russia]].'],
+        ['Should I register my trademark before entering Russia?', 'Yes, file before the first fair or shipment. Protection at home does not extend to Russia. See [[gBrand|fees and timing]].'],
         ['What does market research for Russia cover?', 'It covers competitors, retail and online prices, certification requirements, distribution channels and potential buyers. You receive a written recommendation on which entry model makes sense.'],
         ['Do sanctions affect my trade with Russia?', 'That depends on the product, the buyer, the bank and any EU, UK or US links your company has. Check the product code, buyer and bank against current lists before planning shipment or payment, and take legal advice where needed.'],
         ['How do I receive payment from Russia?', 'The route depends on both parties’ banks and the current rules. We advise confirming a working channel with the banks before the first shipment, and we help with those conversations.'],
@@ -148,6 +150,9 @@ export default {
           'The director cannot be a name on paper: they represent the company, sign for it and carry legal liability. Before the appointment we set out limits of authority, transactions that need your approval and reporting duties in the articles and employment contract.'] },
       ],
       faq: [
+        ['How do I take profit out of the company?', 'As a dividend. From 2027 Russia taxes dividends to individuals living abroad at 30%, unless a tax treaty lowers the rate. See the [[gProfit|guide to dividends from Russia]].'],
+        ['Is there a minimum salary for a foreign director?', 'Yes, if the director works as a highly qualified specialist (HQS). For most roles the minimum was RUB 750,000 per quarter; from 1 March 2027 it is RUB 717,000 per month. An ordinary work permit has no such minimum but is shorter.'],
+        ['Is VAT due from the first rouble?', 'Not always. A company on the simplified system pays no VAT up to RUB 20 million of income a year, a limit kept for 2027. A company owned more than 25% by another company cannot use this system. See the [[gTax|tax guide]].'],
         ['Can my foreign company be the shareholder?', 'Yes, subject to sector and country rules. The simplified tax regime is then usually unavailable, because another company holds more than 25%.'],
         ['When is the capital paid?', 'For an OOO, all of it within 4 months of registration. The articles can set a shorter period.'],
         ['Is buying a ready-made company faster?', 'It can look faster, but old tax debts, lawsuits and bank restrictions come with it. Registering a new OOO is quick, so a new company is usually safer.'],
@@ -233,6 +238,8 @@ export default {
           ['E-commerce site', 'A Russian website and sales platform for your own brand.'] ] },
       ],
       faq: [
+        ['Can I sell on Wildberries or Ozon without a registered trademark?', 'It may be possible, but you have no protection. From 1 March 2027 sellers who state they own a brand will be checked against the official register. See the [[gBrand|trademark guide]].'],
+        ['Do marketplaces check certificates?', 'Yes. Since 1 September 2026 a product that needs a mandatory document must link to the official register. If the record is not valid the product can be removed. Read the [[gEac|EAC guide]] first.'],
         ['I have no Russian company. Can I sell online?', 'During a trial we can offer your product through our sales channels. Legal import and the required documents still have to be in place.'],
         ['How much stock should I send for a trial?', 'It depends on price, shelf life and freight cost. We run the competitor analysis first and then suggest a range for the first batch.'],
         ['Can you store chilled goods?', 'For temperature-controlled goods we look for a suitable 3PL warehouse. Please send the product, temperature range and number of pallets.'],
