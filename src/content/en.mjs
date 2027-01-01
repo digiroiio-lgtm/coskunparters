@@ -219,6 +219,7 @@ export default {
           ['Printing and reporting', 'Codes are applied and the goods’ entry into circulation is reported.'] ] },
       ],
       faq: [
+        ['How much does a Chestny Znak code cost?', 'One code is RUB 0.61 including VAT. Labels, labour and software are separate. See [[gMark|cost items and fines]].'],
         ['When does Chestny Znak start for kitchenware?', 'On 1 April 2027. Registration opens on 1 March. Goods imported without codes by 31 March can be sold until 1 October 2027. See [[gZnak|codes and dates]].'],
         ['Can I sell in Russia without Chestny Znak codes?', 'Not if your product is covered. Selling without codes risks fines and confiscation, and online marketplaces may take the listing down.'],
         ['Can codes be printed at my factory?', 'Yes. The Russian importer obtains the codes, sends them digitally and your factory prints them on the label. Goods can also be labelled in a warehouse before customs clearance.'],

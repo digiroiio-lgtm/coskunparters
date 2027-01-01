@@ -221,6 +221,7 @@ export default {
           ['Basım ve bildirim', 'Kodlar ürüne uygulanır, ürünlerin dolaşıma girdiği sisteme bildirilir.'] ] },
       ],
       faq: [
+        ['Chestny Znak kodu ne kadar?', 'Bir kod KDV dahil 0,61 ruble. Etiket, işçilik ve yazılım ayrıdır. [[gMark|Maliyet kalemleri ve cezalar]].'],
         ['Mutfak eşyasında Chestny Znak ne zaman zorunlu?', '1 Nisan 2027’de. Kayıt 1 Mart’ta açılıyor. 31 Mart’a kadar Rusya’ya giren kodsuz mal 1 Ekim 2027’ye kadar satılabilir. Kodlar ve tarihler [[gZnak|burada]].'],
         ['Chestny Znak kodu olmadan Rusya’da satış yapılabilir mi?', 'Ürün kapsamdaysa yapılamaz. Kodsuz satışta para cezası ve ürüne el koyma riski vardır; online pazaryerleri de ürünü yayından kaldırabilir.'],
         ['Kodlar Türkiye’deki fabrikada basılabilir mi?', 'Evet. Kodlar Rusya’daki ithalatçı tarafından alınıp fabrikanıza dijital olarak gönderilebilir ve üretimde etikete basılabilir. Alternatif olarak gümrük işleminden önce depoda etiketleme yapılabilir.'],

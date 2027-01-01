@@ -16,5 +16,7 @@ Son kontrol: 1 Ocak 2027. Sayfayı güncelleyince `date` alanını da değiştir
 | 3 Nisan 2027 | MosBuild sayfasını 2028'e çevirin | `event-pages.mjs` |
 | 1 Mart, 1 Nisan, 1 Haziran, 1 Aralık 2027 | Chestny Znak aşamaları başlıyor | `guides-2027.mjs`, gZnak |
 | 31 Mayıs 2027 | Ayçiçeği tarife kontenjanı bitiyor | gImport |
+| Her 3 ayda bir | Hindistan–Avrasya serbest ticaret görüşmesi, navlun süreleri | `guides-sprint3.mjs`, gIndia |
+| Her 6 ayda bir | Chestny Znak kod ücreti ve cezalar | `guides-sprint3.mjs`, gMark |
 | 1 Ocak 2028 | Boya için Avrasya düzenlemesi başlıyor | `event-pages.mjs` |
 | Her 6 ayda bir | EAC başlangıç fiyatları, KDV ve kâr payı oranları | `guides-export.mjs`, `guides-money.mjs` |
