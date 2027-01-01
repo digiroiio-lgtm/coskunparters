@@ -17,6 +17,7 @@ form?.addEventListener('submit', (e) => {
   if (bad.length) { err.textContent = form.dataset.required; bad[0].focus(); return; }
   const lines = [...form.querySelectorAll('[data-l]')].filter((i) => i.value.trim()).map((i) => `${i.dataset.l}: ${i.value.trim()}`);
   const text = [form.dataset.intro, '', ...lines].join('\n');
+  window.cpTrack?.('contact_form', { method: e.submitter?.value === 'mail' ? 'email' : 'whatsapp' });
   if (e.submitter?.value === 'mail') {
     location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent('Coskun Partners – ' + form.topic.value)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
   } else {

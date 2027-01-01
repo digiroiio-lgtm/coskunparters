@@ -11,6 +11,8 @@ export default {
   // Codes from Yandex Webmaster and Google Search Console. Leave empty until you have them.
   yandexVerification: '',
   googleVerification: '',
+  // Google Analytics 4 measurement ID. Empty it to remove analytics and the cookie notice from the site.
+  ga4: 'G-8PNEZMFHNG',
   indexNowKey: '5f0c7b3e9a1d4c62b8e47a90d3f6112c',
   // Opens the building itself; the old short link (CXs2uB6O) opened a view shifted to the east of Moscow.
   map: 'https://yandex.com/maps/org/park_pobedy/101344541926/',

@@ -2,9 +2,8 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const lang = document.documentElement.lang;
 
-// Events go to dataLayer only. They reach GA4 when a tag manager is connected; no personal data is included.
-window.dataLayer = window.dataLayer || [];
-const track = (event, data = {}) => window.dataLayer.push({ event, lang, ...data });
+// Events go to GA4 through ga.js, only after the visitor accepts; no personal data is included.
+const track = (event, data = {}) => window.cpTrack?.(event, data);
 
 // First-touch source, kept for this visit and sent with a submitted form.
 const src = (() => {
@@ -34,8 +33,6 @@ document.addEventListener('click', (e) => {
   }
   const l = e.target.closest('a');
   if (l?.dataset.ev) track(l.dataset.ev, l.dataset.id ? { id: l.dataset.id } : {});
-  if (l?.href.startsWith('https://wa.me/')) track('whatsapp_click', { contact: l.dataset.to, topic: l.dataset.topic });
-  if (l?.href.startsWith('mailto:')) track('email_click');
 });
 const pd = $('.gt-h [data-add]'); if (pd) track('view_product', { product: pd.dataset.add });
 paint();

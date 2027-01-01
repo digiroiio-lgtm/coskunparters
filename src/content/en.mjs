@@ -1,6 +1,7 @@
 export default {
   lang: 'en', locale: 'en_GB', name: 'English', code: 'EN',
   ui: {
+    consent: { text: 'We would like to use Google Analytics cookies to see how the site is used. They run only if you accept.', yes: 'Accept', no: 'Decline', open: 'Cookie settings' },
     call: 'Call', skip: 'Skip to content', menu: 'Menu', close: 'Close', home: 'Home', services: 'Services', quote: 'Get a quote',
     whatsapp: 'Message us on WhatsApp', faq: 'Frequently asked questions', related: 'Related services', langLabel: 'Language',
     office: 'Moscow office', address: ['Ulitsa Vasilisy Kozhinoy, 1', 'Park Pobedy Business Center', 'Moscow, Russia'],
@@ -293,10 +294,11 @@ export default {
     privacy: {
       slug: 'privacy', nav: 'Privacy', title: 'Privacy Notice | Coskun Partners',
       desc: 'A short notice on how the Coskun Partners website handles personal data and cookies.',
-      h1: 'Privacy notice', lead: 'This website uses no analytics or advertising cookies. The contact form stores nothing; the Global Trading quotation and supplier forms and the short eligibility form save the details you submit.',
+      h1: 'Privacy notice', lead: 'This website uses no advertising cookies, and uses analytics cookies only if you accept them. The contact form stores nothing; the Global Trading quotation and supplier forms and the short eligibility form save the details you submit.',
       sections: [
         { h: 'Enquiry form', type: 'text', p: ['What you type stays in your browser. The send buttons open your WhatsApp or email app with the message ready. If you send it, your details reach us through that app and are used only to answer your enquiry.'] },
         { h: 'Forms that save data', type: 'text', p: ['When you submit a quotation request, supplier application or short eligibility form, your name, company, contact details, request and any attached file are saved in our secured database. We use them to answer you, research supply and carry out compliance checks. We do not pass your details to producers without your permission.', 'Products you add to an enquiry stay in your browser until you submit the form. The campaign that brought you to the site is saved with the request.'] },
+        { h: 'Analytics cookies', type: 'text', p: ['If you accept, Google Analytics runs. It measures which pages are opened, how visitors reach the site, approximate location, device type and use of the WhatsApp, email, phone and form buttons. We do not send the name, phone number or email you type into forms to Google Analytics. Google may process the data on servers in other countries.', 'Cookies whose names start with _ga are kept for up to 2 years. If you decline, they are not set and the site works the same way. You can change your choice at any time with “Cookie settings” at the bottom of the page. Your choice is stored in your browser.'] },
         { h: 'Server logs', type: 'text', p: ['The hosting provider may keep technical logs such as IP address and time of visit for security.'] },
         { h: 'Your rights', type: 'text', p: ['To have information you sent us corrected or deleted, write to bora@coskunpartners.com.tr.'] },
       ], faq: [],

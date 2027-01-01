@@ -51,7 +51,7 @@ Veritabanı bağlanana kadar teklif formu kayıt yapmaz; ziyaretçiye bunu açı
 
 ## Kapsam dışında kalanlar
 - Yaptırım taraması otomatik değildir; panelde elle kaydedilir.
-- GA4 / GTM kodu yoktur. Olaylar `dataLayer`'a yazılır; kimlik verilince ve çerez onayı eklenince bağlanır.
+- GA4 kuruludur (`site.config.mjs` içindeki `ga4`). Yalnızca ziyaretçi çerezleri kabul ederse ve canlı alan adında çalışır; kod `src/assets/ga.js` dosyasındadır.
 - Rusya'daki kişilerin verisi için 152-FZ, Türkiye için KVKK değerlendirmesi hukukçuyla yapılmalıdır.
 
 ## WhatsApp: kime ve hangi mesajla?

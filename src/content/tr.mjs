@@ -1,6 +1,7 @@
 export default {
   lang: 'tr', locale: 'tr_TR', name: 'Türkçe', code: 'TR',
   ui: {
+    consent: { text: 'Sitenin nasıl kullanıldığını görmek için Google Analytics çerezi kullanmak istiyoruz. Yalnızca kabul ederseniz çalışır.', yes: 'Kabul et', no: 'Reddet', open: 'Çerez ayarları' },
     call: 'Arayın', skip: 'İçeriğe geç', menu: 'Menü', close: 'Kapat', home: 'Ana sayfa', services: 'Hizmetler', quote: 'Teklif alın',
     whatsapp: 'WhatsApp’tan yazın', faq: 'Sık sorulan sorular', related: 'İlgili hizmetler', langLabel: 'Dil seçimi',
     office: 'Moskova ofisi', address: ['Ulitsa Vasilisy Kojinoy, Dom 1', 'Business Center Park Pobedy', 'Moskova, Rusya'],
@@ -295,10 +296,11 @@ export default {
     privacy: {
       slug: 'gizlilik', nav: 'Gizlilik', title: 'Gizlilik Bilgilendirmesi | Coskun Partners',
       desc: 'Coskun Partners web sitesinde kişisel verilerin ve çerezlerin nasıl ele alındığına dair kısa bilgilendirme.',
-      h1: 'Gizlilik bilgilendirmesi', lead: 'Bu web sitesi analiz veya reklam çerezi kullanmaz. İletişim formu kayıt tutmaz; Global Trading teklif ve tedarikçi formları ile kısa uygunluk formu ise gönderdiğiniz bilgileri kaydeder.',
+      h1: 'Gizlilik bilgilendirmesi', lead: 'Bu web sitesi reklam çerezi kullanmaz; analiz çerezlerini yalnızca siz kabul ederseniz kullanır. İletişim formu kayıt tutmaz; Global Trading teklif ve tedarikçi formları ile kısa uygunluk formu ise gönderdiğiniz bilgileri kaydeder.',
       sections: [
         { h: 'Talep formu', type: 'text', p: ['Forma yazdığınız bilgiler tarayıcınızda kalır. Gönder butonuna bastığınızda WhatsApp veya e-posta uygulamanız hazır mesajla açılır. Mesajı gönderirseniz bilgileriniz bize o uygulama üzerinden ulaşır ve yalnızca talebinizi yanıtlamak için kullanılır.'] },
         { h: 'Kayıt tutan formlar', type: 'text', p: ['Teklif formunu, tedarikçi formunu veya kısa uygunluk formunu gönderdiğinizde adınız, firmanız, iletişim bilgileriniz, talebiniz ve eklediğiniz dosya güvenli veri tabanımıza kaydedilir. Bu bilgileri talebinizi yanıtlamak, tedariki araştırmak ve uygunluk kontrolü yapmak için kullanırız. Bilgilerinizi izniniz olmadan üreticilere iletmeyiz.', 'Talebe eklediğiniz ürünler, form açılana kadar yalnızca tarayıcınızda tutulur. Siteye hangi kampanyadan geldiğiniz, gönderdiğiniz taleple birlikte kaydedilir.'] },
+        { h: 'Analiz çerezleri', type: 'text', p: ['Kabul ederseniz Google Analytics çalışır. Hangi sayfaların açıldığını, siteye nereden gelindiğini, yaklaşık konumu, cihaz türünü ve WhatsApp, e-posta, telefon veya form butonlarının kullanımını ölçer. Formlara yazdığınız ad, telefon ve e-posta bilgilerini Google Analytics’e göndermeyiz. Veriler Google tarafından yurt dışındaki sunucularda işlenebilir.', 'Adı _ga ile başlayan çerezler en fazla 2 yıl saklanır. Reddederseniz bu çerezler oluşmaz ve site aynı şekilde çalışır. Kararınızı sayfanın altındaki “Çerez ayarları” bağlantısından istediğiniz zaman değiştirebilirsiniz. Seçiminiz tarayıcınızda saklanır.'] },
         { h: 'Sunucu kayıtları', type: 'text', p: ['Barındırma hizmeti güvenlik amacıyla IP adresi ve ziyaret zamanı gibi teknik kayıtlar tutabilir.'] },
         { h: 'Haklarınız', type: 'text', p: ['Bize ilettiğiniz bilgilerin silinmesini veya düzeltilmesini istemek için bora@coskunpartners.com.tr adresine yazabilirsiniz.'] },
       ], faq: [],
