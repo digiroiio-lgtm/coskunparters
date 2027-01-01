@@ -6,7 +6,7 @@
 const D = '2027-01-01';
 export const people = {
   bora: { email: 'bora@coskunpartners.com.tr', langs: ['tr'], sameAs: [], credentials: ['Six Sigma Black Belt'], also: ['Bora Coşkun', 'Bora Coskun'], name: { tr: 'Y. Bora Coşkun', en: 'Y. Bora Coşkun', ru: 'Бора Джошкун' } },
-  ismet: { email: 'ismet@coskunpartners.com.tr', langs: ['tr', 'ru'], sameAs: [], portrait: ['portrait-ismet', 353], portraitAlt: { tr: 'İsmet Coşkun, Coskun Partners ortağı', en: 'İsmet Coşkun, partner at Coskun Partners', ru: 'Исмет Джошкун, партнёр Coskun Partners' }, name: { tr: 'İsmet Coşkun', en: 'İsmet Coşkun', ru: 'Исмет Джошкун' } },
+  ismet: { email: 'ismet@coskunpartners.com.tr', langs: ['tr', 'ru'], sameAs: [], name: { tr: 'İsmet Coşkun', en: 'İsmet Coşkun', ru: 'Исмет Джошкун' } },
 };
 const related = { bora: ['fairs', 'heyet', 'consulting'], ismet: ['company', 'warehouse', 'stand'], about: ['fairs', 'consulting', 'company'] };
 const build = (t) => ({

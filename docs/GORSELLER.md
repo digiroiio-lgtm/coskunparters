@@ -26,7 +26,7 @@ Hepsi Pexels lisansıyla: ticari kullanım serbest, kaynak belirtmek zorunlu de�
 | towers | 38166202 | Hakkımızda |
 | warehouse | Global Trading setinden | Depolama |
 
-**Kişi fotoğrafı:** `portrait-ismet`, İsmet Coşkun'un kendi WhatsApp profil fotoğrafı; yalnız kendi profil sayfasında kullanılır. Yüze ve renge müdahale edilmedi. Yaklaşık 350 piksel olduğu için küçük, yuvarlak gösterilir; büyütülmemeli. Büyük orijinal gelince `team-ismet-640/1000/1600` (.webp ve .avif, 4:3) adıyla eklenirse başlık fotoğrafı olarak kendiliğinden öne geçer. Ekip ve Hakkımızda sayfalarına Bora'nın portresiyle birlikte eklenmeli.
+**Kişi fotoğrafı:** İsmet Coşkun'un portresi 1 Ocak 2027'de kaldırıldı; yayımlanması için yazılı izni bekleniyor. İzin ve orijinal dosya gelince `team-ismet-{640,1000,1600}` (.webp ve .avif, 4:3) olarak `src/assets/img/` klasörüne konur, sayfalar kendiliğinden kullanır.
 
 Yapay zekâ ile üretilmiş görsel kullanılmıyor. Kullanılırsa üretim aracının **ticari kullanım hakkı** önce kontrol edilmeli; ücretsiz planlar çoğu zaman izin vermez.
 
