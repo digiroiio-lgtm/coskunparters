@@ -52,3 +52,23 @@ Arama hacimleri ölçülmedi. Canlıya geçince Search Console ve Yandex Webmast
 2. Search Console ve Webmaster'da gösterim alıp tıklanmayan sayfaların başlığını düzeltin.
 3. Gelen gerçek müşteri sorularından ikisini ilgili sayfanın soru bölümüne ekleyin.
 4. Yapay zekâ araçlarına beş ana soruyu sorup firmanın geçip geçmediğini not edin.
+
+## "Rusya'da şirket kurma" arama analizi (1 Ocak 2027, Google Türkiye, Antalya, kişiselleştirilmiş sonuç)
+
+Aynı niyetli aramalar: rusyada şirket kurma, rusya'da şirket açma, rusya'da firma kurma. Hepsi tek sayfada karşılanır.
+
+| Google'ın öne çıkardığı konu | Sitedeki karşılığı |
+|---|---|
+| OOO, AO, şube, temsilcilik farkı | Şirket kurma sayfası, yapı tablosu |
+| 10.000 ruble sermaye, %100 yabancı ortak | Özet tablo |
+| Adımlar ve süre | Süreli adım listesi |
+| Kâr vergisi %25, KDV %22 | Vergi tablosu |
+| Banka ve yaptırım kontrolü | Banka bölümü |
+| Hazır şirket riski | Sık sorulan sorular |
+| "Gerekli evraklar" (ilgili arama) | Ayrı rehber: /rusyada-sirket-kurma-gerekli-evraklar/ |
+
+**Farkımız:** Sonuçlarda görülen "sermayenin %50'si kayıtta, kalanı 12 ayda" bilgisi OOO için geçerli değildir. 14-FZ sayılı yasanın 16. maddesine göre tamamı en geç 4 ayda ödenir. "Rus pasaportlu müdür şart" bilgisi de genel kural değildir. Sayfada ikisi de doğru yazıldı.
+
+**Hedeflenmeyen arama:** "Rusya'da para kazandıran işler". Arayan kişi genellikle firma değil, iş fikri arıyor.
+
+**Reklam:** İlk sıralarda dört reklamveren var. Organik sonuç için rehber ve dış kaynaklardan gerçek bağlantı gerekir; yeni bir sitenin ilk sayfaya çıkması aylar sürebilir.

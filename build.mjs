@@ -109,7 +109,7 @@ function schema(L, k) {
       hasMap: cfg.map, openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
       areaServed: [{ '@type': 'Country', name: 'Russia' }, { '@type': 'Country', name: 'Türkiye' }], knowsLanguage: ['tr', 'ru', 'en'], knowsAbout: SERVICES.map((s) => L.pages[s].short) },
     { '@type': 'WebSite', '@id': cfg.url + '/#website', url: cfg.url + '/', name: cfg.brand, publisher: { '@id': org }, inLanguage: ['tr', 'en', 'ru'] },
-    { '@type': k === 'about' ? 'AboutPage' : k === 'contact' ? 'ContactPage' : 'WebPage', '@id': url + '#webpage', url, name: p.title, description: p.desc, inLanguage: L.lang, isPartOf: { '@id': cfg.url + '/#website' }, about: { '@id': org } },
+    { '@type': k === 'about' ? 'AboutPage' : k === 'contact' ? 'ContactPage' : 'WebPage', '@id': url + '#webpage', url, name: p.title, description: p.desc, inLanguage: L.lang, isPartOf: { '@id': cfg.url + '/#website' }, about: { '@id': org }, ...(p.date ? { dateModified: p.date } : {}) },
   ];
   if (k !== 'home') g.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: L.ui.home, item: abs(path(L, 'home')) }, { '@type': 'ListItem', position: 2, name: p.nav, item: url }] });
   if (SERVICES.includes(k)) g.push({ '@type': 'Service', '@id': url + '#service', name: p.short, serviceType: p.short, description: p.lead, url, provider: { '@id': org }, areaServed: { '@type': 'Country', name: 'Russia' } });
@@ -170,8 +170,8 @@ function markdown(L, k) {
 function inner(L, k) {
   const p = L.pages[k];
   const act = SERVICES.includes(k) ? `<div class="btns"><a class="btn gold" href="${path(L, 'contact')}">${esc(L.ui.quote)}</a><a class="btn line" href="${wa(L.ui.waText)}" rel="noopener">${esc(L.ui.whatsapp)}</a></div>` : '';
-  return `<section class="page-h"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="${path(L, 'home')}">${esc(L.ui.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.nav)}</span></nav><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>${p.guide ? guideMeta(L, p) : act}</div>${logo('ph-m')}</section>
-${k === 'contact' ? contact(L) : p.sections.map((s) => section(L, s)).join('\n')}${faqBlock(L, p.faq)}${p.guide ? guideEnd(L, p) : ''}${hasForm(L, k) ? leadForm(L, k) : ''}${guidesFor[k] ? block(GF[L.lang].guides, serviceRows(L, guidesFor[k])) : ''}${p.related ? block(L.ui.related, serviceRows(L, p.related), 'rel') : ''}${k === 'contact' || k === 'privacy' ? '' : cta(L)}`;
+  return `<section class="page-h"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="${path(L, 'home')}">${esc(L.ui.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.nav)}</span></nav><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>${p.guide ? '' : act}${p.date ? guideMeta(L, p) : ''}</div>${logo('ph-m')}</section>
+${k === 'contact' ? contact(L) : p.sections.map((s) => section(L, s)).join('\n')}${faqBlock(L, p.faq)}${p.guide || p.src ? guideEnd(L, p) : ''}${hasForm(L, k) ? leadForm(L, k) : ''}${guidesFor[k] ? block(GF[L.lang].guides, serviceRows(L, guidesFor[k])) : ''}${p.related ? block(L.ui.related, serviceRows(L, p.related), 'rel') : ''}${k === 'contact' || k === 'privacy' ? '' : cta(L)}`;
 }
 
 rmSync(out, { recursive: true, force: true });
