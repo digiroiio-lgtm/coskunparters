@@ -2,12 +2,12 @@
 const p = (slug, nav, title, desc, h1, lead, ui, names) => ({ slug, nav, short: nav, title, desc, h1, lead, hub: ui, names, sections: [], faq: [] });
 // Topic -> pages whose questions are listed. Order matters.
 export const hubGroups = {
-  company: ['company', 'gDocs', 'gTax', 'gProfit', 'invest'],
+  company: ['company', 'permit', 'gDocs', 'gTax', 'gProfit', 'invest'],
   export: ['consulting', 'packages', 'strategy', 'gExport', 'gCustoms', 'gPay', 'gTry', 'b2b', 'gFind'],
   docs: ['cert', 'gEac', 'sgr', 'gSgr', 'znak', 'gZnak', 'gMark', 'gBrand'],
   online: ['warehouse', 'gMarket', 'gCross'],
-  fairs: ['fairs', 'refs', 'stand', 'interp', 'dmc', 'gVisa', 'calendar', 'mosbuild', 'worldfood'],
-  delegation: ['heyet', 'urge', 'heyetcal', 'gSupport'],
+  fairs: ['fairs', 'refs', 'stand', 'interp', 'bizinterp', 'dmc', 'gVisa', 'calendar', 'mosbuild', 'worldfood'],
+  delegation: ['heyet', 'visit', 'urge', 'heyetcal', 'gSupport'],
   import: ['gImport', 'gIndia'],
 };
 export default {

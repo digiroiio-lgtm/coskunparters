@@ -173,7 +173,7 @@ export default {
         ['Rusya’da şirketin %100’ü yabancıya ait olabilir mi?', 'Çoğu ticari faaliyette evet. Bazı stratejik sektörlerde ek izin veya sınırlama olabilir. Faaliyet alanınızı kuruluştan önce kontrol ediyoruz.'],
         ['Şirket kurmak için Rusya’ya gelmem gerekir mi?', 'Belgelerin önemli bir bölümü vekâletnameyle yürütülebilir. Banka hesabı ve bazı imzalar için şahsen gelmeniz istenebilir; bunu seçilecek bankaya göre baştan söyleriz.'],
         ['Rusya’da şirket kurma maliyeti nedir?', 'Maliyet; tercüme ve noter işlemleri, yasal adres, genel müdür, muhasebe ve danışmanlık kalemlerinden oluşur. Ortak yapınızı ve faaliyetinizi öğrendikten sonra tüm kalemleri ayrı ayrı gösteren bir teklif veriyoruz.'],
-      ], related: ['consulting', 'cert', 'invest'],
+      ], related: ['permit', 'consulting', 'cert', 'invest'],
     },
     cert: {
       slug: 'rusya-urun-sertifikasyonu', nav: 'Sertifikasyon', short: 'EAC ve SGR sertifikasyonu', blurb: 'Ürününüz için doğru belge türü, test, başvuru ve takip.',

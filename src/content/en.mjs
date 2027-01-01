@@ -171,7 +171,7 @@ export default {
         ['Can a foreigner own 100% of a Russian company?', 'In most commercial activities, yes. Some strategic sectors have limits or need approval, and owners from countries Russia designates as “unfriendly” may face extra permissions. We check this before formation.'],
         ['Do I have to travel to Russia?', 'Much of the paperwork can be done under a power of attorney. A bank may ask you to attend in person; we tell you at the start, once the bank is chosen.'],
         ['What does it cost?', 'The cost is made up of translation and notary fees, legal address, director, accounting and consulting. Once we know your ownership and activity, we send a proposal listing each item separately.'],
-      ], related: ['consulting', 'cert', 'invest'],
+      ], related: ['permit', 'consulting', 'cert', 'invest'],
     },
     cert: {
       slug: 'eac-sgr-certification-russia', nav: 'Certification', short: 'EAC and SGR certification', blurb: 'The right document for your product, testing, filing and follow-up.',

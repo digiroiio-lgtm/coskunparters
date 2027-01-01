@@ -10,7 +10,7 @@ export const fairs = [
   { key: 'worldfood', name: 'WorldFood Moscow', start: '2027-09-14', end: '2027-09-17' },
   { key: 'intercharm', name: 'InterCHARM', start: '2027-10-13', end: '2027-10-16' },
 ];
-const rel = { stand: ['fairs', 'interp', 'dmc'], interp: ['fairs', 'stand', 'dmc'], dmc: ['fairs', 'interp', 'calendar'], calendar: ['fairs', 'stand', 'cert'] };
+const rel = { stand: ['fairs', 'interp', 'dmc'], interp: ['bizinterp', 'fairs', 'stand', 'dmc'], dmc: ['visit', 'fairs', 'interp', 'calendar'], calendar: ['fairs', 'stand', 'cert'] };
 export default {
   tr: {
     stand: { slug: 'moskova-fuar-stant-kurulumu', nav: 'Stant kurulumu', short: 'Fuar standı kurulumu', blurb: 'Tasarım koordinasyonu, kurulum, ekipman ve söküm takibi.', related: rel.stand,

@@ -7,7 +7,7 @@ const S = {
   hol: 'https://www.ihkib.org.tr/bilgi-bankasi/ihkib-duyurular/rusya-resmi-yeni-yil-tatili-2027', circ: 'https://yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/ur-ge-proje-destegine-iliskin-genelge.pdf',
   lim: 'https://devlettesvikleri.com/yayinlar/ur-ge-projesi', target: 'https://immib.org.tr/tr/2027-yili-ihracatta-hedef-ulkeler-listesi',
 };
-const rel = { heyet: ['urge', 'b2b', 'heyetcal', 'dmc'], urge: ['heyet', 'b2b', 'heyetcal', 'fairs'], b2b: ['heyet', 'interp', 'consulting'], heyetcal: ['heyet', 'b2b', 'calendar'] };
+const rel = { heyet: ['urge', 'b2b', 'heyetcal', 'dmc'], urge: ['heyet', 'b2b', 'heyetcal', 'fairs'], b2b: ['visit', 'bizinterp', 'heyet', 'consulting'], heyetcal: ['heyet', 'b2b', 'calendar'] };
 
 export const planner = {
   tr: { h: 'Rusya heyetinizi planlayın', p: 'Seçimlerinize göre örnek bir iş planı çıkar. Sayfada kalır, kaydedilmez; isterseniz bize WhatsApp veya e-posta ile gönderirsiniz.',

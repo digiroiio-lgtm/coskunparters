@@ -12,6 +12,7 @@ import sgrPage from './src/content/sgr.mjs';
 import strategyPage from './src/content/strategy.mjs';
 import refsPage, { refs as REFS, refUi as RUI } from './src/content/refs.mjs';
 import packagesPage from './src/content/packages.mjs';
+import services2027 from './src/content/services-2027.mjs';
 import deleg, { planner as PLAN } from './src/content/delegation-pages.mjs';
 import { pageImage as PIC, ratio as PRATIO, alt as PALT, photoNote } from './src/content/images.mjs';
 import teamPages, { people as PEOPLE, ui as TUI } from './src/content/team.mjs';
@@ -30,13 +31,13 @@ import { publishedState } from './server/catalog-state.mjs';
 
 const langs = [tr, en, ru];
 const GF = {}; // eligibility form copy per language
-for (const L of langs) { const { form, ...rest } = guides[L.lang], pages = { ...exportGuides[L.lang], ...moneyGuides[L.lang], ...guides2027[L.lang], ...guidesS2[L.lang], ...guidesS3[L.lang], ...guidesS4[L.lang], ...rest }; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], eventPages[L.lang], { sgr: sgrPage[L.lang], strategy: strategyPage[L.lang], packages: packagesPage[L.lang], refs: refsPage[L.lang], faq: faqHub[L.lang] }, deleg[L.lang], teamPages[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
+for (const L of langs) { const { form, ...rest } = guides[L.lang], pages = { ...exportGuides[L.lang], ...moneyGuides[L.lang], ...guides2027[L.lang], ...guidesS2[L.lang], ...guidesS3[L.lang], ...guidesS4[L.lang], ...rest }; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], eventPages[L.lang], { sgr: sgrPage[L.lang], strategy: strategyPage[L.lang], packages: packagesPage[L.lang], refs: refsPage[L.lang], faq: faqHub[L.lang] }, services2027[L.lang], deleg[L.lang], teamPages[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
 for (const k of Object.keys(PEOPLE)) if (existsSync(`src/assets/img/team-${k}-1000.webp`)) { PIC[k] = `team-${k}`; for (const L of langs) PALT[L.lang][`team-${k}`] = `${PEOPLE[k].name[L.lang]}, Coskun Partners`; }
 const EVENTS = ['mosbuild', 'worldfood'];
-const FAIR = ['fairs', 'stand', 'interp', 'dmc', 'calendar', ...EVENTS];
+const FAIR = ['fairs', 'stand', 'interp', 'bizinterp', 'dmc', 'calendar', ...EVENTS];
 const DEF = langs.find((L) => L.lang === cfg.defaultLang);
-const DELEG = ['heyet', 'urge', 'b2b', 'heyetcal'];
-const SETUP = ['company', 'consulting', 'strategy', 'packages', 'cert', 'sgr', 'znak', 'warehouse', 'invest'];
+const DELEG = ['heyet', 'visit', 'b2b', 'urge', 'heyetcal'];
+const SETUP = ['company', 'permit', 'consulting', 'strategy', 'packages', 'cert', 'sgr', 'znak', 'warehouse', 'invest'];
 const SERVICES = [...FAIR, ...DELEG, ...SETUP];
 const out = 'dist';
 const hash = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);

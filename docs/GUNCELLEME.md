@@ -27,3 +27,7 @@ Son kontrol: 1 Ocak 2027. Sayfayı güncelleyince `date` alanını da değiştir
 | Her 6 ayda bir | Özel ekonomik bölge şartları, vergi kuralları ve AB yaptırımları | `tr/en/ru.mjs`, invest |
 | Ortaklar fiyat değiştirince | Üç analiz paketinin fiyatı ve süresi: metin, `offers`, soru-cevap, başlık açıklaması | `packages.mjs`, `strategy.mjs` |
 | Her 6 ayda bir | Ozon ve Wildberries bölge payları, teslimat ücreti kuralları | `strategy.mjs` |
+| 23 Ocak 2027 | Kotasız meslek listesi yürürlüğe girdi mi, küçük işletme genel müdürü dışarıda mı kaldı | `services-2027.mjs`, permit |
+| 1 Mart 2027 | VKS maaş tablosu: "kadar" ve "itibaren" satırlarını güncelleyin | `services-2027.mjs`, permit |
+| Her 6 ayda bir | Çalışma izni harcı, oturum kotası, yatırımcı şartları, tercüme fiyatları | `services-2027.mjs` |
+| Sürekli kural | Otel ile araç veya rehberi tek fiyatla sunmayın (tur operatörü kaydı gerekir) | `services-2027.mjs`, visit |
