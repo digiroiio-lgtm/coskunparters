@@ -57,11 +57,12 @@ export default {
     },
     fairs: {
       slug: 'fuarcilik', nav: 'Fuarcılık', short: 'Fuar organizasyonu', blurb: 'Stant kurulumu, tercüman, otel, transfer ve fuar sonrası alıcı takibi.',
-      title: 'Rusya Fuar Organizasyonu, Stant ve Tercüman | Coskun Partners',
-      desc: 'Moskova fuarlarında stant kurulumu, Rusça tercüman, otel, transfer ve fuar sonrası müşteri takibi. Türk firmaları için uçtan uca fuar organizasyonu.',
-      h1: 'Rusya’da fuar organizasyonu ve saha operasyonu',
-      lead: 'Rusya’daki bir fuara katılmak için stant, tercüman, konaklama, transfer ve alıcı takibini tek ekipten alabilirsiniz. Hazırlığı biz yaparız, fuar günlerinde standınızda oluruz, sonrasında toplanan kontakları siparişe kadar izleriz.',
+      title: 'Rusya Fuar Organizasyonu 2027: Stant, Milli Katılım | Coskun',
+      desc: 'Rusya fuar organizasyonu: milli ve bireysel katılım farkı, stant kurulumu, tercüman, otel, maliyet kalemleri, devlet desteği ve fuar sonrası alıcı takibi.',
+      h1: 'Rusya fuar organizasyonu: Moskova’da stant, tercüman ve alıcı takibi', date: '2027-01-01', src: ['https://daib.org.tr/prodexpo-2027-fuari-milli-katilim-organizasyonu/', 'https://ticaret.gov.tr/ihracat/fuarlar'],
+      lead: 'Rusya’daki bir fuara iki yolla katılabilirsiniz: ihracatçı birliğinin düzenlediği milli katılımla veya kendi standınızla bireysel olarak. Biz iki durumda da Moskova’daki işi yürütürüz: stant takibi, tercüman, otel, transfer ve fuardan sonra alıcıların aranması.',
       sections: [
+        { h: 'Milli katılım mı, bireysel katılım mı?', type: 'table', p: 'Milli katılımı yetkili birlik veya organizatör düzenler; biz bu organizasyonun yerine geçmeyiz, sahada eksik kalan işleri tamamlarız.', head: ['Konu', 'Milli katılım', 'Bireysel katılım'], rows: [['Kim düzenler?', 'İhracatçı birliği veya yetkili organizatör', 'Firmanız, fuar organizatörüyle doğrudan'], ['Stant', 'Türkiye bölümünde, genellikle tek tip', 'Yeri ve tasarımı siz seçersiniz'], ['Ürün nakliyesi', 'Çoğu zaman pakete dahil', 'Siz veya lojistik firmanız yürütür'], ['Kime uygun?', 'İlk kez katılan, işi sade tutmak isteyen', 'Marka görünürlüğü isteyen, deneyimli firma'], ['Bizden alabileceğiniz', 'Tercüman, otel, transfer, alıcı takibi', 'Stant kurulumu dahil tüm hizmet']] },
         { h: 'Fuar hizmetine neler dahil?', type: 'list', items: [
           ['Stant planlama ve kurulum', 'Yerleşim planı, tasarım koordinasyonu, [[stand|kurulum ve söküm takibi]].'],
           ['Ekipman ve ikram', 'TV ekranı, kahve makinesi ve misafir alanı için ihtiyaç duyulan malzemeler.'],
@@ -70,23 +71,26 @@ export default {
           ['Stant ekibi', 'Ekibimiz fuarda bizzat bulunur. İhtiyaca göre hostes, stant görevlisi ve tanıtım ekibi eklenir.'],
           ['Alıcı görüşmeleri', 'Fuar öncesi randevu, fuar sırasında görüşme notu ve kontak kaydı.'],
           ['Moskova programı', 'Müşteri yemeği, restoran rezervasyonu ve şehir programı.'] ] },
+        { h: 'Rusya’da fuara katılmanın maliyeti nedir?', type: 'table', p: 'Örnek: Prodexpo 2027 milli katılımında duyurulan bedel metrekare başına 1.200 dolar, ayrıca 540 dolar kayıt ücretidir (Doğu Anadolu İhracatçılar Birliği sirküleri). 12 metrekarelik stant için bu 14.940 dolar eder; otel, uçak ve tercüman ayrıdır.', head: ['Kalem', 'Neye göre değişir?', 'Nasıl azaltılır?'], rows: [['Alan kirası ve kayıt', 'Metrekare, fuar, konum', 'Erken başvuru, doğru ölçü'], ['Stant', 'Hazır veya özel tasarım', 'İlk yıl hazır stant'], ['Nakliye ve gümrük', 'Ürün ağırlığı, geçici giriş', 'Az sayıda doğru numune'], ['Ekip gideri', 'Kişi sayısı, otel, uçuş', 'Erken rezervasyon'], ['Tercüman ve takip', 'Gün ve kontak sayısı', 'Öncelikli alıcı listesi']] },
         { h: 'Hangi işleri kendiniz yapabilirsiniz?', type: 'table', p: 'Her kalemi bizden almanız gerekmez. Bütçenizi, tek başına zor olan işlere ayırmanızı öneririz.', head: ['İş', 'Kendiniz yaparsanız', 'Önerimiz'], rows: [
           ['Uçak bileti', 'Kolay', 'Kendiniz alın'], ['Otel', 'Mümkün, ancak fuar döneminde fiyat ve konum zorlaşır', 'Bizden de fiyat isteyin, karşılaştırın'], ['Stant kurulumu', 'Rusça yazışma ve sahada takip gerekir', 'Destek alın'], ['Alıcı görüşmeleri', 'Genel tercüman teknik konularda yetersiz kalabilir', 'Ürüne hazırlanmış tercüman kullanın'], ['Fuar sonrası arama', 'Türkiye’den Rusça takip zordur, kontaklar soğur', 'İlk haftalarda Rusça aratın'] ] },
-        { h: 'Fuar sonrası müşteri takibi nasıl yapılır?', type: 'steps', p: 'Fuarda toplanan kartvizitlerin değeri, ilk haftalarda aranıp aranmadığına bağlıdır. Bu aşamayı Rusça konuşan ekibimiz yürütür.', items: [
+        { h: 'Fuar hazırlık takvimi', type: 'steps', p: 'İlk kez katılan firma için önerilen süreler.', items: [['6 ay önce: fuarı ve katılım biçimini seçin', '[[calendar|2027 Moskova fuar takvimine]] bakın, milli katılım olup olmadığını birliğinize sorun.'], ['4–5 ay önce: alan ve belge', 'Alanı ayırtın; ürününüz belge istiyorsa [[cert|EAC veya SGR]] sürecini başlatın.'], ['2–3 ay önce: otel, tercüman, nakliye', 'Numune için geçici giriş veya ATA karnesi seçeneğini gümrük müşavirinize sorun.'], ['1 ay önce: alıcı randevuları', 'Hedef listesi çıkarılır, Rusça davet gönderilir.'], ['Fuardan sonraki ilk hafta: takip', 'Öncelikli alıcılar aranır, teklif ve numune gönderilir.']] },
+        { h: 'Fuar sonrası müşteri takibi nasıl yapılır?', type: 'steps', p: 'Fuarda toplanan kartvizitlerin değeri, ilk haftalarda aranıp aranmadığına bağlıdır. Bu aşamayı Rusça konuşan ekibimiz yürütür. Standınızı başka bir firma kursa da bu hizmeti tek başına alabilirsiniz; fiyat kontak sayısına göre yazılı verilir.', items: [
           ['Kontakları sıralarız', 'Görüşme notlarına bakıp alıcıları önceliğe göre ayırırız.'],
           ['Rusça arar ve yazarız', 'Her alıcıyla kendi dilinde görüşür, ihtiyacını netleştiririz.'],
           ['Teklif ve numuneyi takip ederiz', 'Fiyat teklifinizi iletir, soruları size Türkçe aktarırız.'],
           ['Yerinde ziyaret ederiz', 'Gerekirse alıcının ofisine veya tesisine gider, Türkiye’deki fabrikanıza ziyareti planlarız.'],
           ['Sonucu raporlarız', 'Hangi alıcıyla hangi aşamada olduğunuzu düzenli olarak görürsünüz.'] ] },
         { h: 'Hangi Moskova fuarına katılmalısınız?', type: 'text', p: ['Gıda için Prodexpo ve WorldFood, yapı için MosBuild, ambalaj için RosUpack, kozmetik için InterCHARM öne çıkar. Tarihler ve hazırlık önerileri [[calendar|2027 Moskova fuar takviminde]].'] },
-        { h: 'Fuar sonrası takip paketi', type: 'list', p: 'Standınızı başka bir firma kursa da bu paketi tek başına alabilirsiniz. Fiyat, kontak sayısına göre yazılı teklifle verilir.', items: [['Kartvizitlerin listeye alınması', 'Ad, firma, görüşme notu ve öncelik tek tabloda toplanır.'], ['Rusça ilk mesaj ve arama', 'Alıcıya kendi dilinde, görüşmeyi hatırlatan mesaj gönderilir ve aranır.'], ['Teklif ve numune takibi', 'Sorular size Türkçe aktarılır, yanıtınız Rusça iletilir.'], ['Durum raporu', 'Hangi alıcının hangi aşamada olduğunu düzenli olarak görürsünüz.']] },
       ],
       faq: [
+        ['Milli katılımla giden firmaya da hizmet veriyor musunuz?', 'Evet. Stant ve nakliye birlik paketinde olsa da tercüman, otel, transfer, alıcı randevusu ve fuar sonrası takip için bizimle çalışabilirsiniz.'],
+        ['Fuar desteği başvurusu ne zaman yapılır?', 'Bakanlık genelgesine göre başvuru, fuar bittikten sonra 3 ay içinde Destek Yönetim Sistemi (DYS) üzerinden yapılır. Süreyi, oranı ve gerekli belgeleri fuardan önce ihracatçı birliğinizden teyit edin.'],
         ['Rusya’daki bir fuara ne kadar önce hazırlanmalıyım?', 'En az dört ila altı ay önce başlamanızı öneririz. İyi stant yerleri ve fuar alanına yakın oteller erken dolar; numunelerin gümrüğü ve Rusça katalog da zaman ister.'],
         ['Sadece tercüman veya sadece fuar sonrası takip alabilir miyim?', 'Evet. Hizmetleri ayrı ayrı alabilirsiniz. Standınızı başka bir firma kursa da tercüman, transfer veya alıcı takibi için bizimle çalışabilirsiniz.'],
         ['Rusya’daki fuarlar için devlet desteği var mı?', 'Ticaret Bakanlığı, 5973 sayılı Karar kapsamında yurt dışı fuar katılımlarını destekliyor. Destek, fuarın Bakanlık listesinde olmasına ve başvuru koşullarına bağlıdır. Güncel oran ve üst limiti katılımdan önce Bakanlık’tan veya ihracatçı birliğinizden teyit edin.'],
         ['Moskova dışındaki fuarlarda da hizmet veriyor musunuz?', 'Ekibimiz Moskova’da. Diğer şehirlerdeki fuarlar için şehre ve tarihe göre ekip planı çıkarıp ayrıca teklif veriyoruz.'],
-      ], related: ['cert', 'warehouse', 'consulting'],
+      ], related: ['stand', 'interp', 'dmc', 'cert'],
     },
     consulting: {
       slug: 'rusya-danismanlik', nav: 'Rusya danışmanlık', short: 'Rusya pazarına giriş danışmanlığı', blurb: 'Pazar araştırması, hukuk, muhasebe, banka, marka tescili ve ekip kurma.',

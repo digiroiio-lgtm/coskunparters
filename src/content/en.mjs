@@ -56,11 +56,12 @@ export default {
     },
     fairs: {
       slug: 'russia-trade-fair-services', nav: 'Trade fairs', short: 'Trade fair services', blurb: 'Stand build, interpreters, hotels, transfers and buyer follow-up.',
-      title: 'Russia Trade Fair Services and Interpreters | Coskun Partners',
-      desc: 'Stand build, Russian interpreters, hotels, transfers and post-fair buyer follow-up for companies exhibiting at Moscow trade fairs.',
-      h1: 'Trade fair services in Russia',
-      lead: 'To exhibit in Russia you can get your stand, interpreter, hotel, transfers and buyer follow-up from a single team. We handle preparation, stay on your stand during the fair and pursue the contacts until they become orders.',
+      title: 'Exhibiting in Russia 2027: Moscow Trade Fair Services | Coskun',
+      desc: 'How to exhibit at a Moscow trade fair: national pavilion or own stand, costs, timeline, stand build, interpreters, hotels and buyer follow-up after the fair.',
+      h1: 'Exhibiting in Russia: trade fair services in Moscow', date: '2027-01-01',
+      lead: 'You can exhibit in Russia in a national pavilion or with your own stand. In both cases we run the work in Moscow: stand supervision, interpreters, hotels, transfers and calls to buyers after the fair. You can take the full service or only the parts you need.',
       sections: [
+        { h: 'National pavilion or your own stand?', type: 'table', p: 'A pavilion is run by your trade body or an authorised organiser. We do not replace it; we cover what is missing on site.', head: ['Topic', 'National pavilion', 'Own stand'], rows: [['Who organises it?', 'Export body or authorised organiser', 'Your company, directly with the fair'], ['Stand', 'In the country section, usually uniform', 'You choose position and design'], ['Freight', 'Often included', 'You or your forwarder'], ['Who is it for?', 'First-time exhibitors who want it simple', 'Experienced companies that want visibility'], ['What we add', 'Interpreter, hotel, transfers, follow-up', 'Full service including stand build']] },
         { h: 'What does the service include?', type: 'list', items: [
           ['Stand planning and build', 'Layout, design coordination, [[stand|build and dismantling supervision]].'],
           ['Equipment and catering', 'TV screen, coffee machine and supplies for the guest area.'],
@@ -69,23 +70,25 @@ export default {
           ['Stand team', 'Our own team is at the fair in person. Hostesses, stand staff and promoters are added as needed.'],
           ['Buyer meetings', 'Appointments before the fair, meeting notes and contact records during it.'],
           ['Moscow programme', 'Client dinners, restaurant bookings and city plans.'] ] },
+        { h: 'What does it cost to exhibit in Russia?', type: 'table', p: 'We quote each item separately in writing, so you can compare it with other offers.', head: ['Item', 'What changes it?', 'How to reduce it'], rows: [['Space and registration', 'Square metres, fair, position', 'Early booking, right size'], ['Stand', 'Shell scheme or custom design', 'Shell scheme in the first year'], ['Freight and customs', 'Weight, temporary import', 'A few well-chosen samples'], ['Team costs', 'People, hotel, flights', 'Early reservation'], ['Interpreter and follow-up', 'Days and number of contacts', 'A priority buyer list']] },
         { h: 'What can you handle yourself?', type: 'table', p: 'You do not need to buy everything from us. We suggest spending your budget on the parts that are hard to do alone.', head: ['Task', 'Doing it yourself', 'Our advice'], rows: [
           ['Flights', 'Easy', 'Book them yourself'], ['Hotel', 'Possible, but price and location get harder in fair season', 'Ask us for a price too and compare'], ['Stand build', 'Needs Russian correspondence and someone on site', 'Get support'], ['Buyer meetings', 'A general interpreter may struggle with technical points', 'Use an interpreter briefed on the product'], ['Calls after the fair', 'Hard to do in Russian from abroad, and contacts go cold', 'Have them called in Russian in the first weeks'] ] },
-        { h: 'How does post-fair follow-up work?', type: 'steps', p: 'The value of a business card depends on whether someone calls in the first weeks. Our Russian-speaking team does that part.', items: [
+        { h: 'Preparation timeline', type: 'steps', p: 'Suggested timing for a first-time exhibitor.', items: [['6 months before: choose fair and format', 'See the [[calendar|2027 Moscow fair calendar]] and ask your trade body about a pavilion.'], ['4–5 months before: space and certification', 'Reserve space; start [[cert|EAC or SGR]] if your product needs it.'], ['2–3 months before: hotel, interpreter, freight', 'Ask your customs broker about temporary import or an ATA carnet for samples.'], ['1 month before: buyer appointments', 'A target list is made and invitations go out in Russian.'], ['First week after: follow-up', 'Priority buyers are called; quotations and samples are sent.']] },
+        { h: 'How does post-fair follow-up work?', type: 'steps', p: 'The value of a business card depends on whether someone calls in the first weeks. Our Russian-speaking team does that part. You can book this on its own, even if another company builds your stand; the price is quoted in writing by number of contacts.', items: [
           ['We rank the contacts', 'Using the meeting notes, we sort buyers by priority.'],
           ['We call and write in Russian', 'We speak to each buyer in their language and clarify what they need.'],
           ['We follow quotes and samples', 'We pass on your quotation and bring the questions back to you in English.'],
           ['We visit in person', 'Where needed we go to the buyer’s office or plant and arrange a visit to your factory.'],
           ['We report the outcome', 'You see regularly which stage each buyer has reached.'] ] },
         { h: 'Which Moscow fair is right for you?', type: 'text', p: ['Prodexpo and WorldFood lead for food, MosBuild for building, RosUpack for packaging and InterCHARM for cosmetics. Dates and advice are in the [[calendar|2027 Moscow fair calendar]].'] },
-        { h: 'Post-fair follow-up package', type: 'list', p: 'You can book this package on its own, even if another company builds your stand. The price is quoted in writing by number of contacts.', items: [['Business cards into a list', 'Name, company, meeting notes and priority in one table.'], ['First message and call in Russian', 'The buyer is contacted in their language with a reminder of the meeting.'], ['Quotation and sample follow-up', 'Questions reach you in English and your answers go back in Russian.'], ['Status report', 'You see regularly which stage each buyer has reached.']] },
       ],
       faq: [
+        ['Do you support companies in a national pavilion?', 'Yes. Even if stand and freight are in the pavilion package, we can provide interpreters, hotels, transfers, appointments and follow-up.'],
         ['How far ahead should I prepare?', 'We recommend at least four to six months. Good stand locations and nearby hotels fill early, and customs for samples and a Russian catalogue also take time.'],
         ['Can I book only an interpreter or only the follow-up?', 'Yes. Each service is available separately. Even if another company builds your stand, we can provide interpreting, transfers or buyer follow-up.'],
         ['Do I need a visa to attend a fair in Russia?', 'It depends on your nationality and length of stay. Check the current rule with the Russian consulate before booking; tell us your dates and we will advise on the documents the fair can provide.'],
         ['Do you cover fairs outside Moscow?', 'Our team is based in Moscow. For fairs in other cities we plan a team for the location and dates and quote separately.'],
-      ], related: ['cert', 'warehouse', 'consulting'],
+      ], related: ['stand', 'interp', 'dmc', 'cert'],
     },
     consulting: {
       slug: 'russia-market-entry-consulting', nav: 'Market entry', short: 'Russia market entry consulting', blurb: 'Market research, legal, accounting, banking, trademarks and hiring.',

@@ -82,3 +82,13 @@ Kaynak: araç üzerinden web araması. Google Türkiye ekranı değildir; gerçe
 - Rusça sonuçlarda çeviri büroları fiyat tablosu yayınlıyor.
 - Sayfaya piyasa aralığı, en kısa süre, sektör listesi ve rezervasyon adımları eklendi. Aralık iki ajansın ilan ettiği tarifedir; müşteri kendi fiyatını verince değiştirilmeli.
 - Rakibin açığı: fuar sonrası takip ve görüşme notu. Bizim ana farkımız budur.
+
+## "Rusya fuar organizasyonu" arama analizi (1 Ocak 2027)
+
+Kaynak: araç üzerinden web araması. Google Türkiye ekranıyla doğrulanmalı.
+
+- Türkçe sonuçlarda ihracatçı birliklerinin **milli katılım** duyuruları ve fuar sitelerinin Türkçe sayfaları öne çıkıyor. Birlikler rakip değil, tamamlayıcıdır: stant ve nakliye onlarda, tercüman, otel ve fuar sonrası takip bizde.
+- Öne çıkan sorular: milli veya bireysel katılım, maliyet, devlet desteği, hazırlık süresi.
+- Rusça aramada ana ifade "участие в выставке под ключ"; ajanslar etap ve bütçe bilgisi yayınlıyor.
+- Prodexpo 2027 bedeli (1.200 dolar/m² ve 540 dolar kayıt) DAİB 2026-708 sayılı sirkülerinden alındı. Her yıl güncellenmeli.
+- Fırsat: milli katılım listesi açıklanan her fuar için birlik üyelerine yönelik takip ve tercüman hizmeti.
