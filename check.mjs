@@ -14,6 +14,7 @@ for (const f of files) {
   for (const [, u] of h.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) if (!existsSync('dist' + u + (u.endsWith('/') ? 'index.html' : ''))) fail('broken link ' + u);
   if (/\[\[|undefined|NaN/.test(h)) fail('unrendered text');
   if (f === '404.html' || f.startsWith('admin/')) continue;
+  if (f.includes('/lp-')) { if (!h.includes('content="noindex')) fail('landing page must be noindex'); continue; }
   const title = h.match(/<title>(.*?)<\/title>/)[1], desc = h.match(/name="description" content="(.*?)"/)[1];
   if (title.length > 68) fail(`title ${title.length} chars`);
   if (desc.length > 175 || desc.length < 70) fail(`description ${desc.length} chars`);

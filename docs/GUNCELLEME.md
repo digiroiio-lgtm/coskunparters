@@ -27,3 +27,4 @@ Son kontrol: 1 Ocak 2027. Sayfayı güncelleyince `date` alanını da değiştir
 | Her 6 ayda bir | Özel ekonomik bölge şartları, vergi kuralları ve AB yaptırımları | `tr/en/ru.mjs`, invest |
 | Ortaklar fiyat değiştirince | Üç analiz paketinin fiyatı ve süresi: metin, `offers`, soru-cevap, başlık açıklaması | `packages.mjs`, `strategy.mjs` |
 | Her 6 ayda bir | Ozon ve Wildberries bölge payları, teslimat ücreti kuralları | `strategy.mjs` |
+| 29 Ocak 2027 | AVAR açılış sayfası: fuar bitti, `src/lp/` klasörünü ve `build.mjs` içindeki bölümü kaldırın | `src/lp/avar.mjs` |
