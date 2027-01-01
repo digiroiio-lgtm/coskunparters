@@ -25,7 +25,7 @@ form?.addEventListener('submit', (e) => {
 });
 
 // Mega menu opens on hover with a mouse; click and keyboard work everywhere.
-if (matchMedia('(hover:hover) and (min-width:78.01rem)').matches) {
+if (matchMedia('(hover:hover) and (min-width:79.91rem)').matches) {
   document.querySelectorAll('.desk .drop').forEach((d) => {
     let t;
     d.addEventListener('mouseenter', () => { clearTimeout(t); document.querySelectorAll('.desk .drop').forEach((x) => { x.open = x === d; }); });
@@ -33,3 +33,23 @@ if (matchMedia('(hover:hover) and (min-width:78.01rem)').matches) {
     d.querySelector('summary').addEventListener('click', (e) => { if (e.detail && d.open) e.preventDefault(); });
   });
 }
+
+// Delegation planner: turns the choices into a sample plan on the page and a ready message.
+const plan = document.getElementById('plan');
+plan?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const c = JSON.parse(plan.dataset.c), out = document.getElementById('plan-out'), err = plan.querySelector('.err');
+  const picked = [...plan.querySelectorAll('[name=s]:checked')].map((i) => c.services[i.value]);
+  err.hidden = picked.length > 0; err.textContent = c.none; out.hidden = !picked.length;
+  if (!picked.length) return;
+  const facts = [[c.org, plan.org.value], [c.sector, plan.sector.value.trim()], [c.size, plan.size.value], [c.support, plan.support.value], [c.when, plan.when.value.trim()]].filter(([, v]) => v);
+  const el = (t, x, kids = []) => { const n = document.createElement(t); if (x) n.textContent = x; n.append(...kids); return n; };
+  const groups = c.phases.map((h, i) => [h, picked.map((s) => s[i + 1])]);
+  const text = [`${c.title}`, ...facts.map(([a, b]) => `${a}: ${b}`), ...groups.flatMap(([h, xs]) => ['', h, ...xs.map((x) => `- ${x}`)])].join('\n');
+  const btn = (t, href, cls) => { const a = el('a', t); a.href = href; a.className = 'btn ' + cls; a.rel = 'noopener'; return a; };
+  const btns = el('div', '', [btn(c.wa, `https://wa.me/${c.waNo}?text=${encodeURIComponent(text)}`, 'gold'), btn(c.mail, `mailto:${c.to}?subject=${encodeURIComponent(c.title)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`, 'dark')]);
+  btns.className = 'btns';
+  const warn = plan.support.selectedIndex === 0 && c.warn[plan.size.selectedIndex];
+  out.replaceChildren(el('h3', c.title), el('p', facts.map(([, v]) => v).join(' · ')), ...(warn ? [el('p', warn)] : []), ...groups.flatMap(([h, xs]) => [el('h4', h), el('ul', '', xs.map((x) => el('li', x)))]), btns, el('p', c.note));
+  out.focus();
+});

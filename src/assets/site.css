@@ -128,13 +128,15 @@ textarea{resize:vertical}[aria-invalid=true]{border-color:#b3261e;box-shadow:0 0
 .facts dd a{text-decoration-thickness:1px}
 
 footer{background:#091627;color:#c5cfdd;font-size:1rem}
-footer .wrap{display:grid;grid-template-columns:3.6fr 3fr 3.4fr 3.8fr 2fr;gap:2.5rem 2rem;padding-block:4rem 2rem}
+footer .wrap{display:grid;grid-template-columns:2.8fr 2.5fr 2.5fr 2.7fr minmax(15.5rem,4.2fr) 1.7fr;gap:2.5rem 1.25rem;padding-block:4rem 2rem}
 footer h2{font-size:1rem;letter-spacing:0;color:#fff;margin-bottom:.8rem}
 footer a:not(.brand){display:block;text-decoration:none;padding-block:.28rem;overflow-wrap:anywhere}footer a:hover{color:#fff}
 footer .brand{color:var(--gold)}.f-brand p{margin-top:1.25rem;max-width:22rem}address{font-style:normal}
 .legal{grid-column:1/-1;border-top:1px solid #24364f;padding-top:1.5rem;font-size:.95rem}footer .legal a{display:inline-block;margin-left:1rem;text-decoration:underline}
 
-@media (max-width:78rem){
+@media (max-width:90rem){.top .wrap{gap:1rem}.desk{gap:1rem;font-size:.94rem}.top .btn{padding-inline:.9rem}}
+@media (max-width:86rem){.desk>a:first-of-type{display:none}}
+@media (max-width:79.9rem){
  .desk{display:none}
  .mob{display:block}.mob>summary{font:600 1rem/1 var(--head);padding:.85rem 1rem;border:2px solid var(--navy);border-radius:2px}
  .mob nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-block:1px solid var(--line);box-shadow:0 20px 30px #0d1f3626;padding:.5rem var(--gut) 1.25rem;display:grid;max-height:calc(100vh - 5rem);overflow:auto}
@@ -180,3 +182,8 @@ footer .brand{color:var(--gold)}.f-brand p{margin-top:1.25rem;max-width:22rem}ad
 @media (max-width:23rem){.lg-word{height:1.25rem}.lg-mark{height:2.2rem}.langs a{min-width:1.9rem}h1{font-size:1.9rem}}
 @media print{.top,.cta,footer nav{display:none}}
 .page-h .btns+.by{margin-top:1.5rem}.by{color:#b3c0d2;margin-top:1rem}
+#plan fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem 1.5rem}
+#plan legend{margin-bottom:.6rem;font-weight:500}
+.plan-out{margin-top:2rem;padding-top:1.5rem;border-top:1px solid currentColor;outline:0}
+.plan-out h4{margin:1.25rem 0 .4rem}.plan-out ul{margin:0;padding-left:1.2rem}.plan-out .btns{margin:1.5rem 0 1rem}
+#plan>.btn{margin-top:1.5rem}

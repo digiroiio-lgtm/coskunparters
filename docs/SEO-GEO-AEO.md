@@ -112,3 +112,20 @@ Kaynak: araç üzerinden web araması. Google Türkiye ekranıyla doğrulanmalı
 - E-vize bilgisi Rusya Dışişleri sitesinden doğrulandı (30/120 gün, 4 takvim günü). Ücret kaynaklarda çelişkili olduğu için yazılmadı.
 - Kontrol listesi her fuar döneminden önce güncellenmeli: vize, kart, SIM kart.
 - Paket tur satışı Türkiye'de seyahat acentesi belgesi gerektirebilir; satış modeli netleşmeden sitede "tur paketi" ifadesi kullanılmamalı.
+
+## UR-GE ve ticaret heyetleri kümesi (1 Ocak 2027)
+
+Dört sayfa, dört ayrı arama niyeti. Aynı niyete ikinci sayfa açılmaz.
+
+| Sayfa | Hedef ifade | Bu sayfaya bağlanan diğer ifadeler |
+|---|---|---|
+| /rusya-ticaret-heyeti-organizasyonu/ | Rusya ticaret heyeti organizasyonu | iş heyeti, sektörel heyet, alım heyeti, Moskova iş gezisi |
+| /rusya-urge-organizasyonu/ | Rusya UR-GE organizasyonu | UR-GE destekleri 2027, desteklenen giderler |
+| /moskova-b2b-gorusme-distributor-bulma/ | Rusya'da distribütör bulma | B2B, müşteri, ithalatçı, bayi bulma |
+| /rusya-ticaret-heyetleri-takvimi-2027/ | Rusya ticaret heyetleri 2027 | sektör + Moskova heyeti |
+
+- Önerilen diğer konular mevcut sayfalarda: fuar, stant, tercüman, takvim, otel ve transfer, pazara giriş.
+- UR-GE ile sektörel ticaret heyeti ayrı desteklerdir; metinlerde karıştırılmaz.
+- Heyet takvimi haftalık kontrol edilmeli: İTHİB, İHKİB, İDMİB, BAİB, GAİB, AKİB, OAİB, UİB, İMMİB, EİB, DKİB, DAİB ve TİM duyuruları.
+- UR-GE tutarları 2026 değeridir. 2027 tablosu yayımlanınca güncellenir.
+- Yazılmayanlar: kaynağı doğrulanamayan heyet sonuç rakamları, hizmet fiyatı, referans ve birlik ortaklığı.

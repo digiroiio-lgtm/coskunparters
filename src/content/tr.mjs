@@ -14,7 +14,7 @@ export default {
   },
   form: {
     h: 'Talep formu', name: 'Adınız soyadınız', company: 'Firma', contact: 'Telefon veya e-posta', topic: 'Konu', message: 'Ürününüz ve hedefiniz',
-    topics: ['Fuar katılımı', 'Şirket kuruluşu', 'Sertifikasyon (EAC / SGR)', 'Chestny Znak', 'Depolama ve online satış', 'Üretim yatırımı ve teşvik', 'Diğer'],
+    topics: ['Fuar katılımı', 'Ticaret heyeti / UR-GE', 'Şirket kuruluşu', 'Sertifikasyon (EAC / SGR)', 'Chestny Znak', 'Depolama ve online satış', 'Üretim yatırımı ve teşvik', 'Diğer'],
     wa: 'WhatsApp ile gönder', mail: 'E-posta ile gönder',
     note: 'Form sitede kaydedilmez. Butona bastığınızda yazdıklarınız WhatsApp veya e-posta uygulamanızda hazır mesaj olarak açılır; göndermek size kalır.',
     required: 'Lütfen adınızı ve mesajınızı yazın.', intro: 'Merhaba, web sitenizden yazıyorum.',

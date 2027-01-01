@@ -14,7 +14,7 @@ export default {
   },
   form: {
     h: 'Enquiry form', name: 'Your name', company: 'Company', contact: 'Phone or email', topic: 'Topic', message: 'Your product and goal',
-    topics: ['Trade fair participation', 'Company formation', 'Certification (EAC / SGR)', 'Chestny Znak', 'Warehousing and online sales', 'Manufacturing investment', 'Other'],
+    topics: ['Trade fair participation', 'Trade delegation', 'Company formation', 'Certification (EAC / SGR)', 'Chestny Znak', 'Warehousing and online sales', 'Manufacturing investment', 'Other'],
     wa: 'Send via WhatsApp', mail: 'Send via email',
     note: 'The form is not stored on this site. The buttons open your WhatsApp or email app with the message ready; sending it is up to you.',
     required: 'Please enter your name and a message.', intro: 'Hello, I am writing from your website.',
