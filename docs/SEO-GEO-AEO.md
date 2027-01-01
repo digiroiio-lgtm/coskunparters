@@ -102,3 +102,13 @@ Kaynak: araç üzerinden web araması ve resmî metinler (ТР ТС 021/2011 mad
 - **Süre düzeltildi:** resmî inceleme en çok 30 takvim günü, test 2–6 hafta. "6–8 ay" yalnızca eksik dosya veya formül değişikliği olan işler için kullanılır.
 - Yabancı üretici kendi adına başvuramaz. Rakiplerin çoğu bunu açık yazmıyor.
 - Kozmetik listesi (ТР ТС 009/2011 ek 12) 2024 ve 2025 kararlarıyla değişti; yayından önce belgelendirme uzmanı teyit etmeli.
+
+## "Moskova fuar oteli / transfer" arama analizi (1 Ocak 2027)
+
+Kaynak: araç üzerinden web araması. Google Türkiye ekranıyla doğrulanmalı.
+
+- Türkçe sonuçlarda Türkiye merkezli **fuar turu** acenteleri baskın (uçak, otel, vize paketi). "DMC" kelimesi sonuçlarda geçmiyor; bu yüzden H1 "fuar oteli, transfer, karşılama", DMC yalnızca açıklamada.
+- Ayrışma: Moskova'daki yerel ekip, kalem kalem teklif, fuar içi destek.
+- E-vize bilgisi Rusya Dışişleri sitesinden doğrulandı (30/120 gün, 4 takvim günü). Ücret kaynaklarda çelişkili olduğu için yazılmadı.
+- Kontrol listesi her fuar döneminden önce güncellenmeli: vize, kart, SIM kart.
+- Paket tur satışı Türkiye'de seyahat acentesi belgesi gerektirebilir; satış modeli netleşmeden sitede "tur paketi" ifadesi kullanılmamalı.
