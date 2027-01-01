@@ -66,10 +66,12 @@ export default {
           ['Stand planning and build', 'Layout, design coordination, build and dismantling supervision.'],
           ['Equipment and catering', 'TV screen, coffee machine and supplies for the guest area.'],
           ['Hotel and transfers', 'Suitable rooms at the hotels we work with, airport pick-up and daily transport.'],
-          ['Interpreters', 'Bilingual welcome staff, or a meeting interpreter briefed on your technical details.'],
-          ['Stand team', 'Hostesses, stand staff and promoters on request.'],
+          ['Interpreters', 'People with native-level Russian and Turkish, plus English, briefed on your technical details in advance.'],
+          ['Stand team', 'Our own team is at the fair in person. Hostesses, stand staff and promoters are added as needed.'],
           ['Buyer meetings', 'Appointments before the fair, meeting notes and contact records during it.'],
           ['Moscow programme', 'Client dinners, restaurant bookings and city plans.'] ] },
+        { h: 'What can you handle yourself?', type: 'table', p: 'You do not need to buy everything from us. We suggest spending your budget on the parts that are hard to do alone.', head: ['Task', 'Doing it yourself', 'Our advice'], rows: [
+          ['Flights', 'Easy', 'Book them yourself'], ['Hotel', 'Possible, but price and location get harder in fair season', 'Ask us for a price too and compare'], ['Stand build', 'Needs Russian correspondence and someone on site', 'Get support'], ['Buyer meetings', 'A general interpreter may struggle with technical points', 'Use an interpreter briefed on the product'], ['Calls after the fair', 'Hard to do in Russian from abroad, and contacts go cold', 'Have them called in Russian in the first weeks'] ] },
         { h: 'How does post-fair follow-up work?', type: 'steps', p: 'The value of a business card depends on whether someone calls in the first weeks. Our Russian-speaking team does that part.', items: [
           ['We rank the contacts', 'Using the meeting notes, we sort buyers by priority.'],
           ['We call and write in Russian', 'We speak to each buyer in their language and clarify what they need.'],

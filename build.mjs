@@ -122,6 +122,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="description"
 ${langs.map((M) => `<link rel="alternate" hreflang="${M.lang}" href="${abs(pathOf(M))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${abs(pathOf(tr))}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${cfg.brand}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${L.locale}">${langs.filter((M) => M !== L).map((M) => `<meta property="og:locale:alternate" content="${M.locale}">`).join('')}<meta property="og:image" content="${abs(`/assets/og-${L.lang}.png`)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 ${gt ? ld(GT.schema(L, gt, abs)) : schema(L, k)}`}
+${cfg.yandexVerification ? `<meta name="yandex-verification" content="${esc(cfg.yandexVerification)}">` : ''}${cfg.googleVerification ? `<meta name="google-site-verification" content="${esc(cfg.googleVerification)}">` : ''}
 <meta name="theme-color" content="#0d1f36"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${fonts}<link rel="stylesheet" href="/assets/site.css?v=${cssV}">${gt || k === 'home' ? `<link rel="stylesheet" href="/assets/gt.css?v=${gcssV}">` : ''}${gt ? `<script src="/assets/gt.js?v=${gjsV}" defer></script>` : ''}<script src="/assets/site.js?v=${jsV}" defer></script></head>
 <body${gt ? ' class="gt"' : ''}><a class="skip" href="#main">${esc(u.skip)}</a>
@@ -176,7 +177,8 @@ for (const L of langs) for (const [g, f] of Object.entries(groups)) {
   writeFileSync(out + maps.at(-1), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 }
 writeFileSync(out + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${maps.map((m) => `<sitemap><loc>${abs(m)}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
-writeFileSync(out + '/robots.txt', `# Search engines and AI assistants are welcome.\nUser-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ${cfg.url}/sitemap.xml\n`);
+writeFileSync(`${out}/${cfg.indexNowKey}.txt`, cfg.indexNowKey);
+writeFileSync(out + '/robots.txt', `# Search engines and AI assistants are welcome.\nUser-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nClean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&gclid&region\n\nSitemap: ${cfg.url}/sitemap.xml\n`);
 const llmsHead = `# ${cfg.brand}\n\n> ${en.pages.home.lead}\n\n- Office: ${en.ui.address.join(', ')}\n- Phone: ${cfg.phones.ru[1]} (Russia), ${cfg.phones.tr[1]} (Turkey, WhatsApp)\n- Email: ${cfg.emails.join(', ')}\n- Languages: Turkish, English, Russian\n`;
 const llmsList = (L) => `## ${L.name}\n\n${keys.filter((k) => k !== 'privacy').map((k) => `- [${L.pages[k].h1}](${abs(path(L, k))}): ${L.pages[k].desc}`).join('\n')}\n\n### Global Trading (${L.name})\n\n${gtKeys.map((k) => `- [${GT.meta(L, k)[0].split(' | ')[0]}](${abs(GT.url(L, k))}): ${GT.meta(L, k)[1]}`).join('\n')}`;
 writeFileSync(out + '/llms.txt', `${llmsHead}\n${langs.map(llmsList).join('\n\n')}\n`);

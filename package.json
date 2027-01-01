@@ -10,7 +10,8 @@
     "check": "node check.mjs",
     "dev": "node build.mjs && node scripts/dev.mjs",
     "migrate": "node scripts/migrate.mjs",
-    "test": "node --test --test-force-exit test/*.test.mjs"
+    "test": "node --test --test-force-exit test/*.test.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "pg": "^8.13.0"

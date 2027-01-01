@@ -37,10 +37,14 @@ test('api end to end', { skip: !DB && 'TEST_DATABASE_URL not set' }, async (t) =
   });
   await t.test('pipeline is blocked until compliance approves', async () => {
     const list = (await mgr('GET', 'admin/opportunities')).j; assert.equal(list.length >= 10, true); id = list.find((x) => x.product === 'Ayçiçek Yağı').id;
-    assert.equal((await mgr('PATCH', `admin/opportunities/${id}`, { supplier_id: sup, unit_price: 900, commission_type: 'percentage', commission_rate: 2, currency: 'EUR' })).j.expected_revenue, 9000);
-    assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 4 })).s, 200); const b = await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 5 }); assert.equal(b.s, 409); assert.equal(b.j.reasons.length, 15);
+    assert.equal((await mgr('PATCH', `admin/opportunities/${id}`, { supplier_id: sup, unit_price: 900, commission_type: 'percentage', commission_rate: 2, currency: 'EUR', production_country: 'Rusya' })).j.expected_revenue, 9000);
+    assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 4 })).s, 200); const b = await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 5 }); assert.equal(b.s, 409); assert.equal(b.j.reasons.length, 16);
     assert.equal((await mgr('POST', `admin/opportunities/${id}/check`, { check_key: CHECKS[0], status: 'Approved', evidence: 'x' })).s, 403); assert.equal((await cmp('POST', `admin/opportunities/${id}/check`, { check_key: CHECKS[0], status: 'Approved' })).j.error, 'evidence_required');
+    await mgr('PATCH', `admin/opportunities/${id}`, { declared_origin: 'Türkiye' });
     for (const k of CHECKS) assert.equal((await cmp('POST', `admin/opportunities/${id}/check`, { check_key: k, status: 'Approved', evidence: 'doc 1' })).s, 200);
+    assert.deepEqual((await adm('POST', `admin/opportunities/${id}/stage`, { stage: 6 })).j.reasons, ['origin:mismatch'], 'even an admin cannot pass a false origin');
+    await mgr('PATCH', `admin/opportunities/${id}`, { declared_origin: 'Rusya' }); assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 6 })).j.reasons.length, 15, 'origin change resets approvals');
+    for (const k of CHECKS) await cmp('POST', `admin/opportunities/${id}/check`, { check_key: k, status: 'Approved', evidence: 'doc 2' });
     assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 6 })).s, 200); assert.deepEqual((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 10 })).j.reasons, ['supplier:not_authorized']);
     assert.equal((await cmp('PATCH', `admin/suppliers/${sup}`, { status: 'Authorized', compliance_status: 'Approved', authorization_date: '2026-12-01', authorization_ref: 'A-1' })).s, 200); assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 10 })).s, 200);
     await mgr('PATCH', `admin/opportunities/${id}`, { destination: 'Elsewhere' }); assert.equal((await mgr('POST', `admin/opportunities/${id}/stage`, { stage: 11 })).j.reasons.length, 15, 'new destination resets approvals');
@@ -50,7 +54,7 @@ test('api end to end', { skip: !DB && 'TEST_DATABASE_URL not set' }, async (t) =
     await mgr('POST', 'admin/fx', { currency: 'EUR', usd_per_unit: 1.1, source: 'test', rate_date: '2026-12-30' }); d = (await adm('GET', 'admin/dashboard')).j; assert.equal(d.trade_volume.usd, 495000); assert.equal(d.rates.EUR.rate_date, '2026-12-30');
   });
   await t.test('products', async () => {
-    assert.equal((await adm('GET', 'admin/products')).j.length, 57); assert.equal((await mgr('PATCH', 'admin/products/plywood', { status: 'sourcing' })).s, 403); assert.deepEqual((await cmp('PATCH', 'admin/products/plywood', { status: 'sourcing' })).j.reasons, ['page_content_incomplete']);
+    assert.equal((await adm('GET', 'admin/products')).j.length, 62); assert.equal((await mgr('PATCH', 'admin/products/plywood', { status: 'sourcing' })).s, 403); assert.deepEqual((await cmp('PATCH', 'admin/products/plywood', { status: 'sourcing' })).j.reasons, ['page_content_incomplete']);
     assert.ok((await cmp('PATCH', 'admin/products/medical-equipment', { status: 'sourcing' })).j.reasons.includes('product_locked')); assert.deepEqual((await cmp('PATCH', 'admin/products/sunflower-meal', { status: 'verified' })).j.reasons, ['authorized_supplier_required']);
     assert.equal((await cmp('PATCH', 'admin/products/sunflower-oil', { status: 'verified', supplier_id: sup, facts: { origin: 'Russia', packaging: ['Flexitank', 'IBC'] } })).s, 200);
   });

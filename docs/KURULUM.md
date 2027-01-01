@@ -20,7 +20,7 @@ Veritabanı bağlanana kadar teklif formu kayıt yapmaz; ziyaretçiye bunu açı
 | `DEPLOY_HOOK_URL` | Paneldeki "Siteyi güncelle" düğmesi (Settings → Git → Deploy Hooks) | Önerilir |
 
 ## 3. Yeniden yayınlama
-**Deployments → Redeploy**. Tablolar ve 57 ürün kaydı otomatik oluşur; mevcut kayıtların üzerine yazılmaz.
+**Deployments → Redeploy**. Tablolar ve 62 ürün kaydı otomatik oluşur; mevcut kayıtların üzerine yazılmaz.
 
 ## 4. İlk yönetici
 1. `/admin/#kurulum` adresini açın.
@@ -37,7 +37,8 @@ Veritabanı bağlanana kadar teklif formu kayıt yapmaz; ziyaretçiye bunu açı
 
 ## Sistemin zorladığı kurallar
 - 15 uygunluk kontrolü onaylanmadan fırsat "Teklif hazırlığı" aşamasına geçmez. Onay için kanıt yazılması gerekir.
-- Alıcı, tedarikçi, ürün veya varış ülkesi değişirse onaylar sıfırlanır.
+- Alıcı, tedarikçi, ürün, varış, menşe, transit veya ödeyen taraf değişirse onaylar sıfırlanır.
+- Beyan edilen menşe üretim ülkesinden farklıysa fırsat ilerlemez; yönetici dahil kimse bu engeli aşamaz. Transit geçiş veya yeniden faturalama menşeyi değiştirmez.
 - "Sözleşme" ve sonrası için tedarikçinin yazılı yetkisi kayıtlı olmalıdır.
 - Kilitli ürünler (metal alt ürünleri, endüstriyel, medikal, petrol sahası) uygunluk rolü kilidi açmadan yayınlanamaz.
 - "Doğrulanmış" ürün için yetkili tedarikçi gerekir.

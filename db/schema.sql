@@ -31,3 +31,9 @@ CREATE TABLE IF NOT EXISTS files (id SERIAL PRIMARY KEY, owner_type TEXT NOT NUL
 CREATE TABLE IF NOT EXISTS fx_rates (currency TEXT NOT NULL, usd_per_unit NUMERIC(18,8) NOT NULL CHECK (usd_per_unit > 0), source TEXT NOT NULL, rate_date DATE NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (currency, rate_date));
 CREATE TABLE IF NOT EXISTS audit_log (id BIGSERIAL PRIMARY KEY, at TIMESTAMPTZ NOT NULL DEFAULT now(), user_id INT, actor TEXT NOT NULL, action TEXT NOT NULL, entity TEXT NOT NULL, entity_id TEXT, changes JSONB);
 CREATE INDEX IF NOT EXISTS audit_entity ON audit_log (entity, entity_id);
+
+-- Origin and payment transparency
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS production_country TEXT;
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS declared_origin TEXT;
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS transit_countries TEXT;
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS payer TEXT;

@@ -67,10 +67,12 @@ export default {
           ['Stant planlama ve kurulum', 'Yerleşim planı, tasarım koordinasyonu, kurulum ve söküm takibi.'],
           ['Ekipman ve ikram', 'TV ekranı, kahve makinesi ve misafir alanı için ihtiyaç duyulan malzemeler.'],
           ['Otel ve transfer', 'Birlikte çalıştığımız otellerde fuar alanına uygun konaklama, havalimanı karşılama ve günlük ulaşım.'],
-          ['Tercüman', 'Karşılama için iki dilli destek veya ürününüzün teknik bilgisine hazırlanmış görüşme tercümanı.'],
-          ['Stant ekibi', 'Hostes, stant görevlisi ve talep ederseniz tanıtım ekibi.'],
+          ['Tercüman', 'Türkçe ve Rusçayı ana dil düzeyinde konuşan, ürününüzün teknik bilgisine önceden hazırlanan kişiler.'],
+          ['Stant ekibi', 'Ekibimiz fuarda bizzat bulunur. İhtiyaca göre hostes, stant görevlisi ve tanıtım ekibi eklenir.'],
           ['Alıcı görüşmeleri', 'Fuar öncesi randevu, fuar sırasında görüşme notu ve kontak kaydı.'],
           ['Moskova programı', 'Müşteri yemeği, restoran rezervasyonu ve şehir programı.'] ] },
+        { h: 'Hangi işleri kendiniz yapabilirsiniz?', type: 'table', p: 'Her kalemi bizden almanız gerekmez. Bütçenizi, tek başına zor olan işlere ayırmanızı öneririz.', head: ['İş', 'Kendiniz yaparsanız', 'Önerimiz'], rows: [
+          ['Uçak bileti', 'Kolay', 'Kendiniz alın'], ['Otel', 'Mümkün, ancak fuar döneminde fiyat ve konum zorlaşır', 'Bizden de fiyat isteyin, karşılaştırın'], ['Stant kurulumu', 'Rusça yazışma ve sahada takip gerekir', 'Destek alın'], ['Alıcı görüşmeleri', 'Genel tercüman teknik konularda yetersiz kalabilir', 'Ürüne hazırlanmış tercüman kullanın'], ['Fuar sonrası arama', 'Türkiye’den Rusça takip zordur, kontaklar soğur', 'İlk haftalarda Rusça aratın'] ] },
         { h: 'Fuar sonrası müşteri takibi nasıl yapılır?', type: 'steps', p: 'Fuarda toplanan kartvizitlerin değeri, ilk haftalarda aranıp aranmadığına bağlıdır. Bu aşamayı Rusça konuşan ekibimiz yürütür.', items: [
           ['Kontakları sıralarız', 'Görüşme notlarına bakıp alıcıları önceliğe göre ayırırız.'],
           ['Rusça arar ve yazarız', 'Her alıcıyla kendi dilinde görüşür, ihtiyacını netleştiririz.'],

@@ -21,9 +21,14 @@ export function money(o) {
 }
 
 // Returns the reasons a move is not allowed; an empty list means it may proceed.
-export function blockers(to, checks, supplier) {
+const norm = (v) => (v ?? '').trim().toLocaleLowerCase('tr').replace(/\s+/g, ' ');
+export function blockers(to, checks, supplier, deal = {}) {
   if (to === LOST || to <= 4) return [];
   const out = CHECKS.filter((k) => checks[k] !== 'Approved').map((k) => `check:${k}`);
+  // Origin follows real production. No approval can override a mismatch: transit or re-invoicing does not change origin.
+  if (!norm(deal.production_country) || !norm(deal.declared_origin)) out.push('origin:missing');
+  else if (norm(deal.production_country) !== norm(deal.declared_origin)) out.push('origin:mismatch');
+  if (norm(deal.payer) && norm(deal.payer) !== norm(deal.buyer) && checks.banking_eligibility !== 'Approved') out.push('payer:third_party');
   if (!supplier) out.push('supplier:missing');
   else if (!(to >= 9 ? ['Authorized', 'Active'] : ['Verified', 'Authorized', 'Active']).includes(supplier.status)) out.push(to >= 9 ? 'supplier:not_authorized' : 'supplier:not_verified');
   return out;

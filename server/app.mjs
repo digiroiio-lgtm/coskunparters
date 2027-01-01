@@ -165,7 +165,7 @@ const t = (max) => (v) => str(v, max), num = (v) => { if (v === '' || v == null)
 const int = (v) => (v === '' || v == null ? null : Number.isInteger(Number(v)) && Number(v) >= 0 ? Number(v) : null), bool = (v) => v === true || v === 'true', one = (xs) => (v) => { if (!xs.includes(v)) throw new Http(400, 'invalid_option'); return v; };
 const optOne = (xs) => (v) => (v === '' || v == null ? null : one(xs)(v));
 const SUP = { legal_name: t(200), trading_name: t(200), country: t(80), region: t(120), city: t(120), website: t(200), product_portfolio: t(4000), production_capacity: t(300), export_capacity: t(300), certifications: t(1000), moq: t(200), private_label: (v) => (v === '' || v == null ? null : bool(v)), available_markets: t(1000), commercial_contact: t(1000), status: one(['Potential', 'Contacted', 'Under Review', 'Verified', 'Authorized', 'Active', 'Suspended']), verification_status: one(CHECK_STATUS), compliance_status: one(CHECK_STATUS), authorization_date: date, authorization_ref: t(300), internal_notes: t(8000) };
-const OPP = { title: t(200), buyer: t(200), supplier_id: int, product: t(200), destination: t(120), quantity: num, unit: optOne(UNITS), currency: one(['USD', 'EUR', 'GBP', 'TRY', 'RUB', 'AED', 'CNY']), unit_price: num, commission_type: optOne(['percentage', 'fixed', 'per_mt', 'per_cbm', 'retainer', 'mixed']), commission_rate: num, commission_fixed: num, retainer_months: int, actual_revenue: num, trade_costs: num, manager_id: int, next_action: t(500), follow_up: date, notes: t(8000), lost_reason: t(500) };
+const OPP = { title: t(200), buyer: t(200), supplier_id: int, product: t(200), destination: t(120), production_country: t(80), declared_origin: t(80), transit_countries: t(300), payer: t(200), quantity: num, unit: optOne(UNITS), currency: one(['USD', 'EUR', 'GBP', 'TRY', 'RUB', 'AED', 'CNY']), unit_price: num, commission_type: optOne(['percentage', 'fixed', 'per_mt', 'per_cbm', 'retainer', 'mixed']), commission_rate: num, commission_fixed: num, retainer_months: int, actual_revenue: num, trade_costs: num, manager_id: int, next_action: t(500), follow_up: date, notes: t(8000), lost_reason: t(500) };
 const obj = (v) => { if (v == null || v === '') return null; if (typeof v === 'string') { try { v = JSON.parse(v); } catch { throw new Http(400, 'bad_json'); } } if (typeof v !== 'object' || Array.isArray(v)) throw new Http(400, 'bad_json'); return v; };
 const FACTS = ['origin', 'manufacturer', 'packaging', 'moq', 'capacity', 'certifications', 'documents', 'privateLabel'];
 const facts = (v) => { const o = obj(v) ?? {}, bad = Object.keys(o).filter((k) => !FACTS.includes(k)); if (bad.length) throw new Http(400, 'unknown_fact', { fields: bad }); for (const x of Object.values(o)) if (![x].flat().every((y) => y === null || ['string', 'number'].includes(typeof y))) throw new Http(400, 'invalid'); return o; };
@@ -208,7 +208,7 @@ async function saveOpp(user, id, b) {
     const cur = id ? (await run('SELECT * FROM opportunities WHERE id=$1 FOR UPDATE', [id]))[0] : {}; if (id && !cur) throw new Http(404, 'not_found');
     need({ ...cur, ...v }, ['title', 'buyer']); const d = diff(cur, v);
     // Changing who supplies or where it goes invalidates earlier approvals.
-    const reset = id && ['supplier_id', 'product', 'destination', 'buyer'].filter((k) => k in d);
+    const reset = id && ['supplier_id', 'product', 'destination', 'buyer', 'production_country', 'declared_origin', 'transit_countries', 'payer'].filter((k) => k in d);
     const [r] = id ? (cols(v).length ? await run(`UPDATE opportunities SET ${setSql(v, 2)}, updated_at=now() WHERE id=$1 RETURNING *`, [id, ...dbv(v)]) : [cur]) : await run(`INSERT INTO opportunities (${cols(v)}) VALUES (${cols(v).map((_, i) => '$' + (i + 1))}) RETURNING *`, dbv(v));
     if (!id) for (const k of CHECKS) await run('INSERT INTO compliance_checks (opportunity_id,check_key) VALUES ($1,$2)', [r.id, k]);
     if (reset?.length) { const n = await run("UPDATE compliance_checks SET status='Pending', checked_by=NULL, checked_at=NULL WHERE opportunity_id=$1 AND status='Approved' RETURNING check_key", [id]); if (n.length) await log(run, user, 'compliance_reset', 'opportunity', id, { because: reset }); }
@@ -220,7 +220,7 @@ async function moveOpp(user, id, b) {
   return tx(async (run) => {
     const [o] = await run('SELECT * FROM opportunities WHERE id=$1 FOR UPDATE', [id]); if (!o) throw new Http(404, 'not_found');
     const ch = Object.fromEntries((await run('SELECT check_key,status FROM compliance_checks WHERE opportunity_id=$1', [id])).map((c) => [c.check_key, c.status]));
-    const sup = o.supplier_id && (await run('SELECT status FROM suppliers WHERE id=$1', [o.supplier_id]))[0], bl = blockers(to, ch, sup);
+    const sup = o.supplier_id && (await run('SELECT status FROM suppliers WHERE id=$1', [o.supplier_id]))[0], bl = blockers(to, ch, sup, o);
     if (bl.length) throw new Http(409, 'blocked', { reasons: bl });
     if (to === LOST && !str(b.lost_reason) && !o.lost_reason) throw new Http(400, 'lost_reason_required');
     if (to === 14 && o.actual_revenue == null) throw new Http(400, 'actual_revenue_required');

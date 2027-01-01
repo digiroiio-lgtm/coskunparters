@@ -13,9 +13,15 @@ test('commission models', () => {
 });
 test('compliance gate', () => {
   const ok = Object.fromEntries(CHECKS.map((k) => [k, 'Approved']));
-  assert.deepEqual(blockers(4, {}, null), []); assert.equal(blockers(5, {}, null).length, 16); assert.deepEqual(blockers(16, {}, null), []);
-  assert.deepEqual(blockers(8, ok, { status: 'Verified' }), []); assert.deepEqual(blockers(9, ok, { status: 'Verified' }), ['supplier:not_authorized']);
-  assert.deepEqual(blockers(5, { ...ok, sanctions_screening: 'Restricted' }, { status: 'Active' }), ['check:sanctions_screening']);
+  const d = { buyer: 'B', production_country: 'Rusya', declared_origin: ' rusya ' };
+  assert.deepEqual(blockers(4, {}, null), []); assert.equal(blockers(5, {}, null, d).length, 16); assert.deepEqual(blockers(16, {}, null), []);
+  assert.deepEqual(blockers(8, ok, { status: 'Verified' }, d), []); assert.deepEqual(blockers(9, ok, { status: 'Verified' }, d), ['supplier:not_authorized']);
+  assert.deepEqual(blockers(5, { ...ok, sanctions_screening: 'Restricted' }, { status: 'Active' }, d), ['check:sanctions_screening']);
+  const act = { status: 'Active' };
+  assert.deepEqual(blockers(5, ok, act, { ...d, declared_origin: '' }), ['origin:missing']);
+  assert.deepEqual(blockers(12, ok, act, { ...d, declared_origin: 'Türkiye', transit_countries: 'Türkiye' }), ['origin:mismatch'], 'full approval does not override a false origin');
+  assert.deepEqual(blockers(5, { ...ok, banking_eligibility: 'Pending' }, act, { ...d, payer: 'C' }), ['check:banking_eligibility', 'payer:third_party']);
+  assert.deepEqual(blockers(5, ok, act, { ...d, payer: 'C' }), []);
 });
 test('supplier and product publication', () => {
   assert.equal(supplierBlockers({ status: 'Authorized', verification_status: 'Approved', compliance_status: 'Approved' })[0], 'written_authorization_missing');
