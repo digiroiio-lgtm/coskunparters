@@ -6,21 +6,31 @@ document.addEventListener('keydown', (e) => {
   menus.forEach((m) => { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
 });
 
-// Enquiry form: composes a message and opens WhatsApp or the email app. Nothing is sent to a server.
+// Contact form. "Send" posts to Formspree where the page has an address for it (data-fs); the other buttons open WhatsApp or the email app.
 const form = document.getElementById('lead');
-form?.addEventListener('submit', (e) => {
+form?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const err = form.querySelector('.err');
-  const bad = [...form.querySelectorAll('[required]')].filter((i) => !i.value.trim());
-  form.querySelectorAll('[required]').forEach((i) => i.setAttribute('aria-invalid', bad.includes(i)));
-  err.hidden = !bad.length;
-  if (bad.length) { err.textContent = form.dataset.required; bad[0].focus(); return; }
+  const d = form.dataset, err = form.querySelector('.err'), ok = form.querySelector('.res'), via = e.submitter?.value ?? 'wa', web = via === 'web';
+  const all = [...form.querySelectorAll('[required]')], bad = all.filter((i) => (web || !i.hasAttribute('data-web')) && (i.type === 'checkbox' ? !i.checked : !i.value.trim()));
+  all.forEach((i) => i.setAttribute('aria-invalid', bad.includes(i)));
+  err.hidden = !bad.length; if (ok) ok.hidden = true;
+  if (bad.length) { err.textContent = web ? d.requiredWeb : d.required; bad[0].focus(); return; }
   const lines = [...form.querySelectorAll('[data-l]')].filter((i) => i.value.trim()).map((i) => `${i.dataset.l}: ${i.value.trim()}`);
-  const text = [form.dataset.intro, '', ...lines].join('\n');
-  if (e.submitter?.value === 'mail') {
-    location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent('Coskun Partners – ' + form.topic.value)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
+  const text = [d.intro, '', ...lines].join('\n');
+  if (web) {
+    const b = e.submitter, label = b.textContent, c = form.contact.value.trim(), mail = /^\S+@\S+\.\S+$/.test(c);
+    b.disabled = true; b.textContent = d.sending;
+    let sent = false;
+    try {
+      const r = await fetch(d.fs, { method: 'POST', headers: { accept: 'application/json', 'content-type': 'application/json' }, body: JSON.stringify({ _subject: `İletişim formu: ${form.topic.value} – ${form.elements.name.value.trim()}`, _gotcha: form.fax.value, ...(mail ? { email: c } : {}), Form: 'İletişim formu', 'Ad soyad': form.elements.name.value.trim(), Firma: form.company.value.trim(), İletişim: c, Konu: form.topic.value, Mesaj: form.message.value.trim(), Dil: document.documentElement.lang, Sayfa: location.href.split('?')[0] }) });
+      sent = r.ok;
+    } catch {}
+    b.disabled = false; b.textContent = label;
+    if (sent) { form.reset(); ok.hidden = false; ok.focus(); } else { err.textContent = d.fail; err.hidden = false; form.querySelector('[value=mail]').hidden = false; }
+  } else if (via === 'mail') {
+    location.href = `mailto:${d.mail}?subject=${encodeURIComponent('Coskun Partners – ' + form.topic.value)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
   } else {
-    window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    window.open(`https://wa.me/${d.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
 });
 

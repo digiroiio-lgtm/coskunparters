@@ -73,6 +73,18 @@ const dataEl = $('#gtd'), D = dataEl && JSON.parse(dataEl.textContent);
 const node = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const readFile = (f) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok({ name: f.name, data: r.result.split(',')[1] }); r.onerror = no; r.readAsDataURL(f); });
 
+// Formspree: the office gets one readable email per form. Labels are Turkish because the office reads them.
+const refNo = () => `CP-${new Date().toISOString().slice(2, 10).replaceAll('-', '')}-${[...crypto.getRandomValues(new Uint8Array(4))].map((n) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n % 32]).join('')}`;
+const FORM = { submit_rfq: 'Teklif talebi', submit_lead: 'Kısa form', supplier_application: 'Tedarikçi başvurusu' };
+function mailBody(event, number, v, text) {
+  const mail = v.email || (/^\S+@\S+\.\S+$/.test(v.contact || '') ? v.contact : ''), who = v.company || v.full_name || '';
+  return {
+    _subject: `${FORM[event]} ${number}: ${who}`, _gotcha: v.fax || '', ...(mail ? { email: mail } : {}),
+    'Talep no': number, Form: FORM[event], 'Ad soyad': v.full_name || '', ...(v.company ? { Firma: v.company } : {}), ...(v.phone || v.contact ? { İletişim: v.phone || v.contact } : {}),
+    Talep: text, Dil: lang, Sayfa: location.href.split('?')[0], Kaynak: Object.entries(src).filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`).join(', '),
+  };
+}
+
 function wire(form, endpoint, event, collect, asText) {
   const err = $('.err', form), res = $('.res', form), btn = $('button:not([type])', form), id = crypto.randomUUID();
   let started = false; form.addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); if (!started) { started = true; if (event === 'submit_rfq') track('start_rfq'); } });
@@ -87,9 +99,15 @@ function wire(form, endpoint, event, collect, asText) {
     const label = btn.textContent; btn.disabled = true; btn.textContent = D.t.sending;
     let r = { status: 0 }, j = {};
     try {
-      if (file) body.file = await readFile(file);
-      r = await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, lang, source: src, request_id: id, page: location.pathname }) });
-      j = await r.json();
+      if (D.fs) {
+        const number = refNo();
+        r = await fetch(D.fs, { method: 'POST', headers: { accept: 'application/json', 'content-type': 'application/json' }, body: JSON.stringify(mailBody(event, number, body, asText(body))) });
+        if (r.ok) { r = { status: 201 }; j = { number }; }
+      } else if (D.api) {
+        if (file) body.file = await readFile(file);
+        r = await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, lang, source: src, request_id: id, page: location.pathname }) });
+        j = await r.json();
+      } else r = { status: 503 };
     } catch {}
     btn.disabled = false; btn.textContent = label; res.replaceChildren(); res.className = 'res'; res.hidden = false;
     if (r.status === 201 && j.number) {

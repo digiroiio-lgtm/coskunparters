@@ -8,6 +8,12 @@ export default {
   // Who receives WhatsApp messages and calls from each language. Change the rule here only.
   route: { tr: 'bora', en: 'bora', ru: 'ismet' },
   people: { bora: { phone: ['+905327939822', '+90 532 793 98 22'], email: 'bora@coskunpartners.com.tr' }, ismet: { phone: ['+79255894397', '+7 925 589 43 97'], email: 'ismet@coskunpartners.com.tr' } },
+  // Where the forms go. `langs`: languages whose forms are sent to Formspree (servers in the USA).
+  // Russian is left out on purpose: Russian law wants personal data of its citizens stored in Russia first.
+  // Add 'ru' only after the client's lawyer approves. Without Formspree a form offers WhatsApp and email.
+  formspree: { url: 'https://formspree.io/f/myejvqzk', langs: ['tr', 'en'] },
+  // true = forms use our own /api/ and database instead, for every language without Formspree. Needs docs/KURULUM.md.
+  formApi: false,
   // Codes from Yandex Webmaster and Google Search Console. Leave empty until you have them.
   yandexVerification: '',
   googleVerification: '',

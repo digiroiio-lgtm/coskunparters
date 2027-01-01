@@ -15,7 +15,7 @@ export default {
     h: 'Talep formu', name: 'Adınız soyadınız', company: 'Firma', contact: 'Telefon veya e-posta', topic: 'Konu', message: 'Ürününüz ve hedefiniz',
     topics: ['Fuar katılımı', 'Ticaret heyeti / UR-GE', 'Şirket kuruluşu', 'Sertifikasyon (EAC / SGR)', 'Chestny Znak', 'Depolama ve online satış', 'Üretim yatırımı ve teşvik', 'Diğer'],
     wa: 'WhatsApp ile gönder', mail: 'E-posta ile gönder',
-    note: 'Form sitede kaydedilmez. Butona bastığınızda yazdıklarınız WhatsApp veya e-posta uygulamanızda hazır mesaj olarak açılır; göndermek size kalır.',
+    note: '“Gönder” düğmesi mesajınızı form hizmetimiz Formspree üzerinden bize iletir. WhatsApp düğmesi ise uygulamanızda hazır mesaj açar; göndermek size kalır.', send: 'Gönder', ok: 'Mesajınız bize ulaştı. Yazdığınız iletişim bilgisinden size döneceğiz.', fail: 'Mesaj gönderilemedi. Yazdıklarınız duruyor; WhatsApp veya e-posta düğmesini kullanabilirsiniz.',
     required: 'Lütfen adınızı ve mesajınızı yazın.', intro: 'Web sitenizden yazıyorum.',
   },
   pages: {
@@ -25,6 +25,7 @@ export default {
       desc: 'Rusya’da fuar organizasyonu, şirket kurma, EAC ve SGR sertifikası, Chestny Znak, depolama ve online satış. Moskova’daki ekibimizle Türkçe, Rusça, İngilizce destek.',
       h1: 'Rusya pazarında güvenle büyüyün',
       lead: 'Coskun Partners, Türk firmalarının Rusya’daki fuar, şirket kuruluşu, sertifikasyon ve satış süreçlerini Moskova’dan yürütür. Standınızı kurar, görüşmelerinizi çevirir, fuardan sonra alıcıları sizin adınıza takip ederiz.',
+      date: '2027-01-01', sections: [{ h: '2027’de Rusya ile ticarette neler değişti?', type: 'list', items: [['Yeni ürünlere Chestny Znak kodu', 'Mutfak eşyasında 1 Nisan’da, radyatör, bazı kablo ve borularda 1 Haziran’da zorunlu oluyor. [[gZnak|Tarihleri ve GTİP kodlarını görün]].'], ['Kâr payında daha yüksek vergi', 'Rusya’da yaşamayan kişi ortakta vergi %30’a çıktı. Türkiye mukimlik belgesiyle %10 uygulanır. [[gProfit|Adımlara bakın]].'], ['Bazı giysilerde %15 gümrük vergisi', 'Belirli palto, takım, pantolon ve eteklerde 30 Eylül 2027’ye kadar geçerli. [[gCustoms|Gümrük hesabını görün]].'], ['Pazaryerinde marka kontrolü', '1 Mart’tan itibaren marka sahibi olduğunu belirten satıcı resmî sicilden kontrol edilecek. [[gBrand|Marka tescilini inceleyin]].']] }],
       phasesH: 'Rusya’da fuar organizasyonu: hazırlıktan siparişe',
       phasesP: 'Fuar üç dört gün sürer, siparişler çoğu zaman sonraki haftalarda kapanır. Bu yüzden ekibimiz stant söküldükten sonra da çalışmaya devam eder.',
       phases: [
@@ -295,12 +296,13 @@ export default {
     privacy: {
       slug: 'gizlilik', nav: 'Gizlilik', title: 'Gizlilik Bilgilendirmesi | Coskun Partners',
       desc: 'Coskun Partners web sitesinde kişisel verilerin ve çerezlerin nasıl ele alındığına dair kısa bilgilendirme.',
-      h1: 'Gizlilik bilgilendirmesi', lead: 'Bu web sitesi analiz veya reklam çerezi kullanmaz. İletişim formu kayıt tutmaz; Global Trading teklif ve tedarikçi formları ile kısa uygunluk formu ise gönderdiğiniz bilgileri kaydeder.',
+      h1: 'Gizlilik bilgilendirmesi', lead: 'Bu web sitesi analiz veya reklam çerezi kullanmaz. Formlara yazdığınız bilgiler yalnızca talebinizi yanıtlamak için bize iletilir.',
       sections: [
-        { h: 'Talep formu', type: 'text', p: ['Forma yazdığınız bilgiler tarayıcınızda kalır. Gönder butonuna bastığınızda WhatsApp veya e-posta uygulamanız hazır mesajla açılır. Mesajı gönderirseniz bilgileriniz bize o uygulama üzerinden ulaşır ve yalnızca talebinizi yanıtlamak için kullanılır.'] },
-        { h: 'Kayıt tutan formlar', type: 'text', p: ['Teklif formunu, tedarikçi formunu veya kısa uygunluk formunu gönderdiğinizde adınız, firmanız, iletişim bilgileriniz, talebiniz ve eklediğiniz dosya güvenli veri tabanımıza kaydedilir. Bu bilgileri talebinizi yanıtlamak, tedariki araştırmak ve uygunluk kontrolü yapmak için kullanırız. Bilgilerinizi izniniz olmadan üreticilere iletmeyiz.', 'Talebe eklediğiniz ürünler, form açılana kadar yalnızca tarayıcınızda tutulur. Siteye hangi kampanyadan geldiğiniz, gönderdiğiniz taleple birlikte kaydedilir.'] },
+        { h: 'İletişim formu', type: 'text', p: ['“Gönder” düğmesine bastığınızda adınız, firmanız, iletişim bilginiz, konunuz ve mesajınız Formspree aracılığıyla bize ulaşır. WhatsApp veya e-posta düğmesi ise kendi uygulamanızı hazır mesajla açar; bilgiler o uygulama üzerinden gelir.', 'Bilgilerinizi yalnızca talebinizi yanıtlamak için kullanırız.'] },
+        { h: 'Teklif, tedarikçi ve kısa uygunluk formları', type: 'text', p: ['Bu formları gönderdiğinizde yazdığınız bilgiler, formun bulunduğu sayfa ve siteye hangi kaynaktan geldiğiniz Formspree aracılığıyla bize ulaşır. Talebinizi yanıtlamak, tedariki araştırmak ve uygunluk kontrolü yapmak için kullanırız. İzniniz olmadan üreticilere iletmeyiz.', 'Talebe eklediğiniz ürünler, form gönderilene kadar yalnızca tarayıcınızda tutulur. Rusça sayfalardaki formlar Formspree’yi kullanmaz; WhatsApp veya e-posta uygulamanızı açar.'] },
+        { h: 'Formspree nedir?', type: 'text', p: ['Formspree, form mesajlarını e-posta olarak ileten ABD merkezli bir hizmettir. Bu nedenle form bilgileriniz ABD’deki sunucularda işlenir ve saklanır. Bunu istemiyorsanız form yerine bize telefon, WhatsApp veya e-postayla ulaşabilirsiniz.'] },
         { h: 'Sunucu kayıtları', type: 'text', p: ['Barındırma hizmeti güvenlik amacıyla IP adresi ve ziyaret zamanı gibi teknik kayıtlar tutabilir.'] },
-        { h: 'Haklarınız', type: 'text', p: ['Bize ilettiğiniz bilgilerin silinmesini veya düzeltilmesini istemek için bora@coskunpartners.com.tr adresine yazabilirsiniz.'] },
+        { h: 'Haklarınız', type: 'text', p: ['Bize ilettiğiniz bilgilerin silinmesini veya düzeltilmesini istemek için bora@coskunpartners.com.tr adresine yazın. Formspree’deki kaydı da sileriz.'] },
       ], faq: [],
     },
   },

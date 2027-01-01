@@ -1,3 +1,13 @@
+# Formlar nereye gidiyor?
+
+Türkçe ve İngilizce sayfalardaki dört form (iletişim, kısa form, teklif, tedarikçi) **Formspree** ile e-posta olarak gelir. Ayar: `site.config.mjs`, `formspree`.
+
+- Ücretsiz plan: bütün formlar için ayda 50 gönderim, 30 gün arşiv, en çok 2 bildirim adresi, dosya yok. Kota dolarsa form WhatsApp ve e-posta seçeneği gösterir.
+- Rusça formlar bilerek kapalıdır: Rusya kişisel verinin önce Rusya'da saklanmasını ister. Avukat onaylarsa `langs` listesine `'ru'` ekleyin ve Rusça gizlilik metnini güncelleyin.
+- Silme talebi gelirse Formspree panelindeki kaydı da silin.
+
+Aşağıdaki kendi veri tabanımız şu an kullanılmıyor. Kurulursa `formApi: true` yapın ve `formspree.langs` listesini boşaltın.
+
 # Global Trading kurulumu
 
 Veritabanı bağlanana kadar teklif formu kayıt yapmaz; ziyaretçiye bunu açıkça söyler ve WhatsApp / e-posta seçeneği sunar.

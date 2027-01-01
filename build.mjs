@@ -97,33 +97,36 @@ const cta = (L, k) => `<section class="cta"><div class="wrap"><div><h2>${esc(L.u
 function home(L) {
   const p = L.pages.home;
   const pillar = (pic, h, t, ks) => `<div><figure>${picture(L, pic, '(max-width:56rem) 92vw, 26rem')}</figure><h2>${esc(h)}</h2><p>${esc(t)}</p><ul>${ks.map((k) => `<li><a href="${path(L, k)}">${esc(L.pages[k].short)}</a></li>`).join('')}</ul></div>`;
-  return `<section class="split-h hero"><div class="sh-t"><div><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="btns"><a class="btn gold" href="${path(L, 'contact')}">${esc(L.ui.quote)}</a><a class="btn line" ${wa(L, 'home')} rel="noopener">${esc(L.ui.whatsapp)}</a></div></div></div><figure class="sh-i">${picture(L, PIC.home, '(max-width:56rem) 100vw, 50vw', true)}</figure></section>
+  return `<section class="split-h hero"><div class="sh-t"><div><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="btns"><a class="btn gold" href="${path(L, 'contact')}">${esc(L.ui.quote)}</a><a class="btn line" ${wa(L, 'home')} rel="noopener">${esc(L.ui.whatsapp)}</a></div>${guideMeta(L, p)}</div></div><figure class="sh-i">${picture(L, PIC.home, '(max-width:56rem) 100vw, 50vw', true)}</figure></section>
 <section class="sec"><div class="wrap trio">${pillar('fair', p.fairH, p.fairP, FAIR.filter((k) => !EVENTS.includes(k)))}${pillar('meeting', p.delH, p.delP, DELEG)}${pillar('documents', p.setH, p.setP, SETUP.filter((k) => k !== 'invest'))}</div></section>
 <section class="sec tint"><div class="wrap"><div class="head"><h2>${esc(p.phasesH)}</h2><p>${esc(p.phasesP)}</p></div><div class="phases">${p.phases.map(([t, items]) => `<div><h3>${esc(t)}</h3><ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div><a class="more" href="${path(L, 'fairs')}">${esc(p.phasesLink)}</a></div></section>
-<section class="sec"><div class="wrap"><div class="head"><h2>${esc(p.pathH)}</h2><p>${esc(p.pathP)}</p></div>${table(L, p.pathHead, p.paths.map(([a, b, c, k]) => [esc(a), `<a href="${path(L, k)}">${esc(b)}</a>`, esc(c)]), 'paths')}</div></section>
+${p.sections.map((x) => section(L, x)).join('\n')}
+<section class="sec tint"><div class="wrap"><div class="head"><h2>${esc(p.pathH)}</h2><p>${esc(p.pathP)}</p></div>${table(L, p.pathHead, p.paths.map(([a, b, c, k]) => [esc(a), `<a href="${path(L, k)}">${esc(b)}</a>`, esc(c)]), 'paths')}</div></section>
 <section class="sec navy"><div class="wrap two"><div><h2>${esc(p.trH)}</h2>${paras(L, p.trP)}</div><div><h2 class="sm">${esc(p.stepsH)}</h2>${steps(L, p.steps)}</div></div></section>
 ${faqBlock(L, p.faq)}${GT.homeBlock(L)}${cta(L, 'home')}`;
 }
 
 const contactFacts = (L) => { const u = L.ui; return `<dl class="facts">${ordered(L).map(([k, x]) => `<div><dt>${esc(PEOPLE[k].name[L.lang])}, ${esc(u.phoneWa)} (${esc(waLangs[L.lang][k])})</dt><dd><a href="tel:${x.phone[0]}">${x.phone[1]}</a>${k === owner(L) ? `<br><a ${wa(L, 'contact')} rel="noopener">${esc(u.whatsapp)}</a>` : ''}</dd></div>`).join('')}<div><dt>${esc(u.email)}</dt><dd>${Object.entries(PEOPLE).map(([k, x]) => `<a href="${path(L, k)}">${esc(x.name[L.lang])}</a><br><a href="mailto:${x.email}">${x.email}</a>`).join('<br>')}</dd></div><div><dt>${esc(u.office)}</dt><dd>${u.address.map(esc).join('<br>')}<br>${esc(u.postal)}: ${cfg.postalCode}<br><span class="hint">${esc(u.way)}</span><br><a href="${cfg.map}" rel="noopener">${esc(u.map)}</a></dd></div><div><dt>${esc(u.hours)}</dt><dd>${esc(u.hoursText)}<br><span class="hint">${esc(u.hoursNote)}</span></dd></div></dl>`; };
 
+const fsUrl = (L) => (cfg.formspree.langs.includes(L.lang) ? cfg.formspree.url : '');
 function contact(L) {
   const f = L.form;
-  return `<section class="sec"><div class="wrap two contact"><div><h2>${esc(f.h)}</h2><form id="lead" data-wa="${waNo(L)}" data-mail="${mails(L).join(',')}" data-intro="${esc(`${waHello(L.lang, owner(L))}\n${f.intro}`)}" data-required="${esc(f.required)}" novalidate>
+  const fs = fsUrl(L), t = GTT[L.lang].f, web = fs ? ' required data-web' : '';
+  return `<section class="sec"><div class="wrap two contact"><div><h2>${esc(f.h)}</h2><form id="lead" data-wa="${waNo(L)}" data-mail="${mails(L).join(',')}" data-intro="${esc(`${waHello(L.lang, owner(L))}\n${f.intro}`)}" data-required="${esc(f.required)}"${fs ? ` data-fs="${fs}" data-required-web="${esc(t.required)}" data-sending="${esc(t.sending)}" data-fail="${esc(f.fail)}"` : ''} novalidate>
 <label>${esc(f.name)}<input name="name" autocomplete="name" required data-l="${esc(f.name)}"></label>
 <label>${esc(f.company)}<input name="company" autocomplete="organization" data-l="${esc(f.company)}"></label>
-<label>${esc(f.contact)}<input name="contact" data-l="${esc(f.contact)}"></label>
+<label>${esc(f.contact)}<input name="contact" data-l="${esc(f.contact)}"${web}></label>
 <label>${esc(f.topic)}<select name="topic" data-l="${esc(f.topic)}">${f.topics.map((t) => `<option>${esc(t)}</option>`).join('')}</select></label>
 <label class="full">${esc(f.message)}<textarea name="message" rows="5" required data-l="${esc(f.message)}"></textarea></label>
-<p class="err full" role="alert" hidden></p>
-<div class="btns full"><button class="btn gold" name="via" value="wa">${esc(f.wa)}</button><button class="btn dark" name="via" value="mail">${esc(f.mail)}</button></div>
+${fs ? `<label class="hp" aria-hidden="true">Fax<input name="fax" tabindex="-1" autocomplete="off"></label><label class="ck full"><input type="checkbox" name="consent" required data-web> <span>${esc(t.consent)} <a href="${path(L, 'privacy')}">${esc(t.privacy)}</a></span></label>` : ''}<p class="err full" role="alert" hidden></p>
+<div class="btns full">${fs ? `<button class="btn gold" name="via" value="web">${esc(f.send)}</button><button class="btn dark" name="via" value="wa">${esc(f.wa)}</button><button class="btn dark" name="via" value="mail" hidden>${esc(f.mail)}</button>` : `<button class="btn gold" name="via" value="wa">${esc(f.wa)}</button><button class="btn dark" name="via" value="mail">${esc(f.mail)}</button>`}</div>${fs ? `<div class="res full" role="status" tabindex="-1" hidden>${esc(f.ok)}</div>` : ''}
 <p class="note full">${esc(f.note)}</p></form></div><div>${contactFacts(L)}</div></div></section>`;
 }
 
-// Five-question form. Saved through /api/lead/ when the database is connected; otherwise it offers WhatsApp and email.
+// Five-question form. Sent to Formspree (site.config.mjs); without it the form offers WhatsApp and email.
 function leadForm(L, k) {
   const g = GF[L.lang], f = GTT[L.lang].f, sel = (n, label, xs) => `<label>${esc(label)}<select name="${n}">${xs.map((x) => `<option>${esc(x)}</option>`).join('')}</select></label>`;
-  const data = { t: { ...f, okNoMail: g.reply }, ok: g.ok, hi: waHi(L, k), wa: waNo(L), mail: mails(L).join(','), lang: L.lang };
+  const data = { t: { ...f, okNoMail: g.reply }, ok: g.ok, hi: waHi(L, k), wa: waNo(L), mail: mails(L).join(','), lang: L.lang, fs: fsUrl(L), api: cfg.formApi };
   return `<section class="sec tint" id="form"><div class="wrap split"><div class="sec-h"><h2>${esc(g.h)}</h2><p>${esc(g.p)}</p></div><div class="sec-b"><form id="leadq" class="rfq" novalidate><div class="g2"><label>${esc(g.product)}<input name="product" required></label>${sel('goal', g.goal, g.goals)}${sel('stage', g.stage, g.stages)}${sel('timing', g.when, g.whens)}<label>${esc(f.name)}<input name="full_name" autocomplete="name" required></label><label>${esc(L.form.contact)}<input name="contact" required></label><label class="hp" aria-hidden="true">Fax<input name="fax" tabindex="-1" autocomplete="off"></label><label class="ck full"><input type="checkbox" name="consent" required> <span>${esc(f.consent)} <a href="${path(L, 'privacy')}">${esc(f.privacy)}</a></span></label></div><p class="err" role="alert" hidden></p><button class="btn gold">${esc(g.send)}</button><div class="res" role="status" tabindex="-1" hidden></div></form></div></div></section><script type="application/json" id="gtd">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 // Delegation planner: builds a sample plan in the browser (site.js). Nothing is stored or sent automatically.

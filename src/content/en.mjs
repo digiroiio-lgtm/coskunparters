@@ -15,7 +15,7 @@ export default {
     h: 'Enquiry form', name: 'Your name', company: 'Company', contact: 'Phone or email', topic: 'Topic', message: 'Your product and goal',
     topics: ['Trade fair participation', 'Trade delegation', 'Company formation', 'Certification (EAC / SGR)', 'Chestny Znak', 'Warehousing and online sales', 'Manufacturing investment', 'Other'],
     wa: 'Send via WhatsApp', mail: 'Send via email',
-    note: 'The form is not stored on this site. The buttons open your WhatsApp or email app with the message ready; sending it is up to you.',
+    note: '“Send” delivers your message to us through our form service, Formspree. The WhatsApp button opens the app with the message ready; sending it is up to you.', send: 'Send', ok: 'We have received your message and will reply using the contact you gave.', fail: 'The message could not be sent. Your text is still here; please use the WhatsApp or email button.',
     required: 'Please enter your name and a message.', intro: 'I am writing from your website.',
   },
   pages: {
@@ -24,6 +24,7 @@ export default {
       desc: 'Trade fair services, company formation, EAC and SGR certification, Chestny Znak, warehousing and online sales in Russia, run by a Moscow team in English, Russian and Turkish.',
       h1: 'Grow in the Russian market with confidence',
       lead: 'Coskun Partners runs trade fairs, company formation, certification and sales in Russia for Turkish and international companies, from Moscow. We build your stand, interpret your meetings and follow up with buyers after the fair on your behalf.',
+      date: '2027-01-01', sections: [{ h: 'What changed in trade with Russia in 2027?', type: 'list', items: [['Chestny Znak for new products', 'Codes become mandatory for kitchenware on 1 April and for radiators, some cables and pipes on 1 June. [[gZnak|See dates and HS codes]].'], ['Higher tax on dividends', 'The rate for individual owners living abroad rose to 30%. A tax treaty can lower it. [[gProfit|See the steps]].'], ['15% duty on some clothing', 'It applies to certain coats, suits, trousers and skirts until 30 September 2027. [[gCustoms|See the duty calculation]].'], ['Brand checks on marketplaces', 'From 1 March, sellers who state they own a brand will be checked against the official register. [[gBrand|See trademark registration]].']] }],
       phasesH: 'Trade fairs in Russia: from preparation to purchase order',
       phasesP: 'A fair lasts three or four days, while most orders close in the weeks that follow. That is why our team keeps working after the stand comes down.',
       phases: [
@@ -293,12 +294,13 @@ export default {
     privacy: {
       slug: 'privacy', nav: 'Privacy', title: 'Privacy Notice | Coskun Partners',
       desc: 'A short notice on how the Coskun Partners website handles personal data and cookies.',
-      h1: 'Privacy notice', lead: 'This website uses no analytics or advertising cookies. The contact form stores nothing; the Global Trading quotation and supplier forms and the short eligibility form save the details you submit.',
+      h1: 'Privacy notice', lead: 'This website uses no analytics or advertising cookies. What you type in a form is sent to us only to answer your request.',
       sections: [
-        { h: 'Enquiry form', type: 'text', p: ['What you type stays in your browser. The send buttons open your WhatsApp or email app with the message ready. If you send it, your details reach us through that app and are used only to answer your enquiry.'] },
-        { h: 'Forms that save data', type: 'text', p: ['When you submit a quotation request, supplier application or short eligibility form, your name, company, contact details, request and any attached file are saved in our secured database. We use them to answer you, research supply and carry out compliance checks. We do not pass your details to producers without your permission.', 'Products you add to an enquiry stay in your browser until you submit the form. The campaign that brought you to the site is saved with the request.'] },
+        { h: 'Contact form', type: 'text', p: ['When you press “Send”, your name, company, contact details, topic and message reach us through Formspree. The WhatsApp and email buttons open your own app with the message ready, and the details reach us through that app.', 'We use them only to answer your request.'] },
+        { h: 'Quotation, supplier and short eligibility forms', type: 'text', p: ['When you submit these forms, what you typed, the page you used and how you reached the site are delivered to us through Formspree. We use them to answer you, research supply and carry out compliance checks. We do not pass them to producers without your permission.', 'Products you add to an enquiry stay in your browser until you submit the form. Forms on the Russian pages do not use Formspree; they open your WhatsApp or email app.'] },
+        { h: 'What is Formspree?', type: 'text', p: ['Formspree is a US-based service that delivers form messages by email. Your form details are therefore processed and stored on servers in the United States. If you do not want this, contact us by phone, WhatsApp or email instead.'] },
         { h: 'Server logs', type: 'text', p: ['The hosting provider may keep technical logs such as IP address and time of visit for security.'] },
-        { h: 'Your rights', type: 'text', p: ['To have information you sent us corrected or deleted, write to bora@coskunpartners.com.tr.'] },
+        { h: 'Your rights', type: 'text', p: ['To have information you sent us corrected or deleted, write to bora@coskunpartners.com.tr. We will also delete the record at Formspree.'] },
       ], faq: [],
     },
   },
