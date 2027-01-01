@@ -160,9 +160,9 @@ export default {
     },
     cert: {
       slug: 'eac-sgr-certification-russia', nav: 'Certification', short: 'EAC and SGR certification', blurb: 'The right document for your product, testing, filing and follow-up.',
-      title: 'EAC and SGR Certification for Russia | Coskun Partners',
-      desc: 'EAC declaration, EAC certificate or SGR: which document your product needs for Russia, how long it takes and how to apply.',
-      h1: 'EAC and SGR certification for Russia',
+      title: 'EAC Certification for Russia 2027: Declaration or Certificate',
+      desc: 'What is EAC certification? The difference between an EAC declaration, EAC certificate and SGR, which one your product needs, filing steps and who can apply.',
+      h1: 'EAC certification for Russia: declaration, certificate or SGR?',
       lead: 'Most products entering Russia need a conformity document. The type depends on the product: EAC declaration, EAC certificate or SGR (state registration). We identify it from your HS code and run testing and filing with trusted Russian bodies.',
       sections: [
         { h: 'EAC declaration, EAC certificate and SGR compared', type: 'table', head: ['Document', 'When is it needed?', 'Typical products'], rows: [
@@ -175,15 +175,14 @@ export default {
           ['Samples and testing', 'Samples go to an accredited laboratory.'],
           ['Filing and registration', 'The document enters the official register and we verify its number there.'],
           ['Label check', 'We check the Russian label and EAC mark one last time before import.'] ] },
-        { h: 'Can the document be issued in Kyrgyzstan or Kazakhstan?', type: 'text', p: ['Russia, Kazakhstan, Kyrgyzstan, Belarus and Armenia belong to the Eurasian Economic Union. Under union rules, an SGR issued in one member state is valid in the others, and this route can cost less.',
-          'With a cheap offer, make sure the tests are actually carried out and the document appears in the official register. A document without a basis can be cancelled and the product withdrawn. We set out the options side by side by time, cost and risk.'] },
+        { h: 'Does your product need an SGR?', type: 'text', p: ['Food supplements, baby food, children’s cosmetics, hair dye and household chemicals may need an SGR instead of an EAC declaration. For time, documents and cost see [[sgr|SGR certificate for Russia]].'] },
       ],
       faq: [
-        ['How long does an SGR take?', 'Plan for six to eight months. The time depends on the composition, laboratory tests and gaps in the file.'],
+        ['How long does an SGR take?', 'Usually 2–3 months with a ready file, and up to 6–8 if papers are missing or the formula changes. Details are on the [[sgr|SGR page]].'],
         ['Do cosmetics need an SGR?', 'Not all of them. An EAC declaration is usually enough for general cosmetics. Groups such as children’s cosmetics, hair dye, tanning and skin-whitening products require an SGR.'],
         ['Is my CE certificate valid in Russia?', 'No, CE does not replace EAC or SGR. The technical file and test reports prepared for CE can speed up your application, though.'],
         ['Can a foreign manufacturer apply for EAC directly?', 'For EAC declarations and certificates the applicant must be registered in the Eurasian Economic Union. The application is made through your importer, authorised representative or Russian company.'],
-      ], related: ['znak', 'warehouse', 'company'],
+      ], related: ['sgr', 'znak', 'company'],
     },
     znak: {
       slug: 'chestny-znak-labelling', nav: 'Chestny Znak', short: 'Chestny Znak labelling', blurb: 'Registration, product cards, Data Matrix codes and labelling.',

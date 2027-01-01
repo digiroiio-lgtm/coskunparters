@@ -92,3 +92,13 @@ Kaynak: araç üzerinden web araması. Google Türkiye ekranıyla doğrulanmalı
 - Rusça aramada ana ifade "участие в выставке под ключ"; ajanslar etap ve bütçe bilgisi yayınlıyor.
 - Prodexpo 2027 bedeli (1.200 dolar/m² ve 540 dolar kayıt) DAİB 2026-708 sayılı sirkülerinden alındı. Her yıl güncellenmeli.
 - Fırsat: milli katılım listesi açıklanan her fuar için birlik üyelerine yönelik takip ve tercüman hizmeti.
+
+## "SGR belgesi" arama analizi (1 Ocak 2027)
+
+Kaynak: araç üzerinden web araması ve resmî metinler (ТР ТС 021/2011 madde 24, ТР ТС 009/2011). Google Türkiye ekranıyla doğrulanmalı.
+
+- SGR ve EAC farklı arama niyetleridir; iki ayrı sayfa var: /rusya-sgr-belgesi/ ve /rusya-urun-sertifikasyonu/ (EAC).
+- Türkçe sonuçlarda belgelendirme firmaları baskın; "hijyen belgesi" ifadesi de aranıyor.
+- **Süre düzeltildi:** resmî inceleme en çok 30 takvim günü, test 2–6 hafta. "6–8 ay" yalnızca eksik dosya veya formül değişikliği olan işler için kullanılır.
+- Yabancı üretici kendi adına başvuramaz. Rakiplerin çoğu bunu açık yazmıyor.
+- Kozmetik listesi (ТР ТС 009/2011 ek 12) 2024 ve 2025 kararlarıyla değişti; yayından önce belgelendirme uzmanı teyit etmeli.

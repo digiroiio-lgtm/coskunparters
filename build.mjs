@@ -7,15 +7,16 @@ import en from './src/content/en.mjs';
 import ru from './src/content/ru.mjs';
 import { mark, markBox, word, wordBox } from './src/logo.mjs';
 import fairPages, { fairs as FAIRS, homeCopy } from './src/content/fair-pages.mjs';
+import sgrPage from './src/content/sgr.mjs';
 import guides, { guidesFor } from './src/content/guides.mjs';
 import { globalTrading, T as GTT } from './src/gt/render.mjs';
 import { publishedState } from './server/catalog-state.mjs';
 
 const langs = [tr, en, ru];
 const GF = {}; // eligibility form copy per language
-for (const L of langs) { const { form, ...pages } = guides[L.lang]; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang]); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
+for (const L of langs) { const { form, ...pages } = guides[L.lang]; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], { sgr: sgrPage[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
 const FAIR = ['fairs', 'stand', 'interp', 'dmc', 'calendar'];
-const SETUP = ['company', 'consulting', 'cert', 'znak', 'warehouse', 'invest'];
+const SETUP = ['company', 'consulting', 'cert', 'sgr', 'znak', 'warehouse', 'invest'];
 const SERVICES = [...FAIR, ...SETUP];
 const out = 'dist';
 const hash = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
@@ -97,7 +98,7 @@ function leadForm(L, k) {
   const data = { t: { ...f, okNoMail: g.reply }, ok: g.ok, wa: cfg.whatsapp, mail: cfg.emails.join(','), lang: L.lang };
   return `<section class="sec tint" id="form"><div class="wrap split"><div class="sec-h"><h2>${esc(g.h)}</h2><p>${esc(g.p)}</p></div><div class="sec-b"><form id="leadq" class="rfq" novalidate><div class="g2"><label>${esc(g.product)}<input name="product" required></label>${sel('goal', g.goal, g.goals)}${sel('stage', g.stage, g.stages)}${sel('timing', g.when, g.whens)}<label>${esc(f.name)}<input name="full_name" autocomplete="name" required></label><label>${esc(L.form.contact)}<input name="contact" required></label><label class="hp" aria-hidden="true">Fax<input name="fax" tabindex="-1" autocomplete="off"></label><label class="ck full"><input type="checkbox" name="consent" required> <span>${esc(f.consent)} <a href="${path(L, 'privacy')}">${esc(f.privacy)}</a></span></label></div><p class="err" role="alert" hidden></p><button class="btn gold">${esc(g.send)}</button><div class="res" role="status" tabindex="-1" hidden></div></form></div></div></section><script type="application/json" id="gtd">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
-const hasForm = (L, k) => k === 'company' || !!L.pages[k]?.guide;
+const hasForm = (L, k) => k === 'company' || k === 'sgr' || !!L.pages[k]?.guide;
 const guideMeta = (L, p) => `<p class="by">${esc(GF[L.lang].updated)}: <time datetime="${p.date}">${new Date(p.date + 'T12:00Z').toLocaleDateString(L.locale.replace('_', '-'), { dateStyle: 'long', timeZone: 'UTC' })}</time></p>`;
 const guideEnd = (L, p) => `<section class="sec"><div class="wrap"><p class="note">${esc(GF[L.lang].note)}${p.src ? ` ${esc(GF[L.lang].source)}: ${p.src.map((u) => `<a href="${u}" rel="noopener">${new URL(u).host.replace('www.', '')}</a>`).join(', ')}.` : ''}</p></div></section>`;
 

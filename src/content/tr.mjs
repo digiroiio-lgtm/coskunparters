@@ -162,9 +162,9 @@ export default {
     },
     cert: {
       slug: 'rusya-urun-sertifikasyonu', nav: 'Sertifikasyon', short: 'EAC ve SGR sertifikasyonu', blurb: 'Ürününüz için doğru belge türü, test, başvuru ve takip.',
-      title: 'Rusya Ürün Sertifikası: EAC ve SGR Belgesi | Coskun Partners',
-      desc: 'Rusya’ya ihracat için EAC beyanı, EAC sertifikası ve SGR belgesi. Hangi ürüne hangi belge gerekir, süreç ne kadar sürer ve nasıl başvurulur?',
-      h1: 'Rusya için EAC ve SGR ürün sertifikası',
+      title: 'Rusya EAC Belgesi 2027: Beyan, Sertifika, SGR Farkı | Coskun',
+      desc: 'EAC belgesi nedir? EAC beyanı, EAC sertifikası ve SGR farkı, hangi ürüne hangisi gerekir, başvuru adımları ve Türk üretici için başvuru sahibi kuralı.',
+      h1: 'Rusya EAC belgesi: beyan, sertifika ve SGR farkı',
       lead: 'Rusya’ya giren ürünlerin çoğu bir uygunluk belgesi ister. Belge türü ürüne göre değişir: EAC beyanı, EAC sertifikası veya SGR (devlet tescil belgesi). GTİP kodunuzla hangisinin gerektiğini belirler, test ve başvuruyu Rusya’daki güvenilir kuruluşlarla yürütürüz.',
       sections: [
         { h: 'EAC beyanı, EAC sertifikası ve SGR farkı', type: 'table', head: ['Belge', 'Ne zaman gerekir?', 'Örnek ürünler'], rows: [
@@ -177,15 +177,14 @@ export default {
           ['Numune ve test', 'Numuneler akredite laboratuvara gönderilir.'],
           ['Başvuru ve kayıt', 'Belge resmî sicile işlenir ve numarası sicilden doğrulanır.'],
           ['Etiket kontrolü', 'Rusça etiket ve EAC işareti ithalattan önce son kez kontrol edilir.'] ] },
-        { h: 'Belge Kırgızistan veya Kazakistan’dan alınabilir mi?', type: 'text', p: ['Rusya, Kazakistan, Kırgızistan, Belarus ve Ermenistan Avrasya Ekonomik Birliği üyesidir. Birlik kurallarına göre bir üye ülkede verilen SGR diğer üyelerde de geçerlidir ve bu yol daha düşük maliyetli olabilir.',
-          'Ucuz teklifte dikkat edilecek nokta, testin gerçekten yapılması ve belgenin resmî sicilde görünmesidir. Dayanağı olmayan belge iptal edilebilir ve ürün satıştan çekilebilir. Seçenekleri süre, maliyet ve risk açısından yan yana gösteririz.'] },
+        { h: 'Ürününüz SGR mi istiyor?', type: 'text', p: ['Takviye edici gıda, bebek maması, çocuk kozmetiği, saç boyası ve ev kimyasalı gibi ürünlerde EAC beyanı yerine SGR gerekebilir. Süre, belge ve ücret için [[sgr|Rusya SGR belgesi]] sayfasına bakın.'] },
       ],
       faq: [
-        ['SGR belgesi ne kadar sürede çıkar?', 'Planlamanızı 6–8 aya göre yapmanızı öneririz. Süre; ürünün içeriğine, laboratuvar testlerine ve dosyadaki eksiklere göre değişir.'],
+        ['SGR belgesi ne kadar sürede çıkar?', 'Dosyası hazır üründe genellikle 2–3 ay; eksik belge veya formül değişikliği varsa 6–8 ay sürebilir. Ayrıntılar [[sgr|SGR sayfasında]].'],
         ['Kozmetik ürünler için SGR zorunlu mu?', 'Hepsi için değil. Genel kozmetikte çoğunlukla EAC beyanı yeterlidir. Çocuk kozmetiği, saç boyası, güneşlenme ve cilt beyazlatma ürünleri gibi gruplarda SGR istenir.'],
         ['CE belgem Rusya’da geçerli mi?', 'Hayır, CE belgesi EAC veya SGR yerine geçmez. Ancak CE için hazırladığınız teknik dosya ve test raporları başvuru hazırlığını hızlandırabilir.'],
         ['Türk üretici EAC belgesine doğrudan başvurabilir mi?', 'EAC beyanı ve sertifikasında başvuru sahibinin Avrasya Ekonomik Birliği’nde kayıtlı olması gerekir. Başvuru ithalatçınız, yetkili temsilciniz veya Rusya’daki şirketiniz adına yapılır.'],
-      ], related: ['znak', 'warehouse', 'company'],
+      ], related: ['sgr', 'znak', 'company'],
     },
     znak: {
       slug: 'chestny-znak', nav: 'Chestny Znak', short: 'Chestny Znak ürün takip sistemi', blurb: 'Sistem kaydı, ürün kartları, Data Matrix kodları ve etiketleme.',
