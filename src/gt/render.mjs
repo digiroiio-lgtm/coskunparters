@@ -6,6 +6,10 @@ import { regions as mapPaths, moscow } from './map.mjs';
 export { T };
 const CONTENT_DATE = '2026-12-31';
 
+import { FIT, FIT_DATE, SOURCES, MARKET_DATA } from './fit-copy.mjs';
+import { PRODUCTS as FITP, ORIGINS, MARKETS, DOCS } from '../assets/fit.js';
+for (const l of Object.keys(FIT)) Object.assign(T[l].pages, { fit: FIT[l].page, markets: FIT[l].markets });
+
 export function globalTrading({ langs, cfg, esc, home, mainPath, wa, overrides }) {
   // Admin panel state (status, verified facts) wins over the file when a database is connected.
   const products = fileProducts
@@ -50,14 +54,17 @@ export function globalTrading({ langs, cfg, esc, home, mainPath, wa, overrides }
   const crumbNav = (L, key) => { const c = crumbs(L, key); return `<nav class="crumb" aria-label="Breadcrumb">${c.map(([n, u], i) => i === c.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${u}">${esc(n)}</a><span aria-hidden="true">/</span>`).join('')}</nav>`; };
   const top = (L, key, h1, lead, { image, extra = '' } = {}) => `<section class="page-h gt-h${image ? ' has-img' : ''}"><div class="wrap"><div>${crumbNav(L, key)}<h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>${extra}</div>${image ? `<div class="gt-img">${img(image, { sizes: '(max-width:56rem) 100vw, 38rem', eager: true })}</div>` : ''}</div></section>`;
 
-  const subnav = (L, key) => { const G = T[L.lang], m = G.menu, cur = (k) => (k === key ? ' aria-current="page"' : ''); return `<div class="gt-bar"><div class="wrap"><nav aria-label="Global Trading">${[['hub', 'Global Trading'], ['products', m.products], ['solutions', m.solutions], ['insights', m.insights], ['supplier', m.manufacturers]].map(([k, t]) => `<a href="${url(L, k)}"${cur(k)}>${esc(t)}</a>`).join('')}</nav><a class="bk" href="${url(L, 'rfq')}"${cur('rfq')}>${esc(G.basket.open)} <b data-count hidden></b></a></div></div>`; };
+  const tbl = (h, rows) => `<div class="tbl"><table><thead><tr>${h.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td data-l="${esc(h[i])}">${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const stamp = (L) => `<p class="by">${esc(T[L.lang].updated)}: <time datetime="${FIT_DATE}">${new Date(FIT_DATE + 'T12:00Z').toLocaleDateString(L.locale.replace('_', '-'), { dateStyle: 'long', timeZone: 'UTC' })}</time></p>`;
+  const srcLinks = (F, ks) => { const all = Object.keys(SOURCES); return `${esc(F.src)}: ${ks.map((k) => `<a href="${SOURCES[k]}" rel="noopener">${esc(F.sl[all.indexOf(k)])}</a>`).join(', ')}`; };
+  const subnav = (L, key) => { const G = T[L.lang], m = G.menu, cur = (k) => (k === key ? ' aria-current="page"' : ''); return `<div class="gt-bar"><div class="wrap"><nav aria-label="Global Trading">${[['hub', 'Global Trading'], ['products', m.products], ['solutions', m.solutions], ['fit', FIT[L.lang].menu], ['insights', m.insights], ['supplier', m.manufacturers]].map(([k, t]) => `<a href="${url(L, k)}"${cur(k)}>${esc(t)}</a>`).join('')}</nav><a class="bk" href="${url(L, 'rfq')}"${cur('rfq')}>${esc(G.basket.open)} <b data-count hidden></b></a></div></div>`; };
 
   const mega = (L, mobile) => {
     const G = T[L.lang], m = G.menu;
     const cols = [
       [m.industries, categories.map((c) => ['cat:' + c.key, c[L.lang].name])],
       [m.solutions, G.solutions.map((s) => ['solutions', s[1], '#' + s[0]])],
-      [m.network, [['products', m.products], ['supplier', m.manufacturers], ['hub', m.regions, '#map'], ['insights', m.insights]]],
+      [m.network, [['products', m.products], ['supplier', m.manufacturers], ['hub', m.regions, '#map'], ['insights', m.insights], ['fit', FIT[L.lang].menu], ['markets', FIT[L.lang].mmenu]]],
       [m.act, [['rfq', G.rfq], ['supplier', G.supplier], ['products', G.find]]],
     ];
     const link = ([k, t, h = '']) => `<a href="${url(L, k)}${h}">${esc(t)}</a>`;
@@ -98,7 +105,18 @@ ${how(L)}<section class="sec"><div class="wrap split"><div class="sec-h"><h2>${e
       const G = T[L.lang];
       return top(L, 'solutions', G.pages.solutions[3], G.pages.solutions[4]) + G.solutions.map((s, i) => `<section class="sec${i % 2 ? ' tint' : ''}" id="${s[0]}"><div class="wrap split"><div class="sec-h"><h2>${esc(s[1])}</h2></div><div class="sec-b sol"><div class="prose"><p>${esc(s[3])}</p>${i === 5 ? `<p><a href="${mainPath(L, 'consulting')}">${esc(G.marketLink)}</a></p>` : i === 4 ? `<p>${a(L, 'cat:private-label', categories.find((c) => c.key === 'private-label')[L.lang].name)}</p>` : ''}</div><div><h3>${esc(G.first)}</h3>${li(s[4])}</div></div></div></section>`).join('') + how(L) + finalCta(L);
     },
-    insights(L) { const G = T[L.lang]; return top(L, 'insights', G.pages.insights[3], G.pages.insights[4]) + `<section class="sec"><div class="wrap">${guideRows(L, G.guides.map((_, i) => i))}</div></section>${finalCta(L)}`; },
+    insights(L) { const G = T[L.lang]; return top(L, 'insights', G.pages.insights[3], G.pages.insights[4]) + `<section class="sec"><div class="wrap">${guideRows(L, G.guides.map((_, i) => i))}<div class="btns">${a(L, 'fit', FIT[L.lang].mk.cta, 'btn dark')}${a(L, 'markets', FIT[L.lang].mk.more, 'btn line2')}</div></div></section>${finalCta(L)}`; },
+    fit(L) {
+      const F = FIT[L.lang], l = F.l, sel = (n, label, o, ks) => `<label>${esc(label)}<select name="${n}">${ks.map((k) => `<option value="${k}">${esc(o[k])}</option>`).join('')}</select></label>`;
+      const data = { l, s: F.s, r: F.r, d: F.d, title: F.title, result: F.result, miss: F.miss, mail: F.mail, ask: F.ask, note: F.note, wa: cfg.whatsapp, to: cfg.emails.join(',') };
+      return top(L, 'fit', F.page[3], F.page[4], { extra: stamp(L) }) + `<section class="sec tint"><div class="wrap split"><div class="sec-h"><h2>${esc(l.h)}</h2><p>${esc(l.p)}</p></div><div class="sec-b"><form id="fit" class="rfq" data-c="${esc(JSON.stringify(data))}"><div class="g2">${sel('product', l.product, F.p, FITP)}<label hidden>${esc(l.heading)}<select name="heading"></select></label>${sel('origin', l.origin, F.o, ORIGINS)}${sel('processed', l.processed, F.yn, ['no', 'yes'])}${sel('market', l.market, F.m, MARKETS)}<label>${esc(l.qty)}<input name="qty"></label><p class="full note">${esc(F.hint)}</p><fieldset class="full fit-d"><legend>${esc(l.docs)}</legend>${DOCS.map((k) => `<label class="ck"><input type="checkbox" name="doc" value="${k}"> <span>${esc(F.d[k])}</span></label>`).join('')}</fieldset></div><button class="btn gold">${esc(F.go)}</button></form><div id="fit-out" class="fit-out" role="status" tabindex="-1" hidden></div></div></div></section>
+<section class="sec"><div class="wrap split"><div class="sec-h"><h2>${esc(F.th)}</h2><p>${esc(F.tp)}</p></div><div class="sec-b">${tbl(F.tc, F.t)}</div></div></section>
+<section class="sec"><div class="wrap split"><div class="sec-h"><h2>${esc(F.vh)}</h2><p>${esc(F.vp)}</p></div><div class="sec-b"><div class="defs">${F.v.map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}</div></div></div></section>${faq(L, F.faq)}<section class="sec"><div class="wrap"><p class="note">${srcLinks(F, ['ru', 'by', 'eudr', 'cbam', 'data'])}</p><p>${a(L, 'markets', F.mk.more, 'btn dark')}</p></div></section>${finalCta(L)}`;
+    },
+    markets(L) {
+      const F = FIT[L.lang], m = F.mk, loc = L.locale.replace('_', '-'), name = new Intl.DisplayNames([L.lang], { type: 'region' }), bn = (x) => (x / 1e9).toLocaleString(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), pc = (x) => x.toLocaleString(loc, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      return top(L, 'markets', F.markets[3], F.markets[4], { extra: stamp(L) }) + FITP.map((k, i) => { const [code, total, rows] = MARKET_DATA[k]; return `<section class="sec${i % 2 ? ' tint' : ''}"><div class="wrap split"><div class="sec-h"><h2>${esc(F.p[k])}</h2><p>${esc(m.code)} ${code}. ${esc(m.total)}: ${bn(total)}</p></div><div class="sec-b">${tbl([m.c, m.v, m.s], rows.map(([c, v]) => [name.of(c), bn(v), pc(v / total)]))}</div></div></section>`; }).join('') + `<section class="sec"><div class="wrap"><p class="note">${esc(m.n)}</p><p class="note">${srcLinks(F, ['data'])}</p><p>${a(L, 'fit', m.cta, 'btn dark')}</p></div></section>${finalCta(L)}`;
+    },
     rfq(L) {
       const G = T[L.lang], f = G.f, opt = `<span class="opt">(${esc(f.optional)})</span>`;
       const data = { products: products.map((p) => ({ k: p.key, n: p[L.lang].name, u: p.units })), other: G.basket.other, units: G.units, unitKeys: units, inc: incoterms, t: { ...G.basket, ...f }, regions: Object.fromEntries(regionKeys.map((k) => [k, G.regions[k][0]])), wa: cfg.whatsapp, mail: cfg.emails.join(','), lang: L.lang };
@@ -125,7 +143,7 @@ ${how(L)}<section class="sec"><div class="wrap split"><div class="sec-h"><h2>${e
       const rows = [[d.hs, esc(p.hs)], [d.origin, v(F.origin)], [d.pack, v(F.packaging)], [d.moq, v(F.moq)], [d.cap, v(F.capacity)], [d.cert, v(F.certifications)], [d.del, esc(d.delV)], [d.docs, v(F.documents, d.req)], [d.pl, v(F.privateLabel)]];
       return top(L, 'p:' + id, t.name, t.lead, { image: p.img, extra: `<p class="st ${p.status}">${esc(G.status[p.status])}</p><div class="btns"><button class="btn gold" type="button" data-add="${id}" data-unit="${p.units[0]}" data-on="${esc(G.added)}">${esc(G.add)}</button>${a(L, 'rfq', G.rfq, 'btn line')}</div>` }) + `
 <section class="sec"><div class="wrap tri"><div><h2>${esc(d.grades)}</h2>${li(t.grades)}</div><div><h2>${esc(d.uses)}</h2>${li(t.uses)}</div><div><h2>${esc(d.spec)}</h2>${li(t.spec)}</div></div></section>
-<section class="sec tint"><div class="wrap split"><div class="sec-h"><h2>${esc(d.facts)}</h2><p>${esc(d.factsP)}</p></div><div class="sec-b"><table class="kv"><tbody>${rows.map(([k, x]) => `<tr><th scope="row">${esc(k)}</th><td>${x}</td></tr>`).join('')}</tbody></table>${p.restricted ? `<p class="warn">${esc(d.restr)}</p>` : ''}</div></div></section>
+<section class="sec tint"><div class="wrap split"><div class="sec-h"><h2>${esc(d.facts)}</h2><p>${esc(d.factsP)}</p></div><div class="sec-b"><table class="kv"><tbody>${rows.map(([k, x]) => `<tr><th scope="row">${esc(k)}</th><td>${x}</td></tr>`).join('')}</tbody></table>${p.restricted ? `<p class="warn">${esc(d.restr)} ${a(L, 'fit', FIT[L.lang].menu)}</p>` : ''}</div></div></section>
 ${faq(L, t.faq)}${g >= 0 ? `<section class="sec"><div class="wrap split"><div class="sec-h"><h2>${esc(G.insH)}</h2></div><div class="sec-b">${guideRows(L, [g])}</div></div></section>` : ''}
 <section class="sec"><div class="wrap">${head(d.related)}<ul class="pcards">${rel.map((x) => prodCard(L, x)).join('')}</ul><p class="note">${esc(d.img)}</p></div></section>${finalCta(L)}`;
     },
@@ -135,7 +153,7 @@ ${faq(L, t.faq)}${g >= 0 ? `<section class="sec"><div class="wrap split"><div cl
     },
   };
 
-  const keys = ['hub', 'products', 'solutions', 'rfq', 'supplier', 'insights', ...categories.map((c) => 'cat:' + c.key), ...products.map((p) => 'p:' + p.key), ...T.en.guides.map((g, i) => 'g:' + i).filter((_, i) => !T.en.guides[i][6] || products.some((p) => p.key === T.en.guides[i][6]))];
+  const keys = ['hub', 'products', 'solutions', 'rfq', 'supplier', 'insights', 'fit', 'markets', ...categories.map((c) => 'cat:' + c.key), ...products.map((p) => 'p:' + p.key), ...T.en.guides.map((g, i) => 'g:' + i).filter((_, i) => !T.en.guides[i][6] || products.some((p) => p.key === T.en.guides[i][6]))];
   for (const L of langs) { const seen = new Set(); for (const k of keys) { const u = url(L, k); if (seen.has(u)) throw new Error('two pages share the address ' + u); seen.add(u); } }
   const meta = (L, key) => {
     const [t, id] = key.split(':'), G = T[L.lang];
@@ -153,6 +171,7 @@ ${faq(L, t.faq)}${g >= 0 ? `<section class="sec"><div class="wrap split"><div cl
     if (key === 'hub') g.push(list(categories.map((c) => [c[L.lang].name, 'cat:' + c.key])));
     if (key === 'products') g.push(list(products.map((p) => [p[L.lang].name, 'p:' + p.key])));
     if (t === 'cat' && inCat(id).length) g.push(list(inCat(id).map((p) => [p[L.lang].name, 'p:' + p.key])));
+    if (key === 'fit') g.push({ '@type': 'FAQPage', mainEntity: FIT[L.lang].faq.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) });
     if (key === 'solutions') G.solutions.forEach((s) => g.push({ '@type': 'Service', name: s[1], description: s[3], url: u + '#' + s[0], provider: org }));
     if (t === 'p') {
       const p = products.find((x) => x.key === id);

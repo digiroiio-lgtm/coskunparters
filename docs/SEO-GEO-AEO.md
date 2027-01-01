@@ -135,3 +135,10 @@ Dört sayfa, dört ayrı arama niyeti. Aynı niyete ikinci sayfa açılmaz.
 - Rehber: /uluslararasi-ticaret/ altında "EUDR: AB'ye ahşap ve kağıt". Hedef aramalar: EUDR nedir, EUDR ahşap, EUDR kağıt ihracatı, EUDR Türkiye, Rus kerestesi AB'ye satılır mı.
 - EUDR mineral veya metal kapsamaz. Metalde ayrı AB yaptırım kuralları geçerlidir: çelik (833/2014 madde 3g, girdi menşei dahil) ve işlenmemiş alüminyum (madde 3i, 7601).
 - **30 Haziran 2027'de** küçük firma tarihi, **30 Aralık 2027'de** yeni eklenen ürünler için rehberi güncelleyin.
+
+## Hammadde ön kontrolü ve ithalatçı ülkeler (1 Ocak 2027)
+
+- Araç: `src/assets/fit.js` (kurallar), `src/gt/fit-copy.mjs` (metin ve veriler). Hedef aramalar: hammadde ithalat kuralları, commodity import regulations, Russian origin goods restrictions, aluminium importers by country.
+- Kurallar 833/2014 (18 Aralık 2026) ve 765/2006 (15 Ekim 2026) metinlerinden okundu. **Her yeni AB yaptırım paketinden sonra iki metni yeniden oku, testleri çalıştır.**
+- Araç hiçbir zaman "uygun" demez. Okunmamış kural "Doğrulanmadı" döner; yeni ürün veya ülke ancak yasa metni okununca eklenir.
+- İthalat verisi yılda bir, UN Comtrade yeni yılı yayımlayınca güncellenir. Puan veya kârlılık tahmini eklenmez.
