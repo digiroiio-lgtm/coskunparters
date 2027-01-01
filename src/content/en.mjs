@@ -47,7 +47,7 @@ export default {
       stepsH: 'How a project runs',
       steps: [['First call', 'We listen to your product, goal and current position.'], ['Pre-check', 'We review certification, labelling and competitor prices.'], ['Proposal', 'You receive scope, timing and fees in writing.'], ['Delivery', 'The Moscow team runs the work and reports to you regularly.']],
       faq: [
-        ['What do I need to export to Russia?', 'Three things matter most: the right conformity document for the product (EAC declaration, EAC certificate or SGR), Chestny Znak codes if your category is covered, and a company in Russia to act as importer. The importer can be your customer, a distributor or your own Russian company.'],
+        ['What do I need to export to Russia?', 'Three things matter most: the right conformity document for the product (EAC declaration, EAC certificate or SGR), Chestny Znak codes if your category is covered, and a company in Russia to act as importer. The importer can be your customer, a distributor or your own Russian company. See the [[gExport|guide to exporting to Russia]] for restrictions, taxes and steps.'],
         ['Can I exhibit in Russia without speaking Russian?', 'Yes. Most visitors at Russian fairs speak Russian, so we recommend having an interpreter on your stand. We provide staff who speak English, Russian and Turkish and can be briefed on your technical details in advance.'],
         ['Can I sell in Russia without setting up a company?', 'Yes. You can sell to a Russian importer, or test the product through our own online sales channels first. Your own company makes more sense once sales become regular.'],
         ['How are your fees set?', 'Fees depend on scope: length of the fair, team size, number of products and type of document. After the first call you receive a written proposal with scope and price.'],
@@ -181,6 +181,10 @@ export default {
         ['Do cosmetics need an SGR?', 'Not all of them. An EAC declaration is usually enough for general cosmetics. Groups such as children’s cosmetics, hair dye, tanning and skin-whitening products require an SGR.'],
         ['Is my CE certificate valid in Russia?', 'No, CE does not replace EAC or SGR. The technical file and test reports prepared for CE can speed up your application, though.'],
         ['Can a foreign manufacturer apply for EAC directly?', 'For EAC declarations and certificates the applicant must be registered in the Eurasian Economic Union. The application is made through your importer, authorised representative or Russian company.'],
+        ['In which countries is an EAC document valid?', 'In Russia, Kazakhstan, Belarus, Armenia and Kyrgyzstan. All five belong to the Eurasian Economic Union, and a valid document issued in one is used in the others.'],
+        ['Who issues an EAC document?', 'An accredited certification body issues the certificate. A declaration is registered by the applicant, who carries the responsibility. We are not a certification body; we identify the right document and manage the file and process.'],
+        ['What if my product does not need EAC?', 'The importer has to prove it. An authorised body issues an exemption letter (otkaznoe pismo) stating that the product is not subject to mandatory certification.'],
+        ['How much does an EAC document cost?', 'It depends on the product, the number of tests and the type of document. See published starting prices in the [[gEac|EAC certificate cost]] guide.'],
       ], related: ['sgr', 'znak', 'company'],
     },
     znak: {

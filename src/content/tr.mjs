@@ -48,7 +48,7 @@ export default {
       stepsH: 'Çalışma sırası',
       steps: [['Ön görüşme', 'Ürününüzü, hedefinizi ve bugünkü durumunuzu dinleriz.'], ['Ön inceleme', 'Belge zorunluluğunu, etiketlemeyi ve rakip fiyatlarını kontrol ederiz.'], ['Teklif', 'Kapsamı, süreyi ve ücreti yazılı olarak iletiriz.'], ['Uygulama', 'Moskova ekibi süreci yürütür, size düzenli rapor verir.']],
       faq: [
-        ['Rusya’ya ihracat yapmak için ne gerekir?', 'Üç konu öne çıkar: ürüne uygun belge (EAC beyanı, EAC sertifikası veya SGR), ürün grubunuz kapsamdaysa Chestny Znak kodu ve Rusya’da ithalatçı olacak bir şirket. İthalatçı müşteriniz, bir distribütör veya kendi kuracağınız Rus şirketi olabilir.'],
+        ['Rusya’ya ihracat yapmak için ne gerekir?', 'Üç konu öne çıkar: ürüne uygun belge (EAC beyanı, EAC sertifikası veya SGR), ürün grubunuz kapsamdaysa Chestny Znak kodu ve Rusya’da ithalatçı olacak bir şirket. İthalatçı müşteriniz, bir distribütör veya kendi kuracağınız Rus şirketi olabilir. Yasaklar, vergi ve adımlar için [[gExport|Rusya’ya ihracat rehberine]] bakın.'],
         ['Rusça bilmeden Rusya’da fuara katılabilir miyim?', 'Evet. Rusya’daki fuarlarda ziyaretçilerin çoğu Rusça konuşur, bu nedenle standınızda tercüman bulundurmanızı öneririz. Türkçe, Rusça ve İngilizce bilen, isterseniz ürününüzün teknik bilgisine önceden hazırlanan ekip sağlıyoruz.'],
         ['Rusya’da şirket kurmadan satış yapabilir miyim?', 'Yapabilirsiniz. Rus bir ithalatçıya satabilir veya ürününüzü önce bizim online satış kanallarımızda deneyebilirsiniz. Satış düzenli hale geldiğinde kendi şirketinizi kurmak daha mantıklı olur.'],
         ['Hizmet ücreti nasıl belirleniyor?', 'Ücret işin kapsamına göre belirlenir. Fuar süresi, ekip sayısı, ürün çeşidi ve belge türü fiyatı etkiler. Ön görüşmeden sonra kapsamı ve ücreti yazılı teklif olarak alırsınız.'],
@@ -183,6 +183,10 @@ export default {
         ['Kozmetik ürünler için SGR zorunlu mu?', 'Hepsi için değil. Genel kozmetikte çoğunlukla EAC beyanı yeterlidir. Çocuk kozmetiği, saç boyası, güneşlenme ve cilt beyazlatma ürünleri gibi gruplarda SGR istenir.'],
         ['CE belgem Rusya’da geçerli mi?', 'Hayır, CE belgesi EAC veya SGR yerine geçmez. Ancak CE için hazırladığınız teknik dosya ve test raporları başvuru hazırlığını hızlandırabilir.'],
         ['Türk üretici EAC belgesine doğrudan başvurabilir mi?', 'EAC beyanı ve sertifikasında başvuru sahibinin Avrasya Ekonomik Birliği’nde kayıtlı olması gerekir. Başvuru ithalatçınız, yetkili temsilciniz veya Rusya’daki şirketiniz adına yapılır.'],
+        ['EAC belgesi hangi ülkelerde geçerlidir?', 'Rusya, Kazakistan, Belarus, Ermenistan ve Kırgızistan’da. Beş ülke Avrasya Ekonomik Birliği üyesidir; bir ülkede alınan geçerli belge diğerlerinde de kullanılır.'],
+        ['EAC belgesini kim verir?', 'Sertifikayı akredite belgelendirme kuruluşu düzenler. Beyanı ise başvuru sahibi kaydeder ve sorumluluğu taşır. Biz belge veren kuruluş değiliz; doğru belgeyi belirler, dosyayı ve süreci yürütürüz.'],
+        ['Ürünüm EAC istemiyorsa ne yapmalıyım?', 'İthalatçı bunu kanıtlamak zorundadır. Yetkili kuruluştan, ürünün belgeye tabi olmadığını gösteren muafiyet mektubu (otkaznoe pismo) alınır.'],
+        ['EAC belgesi ne kadar tutar?', 'Ürüne, test sayısına ve belge türüne göre değişir. Yayımlanan başlangıç ücretleri ve devlet desteği için [[gEac|EAC belgesi fiyatı]] rehberine bakın.'],
       ], related: ['sgr', 'znak', 'company'],
     },
     znak: {
