@@ -3,7 +3,7 @@ const p = (slug, nav, title, desc, h1, lead, ui, names) => ({ slug, nav, short: 
 // Topic -> pages whose questions are listed. Order matters.
 export const hubGroups = {
   company: ['company', 'gDocs', 'gTax', 'gProfit', 'invest'],
-  export: ['consulting', 'gExport', 'gCustoms', 'gPay', 'gTry', 'b2b', 'gFind'],
+  export: ['consulting', 'strategy', 'gExport', 'gCustoms', 'gPay', 'gTry', 'b2b', 'gFind'],
   docs: ['cert', 'gEac', 'sgr', 'gSgr', 'znak', 'gZnak', 'gMark', 'gBrand'],
   online: ['warehouse', 'gMarket', 'gCross'],
   fairs: ['fairs', 'stand', 'interp', 'dmc', 'gVisa', 'calendar', 'mosbuild', 'worldfood'],

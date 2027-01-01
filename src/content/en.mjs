@@ -81,7 +81,7 @@ export default {
           ['We follow quotes and samples', 'We pass on your quotation and bring the questions back to you in English.'],
           ['We visit in person', 'Where needed we go to the buyer’s office or plant and arrange a visit to your factory.'],
           ['We report the outcome', 'You see regularly which stage each buyer has reached.'] ] },
-        { h: 'Which Moscow fair is right for you?', type: 'text', p: ['Prodexpo and [[worldfood|WorldFood]] lead for food, [[mosbuild|MosBuild]] for building, RosUpack for packaging and InterCHARM for cosmetics. Dates and advice are in the [[calendar|2027 Moscow fair calendar]].'] },
+        { h: 'Which Moscow fair is right for you?', type: 'text', p: ['Prodexpo and [[worldfood|WorldFood]] lead for food, [[mosbuild|MosBuild]] for building, RosUpack for packaging and InterCHARM for cosmetics. CPM for clothing and Hometextile & Design for home textiles take place at VDNH Expo. Dates and advice are in the [[calendar|2027 Moscow fair calendar]].'] },
       ],
       faq: [
         ['Do you support companies in a national pavilion?', 'Yes. Even if stand and freight are in the pavilion package, we can provide interpreters, hotels, transfers, appointments and follow-up.'],
@@ -111,14 +111,15 @@ export default {
           ['Trademark registration', 'Trademark and patent filings in Russia and monitoring of infringement.'],
           ['Work permits', 'Visa, work and residence procedures, including highly qualified specialist (HQS) status.'] ] },
         { h: 'Field work, hiring and growth', type: 'list', items: [
-          ['Market and competitor analysis', 'A report on demand, pricing, competition and distribution.'],
+          ['Market and competitor analysis', 'A [[strategy|report]] on demand, pricing, competition and distribution before you arrive.'],
           ['Distributor and partner checks', 'We visit the company and review its capacity and trading history.'],
           ['Recruitment', 'Candidates and hiring support for sales, field, operations or factory teams.'],
           ['Commercial representation', 'Buyer development, samples and quotations, regular field reports.'],
           ['Brand and marketing', 'Positioning for Russia, campaigns, a Russian website and digital sales channels.'],
-          ['Long-term strategy', 'Selecting a specialist firm for a 5-year brand strategy, and software to track goals and KPIs.'] ] },
+          ['Long-term strategy', 'A [[strategy|five-year entry plan]] with competitor analysis, the first three cities and yearly targets.'] ] },
       ],
       faq: [
+        ['Do you choose the accountant and lawyer?', 'We find candidates that suit your sector and size and set out fees and duties side by side. You make the final choice and sign directly with them; we can handle daily follow-up if you wish.'],
         ['Can a Turkish company get support for its costs in Russia?', 'Yes, for certificates, fairs, rent, trademarks and online advertising. See [[gSupport|rates, limits and deadlines]].'],
         ['Do you also help with buying from Russia?', 'Yes. We research and visit producers and negotiate in Russian. For duty and documents see the [[gImport|guide to importing from Russia]].'],
         ['Should I register my trademark before entering Russia?', 'Yes, file before the first fair or shipment. Protection at home does not extend to Russia. See [[gBrand|fees and timing]].'],
@@ -264,7 +265,7 @@ export default {
       slug: 'investment-incentives-russia', nav: 'Investment', short: 'Manufacturing and incentives', blurb: 'Region choice, land, finance and incentive applications.',
       title: 'Manufacturing Investment and Incentives in Russia | Coskun Partners',
       desc: 'Region selection, special economic zones, land lease, finance and incentive applications for companies planning a factory in Russia.',
-      h1: 'Manufacturing investment and incentives in Russia',
+      h1: 'Manufacturing investment and incentives in Russia', date: '2027-01-01', src: ['http://council.gov.ru/media/files/vZsNMZJWpUAunwaZegP0AIdJWJfIAF91.pdf', 'https://www.pgplaw.ru/analytics-and-brochures/alerts/popravki-v-nk-rf-primenenie-investitsionnykh-nalogovykh-lgot', 'https://www.pgplaw.ru/analytics-and-brochures/alerts/izmeneniya-v-nk-rf-osen-2026-nalog-na-pribyl-prinyato', 'https://finance.ec.europa.eu/news/eu-adopts-19th-package-sanctions-against-russia-2025-10-23_en'],
       lead: 'Depending on region and sector, investors who build a factory in Russia may qualify for tax relief, long land leases, favourable finance and cost support. We research the right region and prepare the documents for the official application channels.',
       sections: [
         { h: 'Main types of incentive', type: 'list', p: 'Rates and terms vary by region, sector, investment size and year. No incentive is certain until the application is approved.', items: [
@@ -279,10 +280,12 @@ export default {
           ['Site visits', 'We tour candidate sites and request terms in writing from the official investment office.'],
           ['Company and application', 'The [[company|Russian company]] is formed and the incentive file prepared.'],
           ['Plant set-up', 'Machinery import, permits, staffing and start of production are coordinated.'] ] },
+        { h: 'Special economic zone rules in 2027', type: 'table', p: 'Last checked: 1 January 2027. Do not decide on an investment before the zone confirms its terms in writing.', head: ['Topic', 'Rule'], rows: [['Minimum investment', 'RUB 120 million in an industrial zone, excluding VAT'], ['Profit tax', 'Reduced; rate and period vary by zone'], ['Property and land tax', 'Not charged for a set period, which depends on the zone'], ['Cap on tax relief', 'For companies admitted after 1 April 2026, total tax relief cannot exceed the amount invested'], ['If a court terminates the agreement', 'From 1 January 2027 the reduced profit tax rate can be lost retroactively']] },
+        { h: 'What does our investment consulting cover?', type: 'text', p: ['We research which incentive fits your project, compare zones and prepare the application file. On investment projects we work with a partner firm that specialises in this field. We recommend a [[strategy|market analysis]] before you build a plant, because an incentive does not make an unsellable product profitable.', 'A sanctions check must come before site selection. The EU has banned new contracts with companies in certain Russian special economic zones; for Alabuga and Technopolis Moscow the ban also covers existing contracts. If you have an EU company, partner, bank or customer, take the decision with your lawyer.'] },
       ],
       faq: [
         ['Can foreign companies use Russian incentives?', 'Usually yes, through a company established in Russia. Investment, employment and local production conditions vary by programme, and restrictions may apply depending on the investor’s country.'],
-        ['What is the minimum investment?', 'There is no single threshold; region and programme decide. Once we have your project summary we list suitable programmes with their minimums.'],
+        ['What is the minimum investment?', 'The programme decides. In an industrial special economic zone the minimum is RUB 120 million. Once we have your project summary we list suitable programmes with their minimums.'],
         ['Can I rent an existing factory building?', 'Yes. Many industrial parks rent out ready production space. We compare this option with land and construction for investors who want to start sooner.'],
         ['Can I test the market before manufacturing?', 'Yes, and it is often sensible. A [[warehouse|sales trial]] or [[fairs|trade fair]] lets you measure demand and base the investment decision on real data.'],
       ], related: ['company', 'consulting', 'cert'],

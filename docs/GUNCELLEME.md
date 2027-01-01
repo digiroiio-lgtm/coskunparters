@@ -23,3 +23,6 @@ Son kontrol: 1 Ocak 2027. Sayfayı güncelleyince `date` alanını da değiştir
 | Her 6 ayda bir | Chestny Znak kod ücreti ve cezalar | `guides-sprint3.mjs`, gMark |
 | 1 Ocak 2028 | Boya için Avrasya düzenlemesi başlıyor | `event-pages.mjs` |
 | Her 6 ayda bir | EAC başlangıç fiyatları, KDV ve kâr payı oranları | `guides-export.mjs`, `guides-money.mjs` |
+| Her ay (2027) | VDNH Expo ve Crocus Expo fuar tarihleri ve adresleri; geçen fuarları çıkarın | `fair-pages.mjs`, calendar |
+| Her 6 ayda bir | Özel ekonomik bölge şartları, vergi kuralları ve AB yaptırımları | `tr/en/ru.mjs`, invest |
+| Her 6 ayda bir | Ozon ve Wildberries bölge payları, teslimat ücreti kuralları | `strategy.mjs` |

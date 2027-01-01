@@ -82,7 +82,7 @@ export default {
           ['Teklif ve numuneyi takip ederiz', 'Fiyat teklifinizi iletir, soruları size Türkçe aktarırız.'],
           ['Yerinde ziyaret ederiz', 'Gerekirse alıcının ofisine veya tesisine gider, Türkiye’deki fabrikanıza ziyareti planlarız.'],
           ['Sonucu raporlarız', 'Hangi alıcıyla hangi aşamada olduğunuzu düzenli olarak görürsünüz.'] ] },
-        { h: 'Hangi Moskova fuarına katılmalısınız?', type: 'text', p: ['Gıda için Prodexpo ve [[worldfood|WorldFood]], yapı için [[mosbuild|MosBuild]], ambalaj için RosUpack, kozmetik için InterCHARM öne çıkar. Tarihler ve hazırlık önerileri [[calendar|2027 Moskova fuar takviminde]].'] },
+        { h: 'Hangi Moskova fuarına katılmalısınız?', type: 'text', p: ['Gıda için Prodexpo ve [[worldfood|WorldFood]], yapı için [[mosbuild|MosBuild]], ambalaj için RosUpack, kozmetik için InterCHARM öne çıkar. Giyimde CPM, ev tekstilinde Hometextile & Design VDNH Expo’da yapılır. Tarihler ve hazırlık önerileri [[calendar|2027 Moskova fuar takviminde]].'] },
       ],
       faq: [
         ['Milli katılımla giden firmaya da hizmet veriyor musunuz?', 'Evet. Stant ve nakliye birlik paketinde olsa da tercüman, otel, transfer, alıcı randevusu ve fuar sonrası takip için bizimle çalışabilirsiniz.'],
@@ -113,17 +113,18 @@ export default {
           ['Marka tescili', 'Rusya’da marka ve patent başvurusu, ihlallere karşı takip.'],
           ['Çalışma izinleri', 'Yüksek nitelikli uzman (VKS) statüsü dahil vize, çalışma ve oturum süreçleri.'] ] },
         { h: 'Saha, ekip ve büyüme', type: 'list', items: [
-          ['Pazar ve rakip analizi', 'Talep, fiyat, rekabet ve dağıtım kanallarının raporlanması.'],
+          ['Pazar ve rakip analizi', 'Siz gelmeden önce talep, fiyat, rekabet ve dağıtım kanallarının [[strategy|raporlanması]].'],
           ['Distribütör ve iş ortağı doğrulama', 'Firmayı yerinde görür, kapasitesini ve ticari geçmişini inceleriz.'],
           ['Personel bulma', 'Satış, saha, operasyon veya fabrika ekibi için aday arama ve işe alım desteği.'],
           ['Ticari temsilcilik', 'Alıcı geliştirme, numune ve teklif süreci, düzenli saha raporu.'],
           ['Marka ve pazarlama', 'Rusya’ya uygun konumlandırma, kampanya, Rusça web sitesi ve dijital satış kanalları.'],
-          ['Uzun vadeli strateji', '5 yıllık marka stratejisi için uzman firma seçimi, hedef ve KPI takip yazılımının kurulması.'] ] },
+          ['Uzun vadeli strateji', 'Rakip analizi, ilk üç şehir ve yıllık hedeflerle [[strategy|beş yıllık giriş planı]].'] ] },
       ],
       faq: [
         ['Rusya giderlerimiz için devlet desteği alabilir miyiz?', 'Evet. Belge, fuar, kira, marka tescili ve online reklam için destekler var. [[gSupport|Oranlar, limitler ve süreler]].'],
         ['Gümrükte bekleme süresi kısaltılabilir mi?', 'Türkiye ve Rusya gümrükleri arasında Basitleştirilmiş Gümrük Hattı (BGH) adlı gönüllü bir sistem var. İhracatçı bilgileri TİM üzerinden önceden gönderir; öncelikli geçiş ve daha az fiziki kontrol amaçlanır. Güncel başvuru koşulunu TİM’den teyit edin.'],
         ['Rusya’dan ürün alımında da destek veriyor musunuz?', 'Evet. Üreticiyi araştırır, yerinde görür ve görüşmeyi Rusça yürütürüz. Vergi ve belgeler için [[gImport|Rusya’dan ithalat rehberine]] bakın.'],
+        ['Muhasebeci ve avukatı siz mi seçiyorsunuz?', 'Sektörünüze ve ölçeğinize uygun adayları bulur, ücret ve görev kapsamını yan yana koyarız. Son seçimi siz yapar, sözleşmeyi doğrudan imzalarsınız; günlük takibi isterseniz biz yürütürüz.'],
         ['Rusya pazarı araştırması neleri içerir?', 'Ürününüzün Rusya’daki rakiplerini, perakende ve online fiyatlarını, belge zorunluluğunu, dağıtım kanallarını ve olası alıcıları içerir. Sonunda hangi modelle girmenizin mantıklı olduğunu yazılı olarak alırsınız.'],
         ['Rusya ile ticarette yaptırımlar beni etkiler mi?', 'Ürüne, alıcıya, bankaya ve varsa AB veya ABD bağlantılarınıza göre değişir. Sevkiyat ve ödeme planından önce ürün kodunun, alıcının ve bankanın güncel listelerde kontrol edilmesi ve gerekirse hukuki görüş alınması gerekir.'],
         ['Rusya’dan ödeme nasıl alınır?', 'Ödeme yolu, tarafların bankalarına ve güncel kurallara göre değişir. Çalışan kanalı ilk sevkiyattan önce bankalarla teyit etmenizi öneririz; bu görüşmelerde size yardımcı oluyoruz.'],
@@ -266,7 +267,7 @@ export default {
       slug: 'rusya-yatirim-tesvikleri', nav: 'Yatırım ve teşvik', short: 'Üretim yatırımı ve teşvikler', blurb: 'Bölge seçimi, arazi, finansman ve teşvik başvurusu.',
       title: 'Rusya’da Fabrika Kurmak ve Yatırım Teşvikleri | Coskun Partners',
       desc: 'Rusya’da üretim yatırımı yapacak Türk firmaları için bölge seçimi, özel ekonomik bölgeler, arazi kiralama, finansman ve teşvik başvuru desteği.',
-      h1: 'Rusya’da üretim yatırımı ve teşvikler',
+      h1: 'Rusya’da üretim yatırımı ve teşvikler', date: '2027-01-01', src: ['http://council.gov.ru/media/files/vZsNMZJWpUAunwaZegP0AIdJWJfIAF91.pdf', 'https://www.pgplaw.ru/analytics-and-brochures/alerts/popravki-v-nk-rf-primenenie-investitsionnykh-nalogovykh-lgot', 'https://www.pgplaw.ru/analytics-and-brochures/alerts/izmeneniya-v-nk-rf-osen-2026-nalog-na-pribyl-prinyato', 'https://finance.ec.europa.eu/news/eu-adopts-19th-package-sanctions-against-russia-2025-10-23_en'],
       lead: 'Rusya’da fabrika kuran yatırımcılar bölgeye ve sektöre göre vergi indirimi, uzun süreli arazi kiralama, uygun finansman ve gider desteğinden yararlanabilir. Projenize uygun bölgeyi araştırır, resmî başvuru kanallarını ve gereken belgeleri hazırlarız.',
       sections: [
         { h: 'Başlıca teşvik türleri', type: 'list', p: 'Oran ve şartlar bölgeye, sektöre, yatırım tutarına ve başvuru yılına göre değişir. Hiçbir teşvik başvuru onaylanmadan kesin değildir.', items: [
@@ -281,10 +282,12 @@ export default {
           ['Yerinde ziyaret', 'Aday sahaları gezer, resmî yatırım ofisinden şartları yazılı isteriz.'],
           ['Şirket ve başvuru', '[[company|Rus şirketi]] kurulur, teşvik dosyası hazırlanır.'],
           ['Tesis kurulumu', 'Makine ithalatı, izinler, personel ve üretime geçiş koordine edilir.'] ] },
+        { h: 'Özel ekonomik bölgede 2027 kuralları', type: 'table', p: 'Son kontrol: 1 Ocak 2027. Bölge yönetiminden yazılı teyit almadan yatırım kararı vermeyin.', head: ['Konu', 'Kural'], rows: [['En düşük yatırım', 'Sanayi tipi bölgede 120 milyon ruble, KDV hariç'], ['Kurumlar vergisi', 'İndirimli; oran ve süre bölgeye göre değişir'], ['Emlak ve arazi vergisi', 'Belirli bir süre alınmaz; süreyi bölge belirler'], ['İndirimin üst sınırı', '1 Nisan 2026’dan sonra giren firmada toplam vergi avantajı yapılan yatırımı aşamaz'], ['Sözleşme mahkemeyle feshedilirse', '1 Ocak 2027’den itibaren indirimli kurumlar vergisi hakkı geriye dönük kaybedilebilir']] },
+        { h: 'Yatırım danışmanlığında neler yapıyoruz?', type: 'text', p: ['Hangi teşvikin projenize uyduğunu araştırır, bölgeleri karşılaştırır ve başvuru dosyasını hazırlarız. Yatırım projelerinde bu alanda uzmanlaşmış iş ortağımızla birlikte çalışırız. Fabrika kurmadan önce [[strategy|pazar analizi]] yapmanızı öneririz; teşvik, satılmayan bir ürünü kârlı hale getirmez.', 'Yer seçmeden önce yaptırım kontrolü şarttır. AB, bazı Rus özel ekonomik bölgelerindeki şirketlerle yeni sözleşme yapılmasını yasakladı; Alabuga ve Technopolis Moskova’da yasak mevcut sözleşmeleri de kapsıyor. AB’de şirketiniz, ortağınız, bankanız veya müşteriniz varsa kararı hukukçunuzla birlikte verin.'] },
       ],
       faq: [
         ['Türk firmaları Rusya’daki teşviklerden yararlanabilir mi?', 'Evet, genellikle Rusya’da kurulmuş bir şirket üzerinden yararlanır. Yatırım tutarı, istihdam ve yerli üretim şartları programa göre değişir.'],
-        ['Teşvik için en az ne kadar yatırım gerekir?', 'Tek bir alt sınır yoktur; bölge ve program belirler. Proje özetinizi aldıktan sonra uygun programları alt limitleriyle birlikte listeleriz.'],
+        ['Teşvik için en az ne kadar yatırım gerekir?', 'Program belirler. Sanayi tipi özel ekonomik bölgede alt sınır 120 milyon rubledir. Proje özetinizi aldıktan sonra uygun programları alt limitleriyle birlikte listeleriz.'],
         ['Hazır fabrika binası kiralanabilir mi?', 'Evet. Birçok sanayi parkı hazır üretim alanı kiralar. Üretime daha hızlı geçmek isteyenler için arsa ve inşaat yerine bu seçeneği de karşılaştırıyoruz.'],
         ['Üretime başlamadan önce pazarı denemek mümkün mü?', 'Mümkün ve çoğu zaman mantıklı. Önce [[warehouse|deneme satışı]] veya [[fairs|fuar katılımıyla]] talebi ölçüp yatırım kararını bu veriyle verebilirsiniz.'],
       ], related: ['company', 'consulting', 'cert'],

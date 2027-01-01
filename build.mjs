@@ -9,6 +9,7 @@ import { mark, markBox, word, wordBox } from './src/logo.mjs';
 import fairPages, { fairs as FAIRS, homeCopy } from './src/content/fair-pages.mjs';
 import eventPages from './src/content/event-pages.mjs';
 import sgrPage from './src/content/sgr.mjs';
+import strategyPage from './src/content/strategy.mjs';
 import deleg, { planner as PLAN } from './src/content/delegation-pages.mjs';
 import { pageImage as PIC, ratio as PRATIO, alt as PALT, photoNote } from './src/content/images.mjs';
 import teamPages, { people as PEOPLE, ui as TUI } from './src/content/team.mjs';
@@ -27,13 +28,13 @@ import { publishedState } from './server/catalog-state.mjs';
 
 const langs = [tr, en, ru];
 const GF = {}; // eligibility form copy per language
-for (const L of langs) { const { form, ...rest } = guides[L.lang], pages = { ...exportGuides[L.lang], ...moneyGuides[L.lang], ...guides2027[L.lang], ...guidesS2[L.lang], ...guidesS3[L.lang], ...guidesS4[L.lang], ...rest }; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], eventPages[L.lang], { sgr: sgrPage[L.lang], faq: faqHub[L.lang] }, deleg[L.lang], teamPages[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
+for (const L of langs) { const { form, ...rest } = guides[L.lang], pages = { ...exportGuides[L.lang], ...moneyGuides[L.lang], ...guides2027[L.lang], ...guidesS2[L.lang], ...guidesS3[L.lang], ...guidesS4[L.lang], ...rest }; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], eventPages[L.lang], { sgr: sgrPage[L.lang], strategy: strategyPage[L.lang], faq: faqHub[L.lang] }, deleg[L.lang], teamPages[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
 for (const k of Object.keys(PEOPLE)) if (existsSync(`src/assets/img/team-${k}-1000.webp`)) { PIC[k] = `team-${k}`; for (const L of langs) PALT[L.lang][`team-${k}`] = `${PEOPLE[k].name[L.lang]}, Coskun Partners`; }
 const EVENTS = ['mosbuild', 'worldfood'];
 const FAIR = ['fairs', 'stand', 'interp', 'dmc', 'calendar', ...EVENTS];
 const DEF = langs.find((L) => L.lang === cfg.defaultLang);
 const DELEG = ['heyet', 'urge', 'b2b', 'heyetcal'];
-const SETUP = ['company', 'consulting', 'cert', 'sgr', 'znak', 'warehouse', 'invest'];
+const SETUP = ['company', 'consulting', 'strategy', 'cert', 'sgr', 'znak', 'warehouse', 'invest'];
 const SERVICES = [...FAIR, ...DELEG, ...SETUP];
 const out = 'dist';
 const hash = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
@@ -154,7 +155,7 @@ function schema(L, k) {
   if (p.people || p.person) { const ks = p.person ? [p.person] : Object.keys(PEOPLE); g[0].employee = ks.map((x) => ({ '@id': personId(x) })); g.push(...ks.map((x) => personLd(L, x))); }
   if (k !== 'home') g.push({ '@type': 'BreadcrumbList', itemListElement: [['home', L.ui.home], ...(p.parent ? [[p.parent, L.pages[p.parent].nav]] : []), [k, p.nav]].map(([x, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path(L, x)) })) });
   if (SERVICES.includes(k)) g.push({ '@type': 'Service', '@id': url + '#service', name: p.short, serviceType: p.short, description: p.lead, url, provider: { '@id': org }, areaServed: { '@type': 'Country', name: 'Russia' } });
-  if (p.calendar || p.event) FAIRS.filter((f) => p.calendar || f.key === p.event).forEach((f) => g.push({ '@type': 'Event', name: `${f.name} 2027`, ...(p.event ? { description: p.desc, url, image: abs(`/assets/img/${PIC[k]}-1600.webp`), eventStatus: 'https://schema.org/EventScheduled', organizer: { '@type': 'Organization', name: 'ITE Group', url: 'https://ite.group/' } } : {}), startDate: f.start, endDate: f.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: 'Crocus Expo', address: { '@type': 'PostalAddress', addressLocality: 'Krasnogorsk', addressRegion: 'Moscow Oblast', addressCountry: 'RU' } } }));
+  if (p.calendar || p.event) FAIRS.filter((f) => p.calendar || f.key === p.event).forEach((f) => g.push({ '@type': 'Event', name: `${f.name} 2027`, ...(p.event ? { description: p.desc, url, image: abs(`/assets/img/${PIC[k]}-1600.webp`), eventStatus: 'https://schema.org/EventScheduled', organizer: { '@type': 'Organization', name: 'ITE Group', url: 'https://ite.group/' } } : {}), startDate: f.start, endDate: f.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: f.vdnh ? { '@type': 'Place', name: 'VDNH EXPO', address: { '@type': 'PostalAddress', streetAddress: '119 Prospekt Mira', addressLocality: 'Moscow', addressCountry: 'RU' } } : { '@type': 'Place', name: 'Crocus Expo', address: { '@type': 'PostalAddress', addressLocality: 'Krasnogorsk', addressRegion: 'Moscow Oblast', addressCountry: 'RU' } } }));
   if (p.guide) g.push({ '@type': 'Article', headline: p.h1, description: p.desc, inLanguage: L.lang, datePublished: p.date, dateModified: p.date, author: { '@id': org }, publisher: { '@id': org }, mainEntityOfPage: url });
   if (p.faq?.length) g.push({ '@type': 'FAQPage', '@id': url + '#faq', inLanguage: L.lang, mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
   return ld({ '@context': 'https://schema.org', '@graph': g });
