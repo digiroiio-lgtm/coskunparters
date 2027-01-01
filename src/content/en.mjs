@@ -263,21 +263,6 @@ export default {
         ['Can I test the market before manufacturing?', 'Yes, and it is often sensible. A [[warehouse|sales trial]] or [[fairs|trade fair]] lets you measure demand and base the investment decision on real data.'],
       ], related: ['company', 'consulting', 'cert'],
     },
-    about: {
-      slug: 'about', nav: 'About', title: 'About Us | Coskun Partners Moscow',
-      desc: 'Coskun Partners is a Moscow-based team providing trade fair operations and business consulting in Russia for Turkish and international companies.',
-      h1: 'A team that lives in Moscow and speaks your language',
-      lead: 'Coskun Partners is a B2B consulting and trade fair operations brand that helps Turkish and international companies enter the Russian market in a planned way. Our office is in Moscow, at the Park Pobedy business centre.',
-      sections: [
-        { h: 'Where does our experience come from?', type: 'list', items: [
-          ['32 years in Russia', 'Our team includes people who have lived in Russia for 32 years and know its business culture and institutions from the inside.'],
-          ['15 years running companies', 'Day-to-day experience in import, customs, certification, retail and distributor networks.'],
-          ['Our own trade', 'We sell gluten-free and vegan food in Russia and manage our own warehouse and online channels.'],
-          ['Operational discipline', 'Supply chain, contract logistics and operational efficiency expertise at Six Sigma Black Belt level.'] ] },
-        { h: 'Sectors we work with', type: 'text', p: ['We work with fast-moving consumer goods, food, cosmetics, building materials, hand tools, industrial products and consumer brands. If your product is not listed, we can still run a certification and market check.'] },
-        { h: 'Working languages', type: 'text', p: ['English, Russian and Turkish. We speak with you in English or Turkish and correspond with Russian authorities and buyers in Russian.'] },
-      ], faq: [], related: ['fairs', 'consulting', 'company'],
-    },
     contact: {
       slug: 'contact', nav: 'Contact', title: 'Contact | Coskun Partners Moscow Office',
       desc: 'Contact Coskun Partners about trade fairs, company formation and certification in Russia. Moscow office, phone numbers, WhatsApp and email.',

@@ -10,6 +10,7 @@ import fairPages, { fairs as FAIRS, homeCopy } from './src/content/fair-pages.mj
 import sgrPage from './src/content/sgr.mjs';
 import deleg, { planner as PLAN } from './src/content/delegation-pages.mjs';
 import { pageImage as PIC, ratio as PRATIO, alt as PALT, photoNote } from './src/content/images.mjs';
+import teamPages, { people as PEOPLE, ui as TUI } from './src/content/team.mjs';
 import siteIndex from './src/content/site-index.mjs';
 import guides, { guidesFor } from './src/content/guides.mjs';
 import { globalTrading, T as GTT } from './src/gt/render.mjs';
@@ -17,7 +18,8 @@ import { publishedState } from './server/catalog-state.mjs';
 
 const langs = [tr, en, ru];
 const GF = {}; // eligibility form copy per language
-for (const L of langs) { const { form, ...pages } = guides[L.lang]; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], { sgr: sgrPage[L.lang] }, deleg[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
+for (const L of langs) { const { form, ...pages } = guides[L.lang]; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], { sgr: sgrPage[L.lang] }, deleg[L.lang], teamPages[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
+for (const k of Object.keys(PEOPLE)) if (existsSync(`src/assets/img/team-${k}-1000.webp`)) { PIC[k] = `team-${k}`; for (const L of langs) PALT[L.lang][`team-${k}`] = `${PEOPLE[k].name[L.lang]}, Coskun Partners`; }
 const FAIR = ['fairs', 'stand', 'interp', 'dmc', 'calendar'];
 const DEF = langs.find((L) => L.lang === cfg.defaultLang);
 const DELEG = ['heyet', 'urge', 'b2b', 'heyetcal'];
@@ -89,7 +91,7 @@ function home(L) {
 ${faqBlock(L, p.faq)}${GT.homeBlock(L)}${cta(L)}`;
 }
 
-const contactFacts = (L) => { const u = L.ui; return `<dl class="facts"><div><dt>${esc(u.trLine)}</dt><dd><a href="tel:${cfg.phones.tr[0]}">${cfg.phones.tr[1]}</a></dd></div><div><dt>${esc(u.ruLine)}</dt><dd><a href="tel:${cfg.phones.ru[0]}">${cfg.phones.ru[1]}</a></dd></div><div><dt>${esc(u.email)}</dt><dd>${cfg.emails.map((e) => `<a href="mailto:${e}">${e}</a>`).join('<br>')}</dd></div><div><dt>${esc(u.office)}</dt><dd>${u.address.map(esc).join('<br>')}<br>${esc(u.postal)}: ${cfg.postalCode}<br><span class="hint">${esc(u.way)}</span><br><a href="${cfg.map}" rel="noopener">${esc(u.map)}</a></dd></div><div><dt>${esc(u.hours)}</dt><dd>${esc(u.hoursText)}<br><span class="hint">${esc(u.hoursNote)}</span></dd></div></dl>`; };
+const contactFacts = (L) => { const u = L.ui; return `<dl class="facts"><div><dt>${esc(u.trLine)}</dt><dd><a href="tel:${cfg.phones.tr[0]}">${cfg.phones.tr[1]}</a></dd></div><div><dt>${esc(u.ruLine)}</dt><dd><a href="tel:${cfg.phones.ru[0]}">${cfg.phones.ru[1]}</a></dd></div><div><dt>${esc(u.email)}</dt><dd>${Object.entries(PEOPLE).map(([k, x]) => `<a href="${path(L, k)}">${esc(x.name[L.lang])}</a><br><a href="mailto:${x.email}">${x.email}</a>`).join('<br>')}</dd></div><div><dt>${esc(u.office)}</dt><dd>${u.address.map(esc).join('<br>')}<br>${esc(u.postal)}: ${cfg.postalCode}<br><span class="hint">${esc(u.way)}</span><br><a href="${cfg.map}" rel="noopener">${esc(u.map)}</a></dd></div><div><dt>${esc(u.hours)}</dt><dd>${esc(u.hoursText)}<br><span class="hint">${esc(u.hoursNote)}</span></dd></div></dl>`; };
 
 function contact(L) {
   const f = L.form;
@@ -117,9 +119,11 @@ function plannerForm(L) {
   return `<section class="sec tint" id="plan-sec"><div class="wrap split"><div class="sec-h"><h2>${esc(g.h)}</h2><p>${esc(g.p)}</p></div><div class="sec-b"><form id="plan" class="rfq" data-c="${esc(JSON.stringify(data))}"><div class="g2">${sel('org', g.org, g.orgs)}<label>${esc(g.sector)}<input name="sector"></label>${sel('size', g.size, g.sizes)}${sel('support', g.support, g.supports)}<label>${esc(g.when)}<input name="when"></label><fieldset class="full"><legend>${esc(g.need)}</legend>${g.services.map(([t], i) => `<label class="ck"><input type="checkbox" name="s" value="${i}"> <span>${esc(t)}</span></label>`).join('')}</fieldset></div><p class="err" role="alert" hidden></p><button class="btn gold">${esc(g.make)}</button></form><div id="plan-out" class="plan-out" tabindex="-1" hidden></div></div></div></section>`;
 }
 const hasForm = (L, k) => k === 'company' || k === 'sgr' || !!L.pages[k]?.guide;
-const guideMeta = (L, p) => `<p class="by">${esc(GF[L.lang].updated)}: <time datetime="${p.date}">${new Date(p.date + 'T12:00Z').toLocaleDateString(L.locale.replace('_', '-'), { dateStyle: 'long', timeZone: 'UTC' })}</time></p>`;
+const guideMeta = (L, p) => `<p class="by">${esc(GF[L.lang].updated)}: <time datetime="${p.date}">${new Date(p.date + 'T12:00Z').toLocaleDateString(L.locale.replace('_', '-'), { dateStyle: 'long', timeZone: 'UTC' })}</time>${p.guide ? `<span class="by-t">${esc(TUI[L.lang].by)}: <a href="${path(L, 'team')}">${esc(TUI[L.lang].byName)}</a></span>` : ''}</p>`;
 const guideEnd = (L, p) => `<section class="sec"><div class="wrap"><p class="note">${esc(GF[L.lang].note)}${p.src ? ` ${esc(GF[L.lang].source)}: ${p.src.map((u) => `<a href="${u}" rel="noopener">${new URL(u).host.replace('www.', '')}</a>`).join(', ')}.` : ''}</p></div></section>`;
 
+const personId = (k) => `${cfg.url}/#${k}`;
+const personLd = (L, k) => { const x = PEOPLE[k], p = L.pages[k], [givenName, familyName] = x.name[L.lang].split(' '); return { '@type': 'Person', '@id': personId(k), name: x.name[L.lang], givenName, familyName, alternateName: [...new Set([x.name.en, x.name.en.replace('İ', 'I').replace('ş', 's'), x.name.ru])].filter((n) => n !== x.name[L.lang]), jobTitle: p.role, description: p.desc, url: abs(path(L, k)), email: x.email, worksFor: { '@id': cfg.url + '/#organization' }, workLocation: { '@type': 'City', name: L.lang === 'tr' ? 'Moskova' : L.lang === 'ru' ? 'Москва' : 'Moscow' }, knowsLanguage: x.langs, knowsAbout: p.related.map((r) => L.pages[r].short), ...(PIC[k] ? { image: abs(`/assets/img/${PIC[k]}-1600.webp`) } : {}), ...(x.sameAs.length ? { sameAs: x.sameAs } : {}) }; };
 function schema(L, k) {
   const p = L.pages[k], url = abs(path(L, k)), org = cfg.url + '/#organization';
   const g = [
@@ -128,9 +132,10 @@ function schema(L, k) {
       geo: { '@type': 'GeoCoordinates', latitude: cfg.geo[0], longitude: cfg.geo[1] }, hasMap: cfg.map, openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
       areaServed: [{ '@type': 'Country', name: 'Russia' }, { '@type': 'Country', name: 'Türkiye' }], knowsLanguage: ['tr', 'ru', 'en'], knowsAbout: SERVICES.map((s) => L.pages[s].short) },
     { '@type': 'WebSite', '@id': cfg.url + '/#website', url: cfg.url + '/', name: cfg.brand, alternateName: 'Coskun Partners Global', publisher: { '@id': org }, inLanguage: ['tr', 'en', 'ru'] },
-    { '@type': k === 'about' ? 'AboutPage' : k === 'contact' ? 'ContactPage' : 'WebPage', '@id': url + '#webpage', url, name: p.title, description: p.desc, inLanguage: L.lang, isPartOf: { '@id': cfg.url + '/#website' }, about: { '@id': org }, ...(p.date ? { dateModified: p.date } : {}) },
+    { '@type': p.person ? 'ProfilePage' : p.people ? 'AboutPage' : k === 'contact' ? 'ContactPage' : 'WebPage', '@id': url + '#webpage', url, name: p.title, description: p.desc, inLanguage: L.lang, isPartOf: { '@id': cfg.url + '/#website' }, about: { '@id': p.person ? personId(p.person) : org }, ...(p.person ? { mainEntity: { '@id': personId(p.person) } } : k === 'team' ? { mainEntity: { '@id': org } } : {}), ...(p.date ? { dateModified: p.date } : {}) },
   ];
-  if (k !== 'home') g.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: L.ui.home, item: abs(path(L, 'home')) }, { '@type': 'ListItem', position: 2, name: p.nav, item: url }] });
+  if (p.people || p.person) { const ks = p.person ? [p.person] : Object.keys(PEOPLE); g[0].employee = ks.map((x) => ({ '@id': personId(x) })); g.push(...ks.map((x) => personLd(L, x))); }
+  if (k !== 'home') g.push({ '@type': 'BreadcrumbList', itemListElement: [['home', L.ui.home], ...(p.parent ? [[p.parent, L.pages[p.parent].nav]] : []), [k, p.nav]].map(([x, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path(L, x)) })) });
   if (SERVICES.includes(k)) g.push({ '@type': 'Service', '@id': url + '#service', name: p.short, serviceType: p.short, description: p.lead, url, provider: { '@id': org }, areaServed: { '@type': 'Country', name: 'Russia' } });
   if (p.calendar) FAIRS.forEach((f) => g.push({ '@type': 'Event', name: `${f.name} 2027`, startDate: f.start, endDate: f.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: 'Crocus Expo', address: { '@type': 'PostalAddress', addressLocality: 'Krasnogorsk', addressRegion: 'Moscow Oblast', addressCountry: 'RU' } } }));
   if (p.guide) g.push({ '@type': 'Article', headline: p.h1, description: p.desc, inLanguage: L.lang, datePublished: p.date, dateModified: p.date, author: { '@id': org }, publisher: { '@id': org }, mainEntityOfPage: url });
@@ -169,21 +174,21 @@ ${langNav(L, pathOf)}<a class="btn gold small" href="${path(L, 'contact')}">${es
 <footer><div class="wrap"><div class="f-brand"><a class="brand" href="${path(L, 'home')}" aria-label="${cfg.brand}">${logo()}${wordmark}</a><p>${esc(u.footer)}</p></div>
 ${navGroups(L).map(([t, xs]) => `<nav aria-label="${esc(t)}"><h2>${esc(t)}</h2>${xs.map((x) => link(x, L.pages[x].nav)).join('')}</nav>`).join('')}
 <div itemscope itemtype="https://schema.org/Organization" class="org"><meta itemprop="name" content="${cfg.brand}"><link itemprop="url" href="${cfg.url}/"><h2>${esc(L.pages.contact.nav)}</h2><a itemprop="telephone" content="${cfg.phones.tr[0]}" href="tel:${cfg.phones.tr[0]}">${cfg.phones.tr[1]}</a><a itemprop="telephone" content="${cfg.phones.ru[0]}" href="tel:${cfg.phones.ru[0]}">${cfg.phones.ru[1]}</a>${cfg.emails.map((e) => `<a itemprop="email" href="mailto:${e}">${e}</a>`).join('')}<h2>${esc(u.office)}</h2><address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><meta itemprop="postalCode" content="${cfg.postalCode}"><span itemprop="streetAddress">${esc(u.address[0])}<br>${esc(u.address[1])}</span><br><span itemprop="addressLocality">${esc(u.address[2].split(', ')[0])}</span>, <span itemprop="addressCountry">${esc(u.address[2].split(', ')[1])}</span></address><a href="${cfg.map}" rel="noopener">${esc(u.map)}</a></div>
-<div><a href="${GT.url(L, 'hub')}">Global Trading</a>${link('about')}</div>
+<div><a href="${GT.url(L, 'hub')}">Global Trading</a>${link('about')}${link('team')}</div>
 <p class="legal">© ${new Date().getFullYear()} ${cfg.brand}. ${esc(u.rights)} <a href="${path(L, 'index')}">${esc(L.pages.index.nav)}</a> <a href="${path(L, 'privacy')}">${esc(L.pages.privacy.nav)}</a><span>${esc(photoNote[L.lang])}</span></p></div></footer>
 ${k === 'contact' || gt === 'rfq' || gt === 'supplier' ? '' : `<div class="quick"><a href="tel:${cfg.phones[L.lang === 'tr' ? 'tr' : 'ru'][0]}">${esc(u.call)}</a><a href="${wa(u.waText)}" rel="noopener">WhatsApp</a></div>`}
 </body></html>`;
 }
 
 // Plain Markdown copy of each corporate page for AI assistants. Served with noindex so it never competes with the HTML page.
-const mdPath = (L, k) => `/md/${L.lang}/${L.pages[k].slug || 'index'}.md`;
+const mdPath = (L, k) => `/md/${L.lang}/${L.pages[k].slug.replace('/', '-') || 'index'}.md`;
 function markdown(L, k) {
   const p = L.pages[k], ab = (s) => s.replace(/\[\[(\w+)\|(.+?)\]\]/g, (_, x, t) => `[${t}](${abs(path(L, x))})`), row = (r) => `| ${r.map((c) => ab(c)).join(' | ')} |`;
   const tbl = (h, rs) => `${row(h)}\n|${h.map(() => '---').join('|')}|\n${rs.map(row).join('\n')}`;
   const sec = (s) => `## ${s.h}\n\n${s.type === 'table' ? `${s.p ? ab(s.p) + '\n\n' : ''}${tbl(s.head, s.rows)}` : s.type === 'text' || s.type === 'znak' ? s.p.map(ab).join('\n\n') : `${s.p ? ab(s.p) + '\n\n' : ''}${s.items.map(([t, x], i) => `${s.type === 'steps' ? i + 1 + '.' : '-'} **${t}:** ${ab(x)}`).join('\n')}`}`;
   const home = k === 'home' ? [`## ${p.fairH}\n\n${p.fairP}\n\n${FAIR.map((x) => `- [${L.pages[x].short}](${abs(path(L, x))}): ${L.pages[x].blurb}`).join('\n')}`, `## ${p.delH}\n\n${p.delP}\n\n${DELEG.map((x) => `- [${L.pages[x].short}](${abs(path(L, x))}): ${L.pages[x].blurb}`).join('\n')}`, `## ${p.setH}\n\n${p.setP}\n\n${SETUP.map((x) => `- [${L.pages[x].short}](${abs(path(L, x))}): ${L.pages[x].blurb}`).join('\n')}`, `## ${p.pathH}\n\n${tbl(p.pathHead, p.paths.map(([a, b, c]) => [a, b, c]))}`] : [];
   const contactMd = k === 'contact' ? [`- ${L.ui.trLine}: ${cfg.phones.tr[1]}\n- ${L.ui.ruLine}: ${cfg.phones.ru[1]}\n- ${L.ui.email}: ${cfg.emails.join(', ')}\n- ${L.ui.office}: ${L.ui.address.join(', ')}\n- ${L.ui.postal}: ${cfg.postalCode}\n- ${L.ui.way}\n- ${L.ui.hours}: ${L.ui.hoursText}. ${L.ui.hoursNote}`] : [];
-  return [`# ${p.h1}`, `${abs(path(L, k))}`, p.lead, ...home, ...contactMd, ...(k === 'index' ? indexGroups(L).map(([t, xs]) => `## ${t}\n\n${xs.map(([n, u]) => `- [${n}](${abs(u)})`).join('\n')}`) : []), ...(p.sections ?? []).map(sec), ...(p.faq?.length ? [`## ${L.ui.faq}`, ...p.faq.map(([q, a]) => `### ${q}\n\n${ab(a)}`)] : [])].join('\n\n') + '\n';
+  return [`# ${p.h1}`, `${abs(path(L, k))}`, ...(p.role ? [p.role] : []), p.lead, ...(p.people ? Object.keys(PEOPLE).map((x) => `- [${PEOPLE[x].name[L.lang]}](${abs(path(L, x))}), ${L.pages[x].role}: ${L.pages[x].blurb}`) : []), ...home, ...contactMd, ...(k === 'index' ? indexGroups(L).map(([t, xs]) => `## ${t}\n\n${xs.map(([n, u]) => `- [${n}](${abs(u)})`).join('\n')}`) : []), ...(p.sections ?? []).map(sec), ...(p.faq?.length ? [`## ${L.ui.faq}`, ...p.faq.map(([q, a]) => `### ${q}\n\n${ab(a)}`)] : [])].join('\n\n') + '\n';
 }
 
 // Site index groups, shared by the HTML page and its Markdown copy: [heading, [[title, address], ...]].
@@ -191,14 +196,16 @@ function indexGroups(L) {
   const g = L.pages.index.groups, page = (k) => [L.pages[k].short ?? L.pages[k].nav, path(L, k)], gt = (k) => [GT.meta(L, k)[0].split(' | ')[0], GT.url(L, k)];
   const open = GT.keys.filter((k) => GT.meta(L, k)[2] !== 'noindex');
   return [...navGroups(L).map(([t, ks]) => [t, ks.map(page)]), [g.guides, [...keys.filter((k) => L.pages[k].guide).map(page), ...open.filter((k) => k.startsWith('g:')).map(gt)]],
-    [g.trade, open.filter((k) => !/^(p|cat|g):/.test(k)).map(gt)], [g.industries, open.filter((k) => k.startsWith('cat:')).map(gt)], [g.products, open.filter((k) => k.startsWith('p:')).map(gt)], [g.company, ['home', 'about', 'contact', 'privacy'].map(page)]];
+    [g.trade, open.filter((k) => !/^(p|cat|g):/.test(k)).map(gt)], [g.industries, open.filter((k) => k.startsWith('cat:')).map(gt)], [g.products, open.filter((k) => k.startsWith('p:')).map(gt)], [g.company, ['home', 'about', 'team', 'bora', 'ismet', 'contact', 'privacy'].map(page)]];
 }
+// Partners side by side; the profile page carries the detail.
+const peopleBlock = (L) => `<section class="sec duo-s"><div class="wrap"><div class="head"><h2>${esc(TUI[L.lang].h)}</h2><p>${esc(TUI[L.lang].p)}</p></div><div class="duo">${Object.entries(PEOPLE).map(([k, x]) => { const p = L.pages[k]; return `<article>${PIC[k] ? `<figure>${picture(L, PIC[k], '(max-width:56rem) 92vw, 38rem')}</figure>` : ''}<h3><a href="${path(L, k)}">${esc(x.name[L.lang])}</a></h3><p class="role">${esc(p.role)}</p><p>${esc(p.blurb)}</p><p class="acts"><a href="${path(L, k)}">${esc(TUI[L.lang].more)}</a> <a href="mailto:${x.email}">${esc(TUI[L.lang].write)}</a></p></article>`; }).join('')}</div></div></section>`;
 function inner(L, k) {
   const p = L.pages[k];
   const act = SERVICES.includes(k) ? `<div class="btns"><a class="btn gold" href="${path(L, 'contact')}">${esc(L.ui.quote)}</a><a class="btn line" href="${wa(L.ui.waText)}" rel="noopener">${esc(L.ui.whatsapp)}</a></div>` : '';
-  const pic = PIC[k], text = `<nav class="crumb" aria-label="Breadcrumb"><a href="${path(L, 'home')}">${esc(L.ui.home)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.nav)}</span></nav><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>${p.guide ? '' : act}${p.date ? guideMeta(L, p) : ''}`;
+  const pic = PIC[k], text = `<nav class="crumb" aria-label="Breadcrumb"><a href="${path(L, 'home')}">${esc(L.ui.home)}</a><span aria-hidden="true">/</span>${p.parent ? `<a href="${path(L, p.parent)}">${esc(L.pages[p.parent].nav)}</a><span aria-hidden="true">/</span>` : ''}<span aria-current="page">${esc(p.nav)}</span></nav><h1>${esc(p.h1)}</h1>${p.role ? `<p class="role">${esc(p.role)}</p>` : ''}<p class="lead">${esc(p.lead)}</p>${p.guide ? '' : act}${p.person ? `<div class="btns"><a class="btn gold" href="mailto:${PEOPLE[p.person].email}">${esc(TUI[L.lang].write)}</a></div>` : ''}${p.date ? guideMeta(L, p) : ''}`;
   const head = pic ? `<section class="split-h"><div class="sh-t"><div>${text}</div></div><figure class="sh-i">${picture(L, pic, '(max-width:56rem) 100vw, 44vw', true)}</figure></section>` : `<section class="page-h${p.guide ? ' read' : ''}"><div class="wrap">${text}</div>${p.guide ? '' : logo('ph-m')}</section>`;
-  return `${head}
+  return `${head}${p.people ? peopleBlock(L) : ''}
 ${k === 'index' ? `<section class="sec"><div class="wrap dir">${indexGroups(L).map(([t, xs]) => `<div><h2>${esc(t)}</h2><ul>${xs.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul></div>`).join('')}</div></section>` : k === 'contact' ? contact(L) : p.sections.map((s) => section(L, s)).join('\n')}${faqBlock(L, p.faq)}${p.guide || p.src ? guideEnd(L, p) : ''}${p.planner ? plannerForm(L) : ''}${hasForm(L, k) ? leadForm(L, k) : ''}${guidesFor[k] ? block(GF[L.lang].guides, serviceRows(L, guidesFor[k])) : ''}${p.related ? block(L.ui.related, serviceRows(L, p.related), 'rel') : ''}${k === 'contact' || k === 'privacy' ? '' : cta(L)}`;
 }
 
@@ -238,7 +245,7 @@ writeFileSync(out + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<si
 writeFileSync(`${out}/${cfg.indexNowKey}.txt`, cfg.indexNowKey);
 const rules = 'Allow: /\nDisallow: /admin/\nDisallow: /api/';
 writeFileSync(out + '/robots.txt', `# Search engines and AI assistants are welcome.\nUser-agent: *\n${rules}\n\n# Yandex: ad and filter parameters do not create new pages\nUser-agent: Yandex\n${rules}\nClean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&gclid&ysclid&region\n\nSitemap: ${cfg.url}/sitemap.xml\n`);
-const llmsHead = `# ${cfg.brand}\n\n> ${en.pages.home.lead}\n\n- Office: ${en.ui.address.join(', ')}\n- Phone: ${cfg.phones.ru[1]} (Russia), ${cfg.phones.tr[1]} (Turkey, WhatsApp)\n- Email: ${cfg.emails.join(', ')}\n- Languages: Turkish, English, Russian\n- Website: ${cfg.url}/ (English /en/, Turkish /tr/, Russian /ru/)\n- Markdown copies: ${langs.map((L) => abs(`/md/${L.lang}/index.md`)).join(', ')}\n`;
+const llmsHead = `# ${cfg.brand}\n\n> ${en.pages.home.lead}\n\n- Partners: ${Object.keys(PEOPLE).map((k) => `${PEOPLE[k].name.en} (${en.pages[k].role})`).join('; ')}\n- Office: ${en.ui.address.join(', ')}\n- Phone: ${cfg.phones.ru[1]} (Russia), ${cfg.phones.tr[1]} (Turkey, WhatsApp)\n- Email: ${cfg.emails.join(', ')}\n- Languages: Turkish, English, Russian\n- Website: ${cfg.url}/ (English /en/, Turkish /tr/, Russian /ru/)\n- Markdown copies: ${langs.map((L) => abs(`/md/${L.lang}/index.md`)).join(', ')}\n`;
 const llmsList = (L) => `## ${L.name}\n\n${keys.filter((k) => !['privacy', 'index'].includes(k)).map((k) => `- [${L.pages[k].h1}](${abs(path(L, k))}): ${L.pages[k].desc}`).join('\n')}\n\n### Global Trading (${L.name})\n\n${gtKeys.map((k) => `- [${GT.meta(L, k)[0].split(' | ')[0]}](${abs(GT.url(L, k))}): ${GT.meta(L, k)[1]}`).join('\n')}`;
 writeFileSync(out + '/llms.txt', `${llmsHead}\n${[DEF, ...langs.filter((L) => L !== DEF)].map(llmsList).join('\n\n')}\n`);
 const qa = (xs) => (xs ?? []).map(([q, a]) => `#### ${q}\n\n${plain(a)}`).join('\n\n');

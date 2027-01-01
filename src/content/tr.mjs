@@ -265,22 +265,6 @@ export default {
         ['Üretime başlamadan önce pazarı denemek mümkün mü?', 'Mümkün ve çoğu zaman mantıklı. Önce [[warehouse|deneme satışı]] veya [[fairs|fuar katılımıyla]] talebi ölçüp yatırım kararını bu veriyle verebilirsiniz.'],
       ], related: ['company', 'consulting', 'cert'],
     },
-    about: {
-      slug: 'hakkimizda', nav: 'Hakkımızda',
-      title: 'Hakkımızda | Coskun Partners Moskova',
-      desc: 'Coskun Partners, Türk firmalarına Rusya’da fuar operasyonu ve ticari danışmanlık sunan Moskova merkezli ekiptir.',
-      h1: 'Moskova’da yaşayan, sizin dilinizi konuşan ekip',
-      lead: 'Coskun Partners, Türk ve uluslararası şirketlerin Rusya pazarına planlı biçimde girmesini sağlayan B2B danışmanlık ve fuar operasyonu markasıdır. Ofisimiz Moskova’da, Park Pobedy iş merkezinde.',
-      sections: [
-        { h: 'Deneyimimiz nereden geliyor?', type: 'list', items: [
-          ['32 yıl Rusya', 'Ekibimizde Rusya’da 32 yıldır yaşayan, iş kültürünü ve kurumları içeriden bilen kişiler var.'],
-          ['15 yıl aktif şirket', 'İthalat, gümrük, sertifikasyon, perakende ve distribütör ağı konularında günlük işletme deneyimi.'],
-          ['Kendi ticaretimiz', 'Rusya’da glutensiz ve vegan gıda satıyor, kendi depomuzu ve online kanallarımızı yönetiyoruz.'],
-          ['Operasyon disiplini', 'Tedarik zinciri, kontrat lojistiği ve operasyonel verimlilikte Six Sigma Black Belt seviyesinde uzmanlık.'] ] },
-        { h: 'Çalıştığımız sektörler', type: 'text', p: ['Hızlı tüketim ürünleri, gıda, kozmetik, yapı malzemeleri, el aletleri, endüstriyel ürünler ve tüketici markalarıyla çalışıyoruz. Listede olmayan bir ürün için de belge ve pazar kontrolü yapabiliriz.'] },
-        { h: 'Çalışma dillerimiz', type: 'text', p: ['Türkçe, Rusça ve İngilizce. Sizinle Türkçe veya İngilizce konuşur, Rusya’daki kurum ve alıcılarla Rusça yazışırız.'] },
-      ], faq: [], related: ['fairs', 'consulting', 'company'],
-    },
     contact: {
       slug: 'iletisim', nav: 'İletişim', title: 'İletişim | Coskun Partners Moskova Ofisi',
       desc: 'Rusya’da fuar, şirket kuruluşu ve sertifikasyon için Coskun Partners’a ulaşın. Moskova ofisi, Türkiye ve Rusya telefonları, WhatsApp ve e-posta.',
