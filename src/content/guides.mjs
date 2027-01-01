@@ -119,4 +119,4 @@ export default {
   },
 };
 // Guides shown on service pages.
-export const guidesFor = { company: ['gDocs', 'gTax', 'gProfit', 'gBrand'], cert: ['gEac', 'gZnak', 'gExport'], sgr: ['gSgr', 'gEac'], znak: ['gZnak', 'gMark', 'gEac', 'gExport'], consulting: ['gExport', 'gCustoms', 'gPay', 'gSupport', 'gImport'], strategy: ['gExport', 'gFind', 'gMarket', 'gSupport'], warehouse: ['gMarket', 'gCross', 'gTry', 'gBrand'], b2b: ['gFind', 'gPay', 'gExport', 'gImport', 'gIndia'], fairs: ['gVisa', 'gSupport', 'gSgr', 'gExport'], dmc: ['gVisa'], stand: ['gVisa'] };
+export const guidesFor = { company: ['gDocs', 'gTax', 'gProfit', 'gBrand'], cert: ['gEac', 'gZnak', 'gExport'], sgr: ['gSgr', 'gEac'], znak: ['gZnak', 'gMark', 'gEac', 'gExport'], consulting: ['gExport', 'gCustoms', 'gPay', 'gSupport', 'gImport'], packages: ['gCustoms', 'gEac', 'gFind', 'gMarket'], strategy: ['gExport', 'gFind', 'gMarket', 'gSupport'], warehouse: ['gMarket', 'gCross', 'gTry', 'gBrand'], b2b: ['gFind', 'gPay', 'gExport', 'gImport', 'gIndia'], fairs: ['gVisa', 'gSupport', 'gSgr', 'gExport'], dmc: ['gVisa'], stand: ['gVisa'] };

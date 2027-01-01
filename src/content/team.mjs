@@ -42,7 +42,7 @@ export default {
           ['Ticaret', 'Alıcı ve üretici araştırması, teklif ve sevkiyat koordinasyonu', 'Son onay ve sözleşme'] ] },
         { h: 'Nasıl çalışırız?', type: 'list', items: [
           ['Önce kontrol', 'Ürününüzün belge ve etiket şartlarını harcama yapmadan önce inceleriz.'],
-          ['Yazılı teklif', 'Kapsamı, süreyi ve ücreti yazılı veririz. Sitede örnek fiyat yayımlamayız, çünkü her ürünün şartı farklıdır.'],
+          ['Yazılı teklif', 'Kapsamı, süreyi ve ücreti yazılı veririz. [[packages|Pazar analizi paketlerinin]] fiyatı sitede yazar; diğer işlerde fiyat ürüne göre değişir.'],
           ['Düzenli rapor', 'Ne yapıldığını ve sırada ne olduğunu size düzenli olarak bildiririz.'],
           ['Açık sınırlar', 'Belge ve tescil kararını resmi kurumlar verir; sonucu garanti etmeyiz. Hukuki ve mali görüşü yerel uzmanlar hazırlar.'] ] },
         { h: 'Çalıştığımız sektörler', type: 'text', p: ['Gıda, kozmetik, hızlı tüketim ürünleri, yapı malzemeleri, el aletleri, endüstriyel ürünler ve tüketici markalarıyla çalışıyoruz. Listede olmayan bir ürün için de belge ve pazar kontrolü yapabiliriz.', 'Sizinle Türkçe veya İngilizce konuşur, Rusya’daki kurum ve alıcılarla Rusça yazışırız.'] },
@@ -136,7 +136,7 @@ export default {
           ['Trade', 'Buyer and producer research, quotations and shipment coordination', 'Final approval and the contract'] ] },
         { h: 'How do we work?', type: 'list', items: [
           ['Check first', 'We review certification and labelling requirements before you spend money.'],
-          ['Written quotation', 'Scope, timing and fees come in writing. We do not publish sample prices, because every product has different requirements.'],
+          ['Written quotation', 'Scope, timing and fees come in writing. Prices for our [[packages|market research packages]] are on the site; other work is priced by product.'],
           ['Regular reports', 'We tell you regularly what has been done and what comes next.'],
           ['Clear limits', 'Authorities decide on certificates and registrations, so we do not guarantee outcomes. Local specialists prepare legal and tax opinions.'] ] },
         { h: 'Sectors we work with', type: 'text', p: ['We work with food, cosmetics, fast-moving consumer goods, building materials, hand tools, industrial products and consumer brands. If your product is not listed, we can still run a certification and market check.', 'We speak with you in English or Turkish and correspond with Russian authorities and buyers in Russian.'] },
@@ -230,7 +230,7 @@ export default {
           ['Торговля', 'Поиск покупателей и производителей, предложения и координация отгрузки', 'Окончательное согласование и договор'] ] },
         { h: 'Как мы работаем?', type: 'list', items: [
           ['Сначала проверка', 'Изучаем требования к документам и маркировке до того, как вы потратите деньги.'],
-          ['Письменное предложение', 'Объём, сроки и стоимость указываем письменно. Примерных цен на сайте нет: у каждого товара свои требования.'],
+          ['Письменное предложение', 'Объём, сроки и стоимость указываем письменно. Цены на [[packages|пакеты анализа рынка]] есть на сайте, остальные работы рассчитываем под товар.'],
           ['Регулярные отчёты', 'Регулярно сообщаем, что сделано и что дальше.'],
           ['Понятные границы', 'Решения о документах и регистрации принимают ведомства, поэтому результат мы не гарантируем. Юридические и налоговые заключения готовят местные специалисты.'] ] },
         { h: 'Отрасли, с которыми мы работаем', type: 'text', p: ['Продукты питания, косметика, товары повседневного спроса, стройматериалы, ручной инструмент, промышленная продукция и потребительские бренды. Если вашего товара нет в списке, мы также проверим требования и рынок.', 'С вами говорим по-русски, по-турецки или по-английски; с ведомствами и покупателями в России — по-русски.'] },

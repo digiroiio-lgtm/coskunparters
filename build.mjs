@@ -10,6 +10,7 @@ import fairPages, { fairs as FAIRS, homeCopy } from './src/content/fair-pages.mj
 import eventPages from './src/content/event-pages.mjs';
 import sgrPage from './src/content/sgr.mjs';
 import strategyPage from './src/content/strategy.mjs';
+import packagesPage from './src/content/packages.mjs';
 import deleg, { planner as PLAN } from './src/content/delegation-pages.mjs';
 import { pageImage as PIC, ratio as PRATIO, alt as PALT, photoNote } from './src/content/images.mjs';
 import teamPages, { people as PEOPLE, ui as TUI } from './src/content/team.mjs';
@@ -28,13 +29,13 @@ import { publishedState } from './server/catalog-state.mjs';
 
 const langs = [tr, en, ru];
 const GF = {}; // eligibility form copy per language
-for (const L of langs) { const { form, ...rest } = guides[L.lang], pages = { ...exportGuides[L.lang], ...moneyGuides[L.lang], ...guides2027[L.lang], ...guidesS2[L.lang], ...guidesS3[L.lang], ...guidesS4[L.lang], ...rest }; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], eventPages[L.lang], { sgr: sgrPage[L.lang], strategy: strategyPage[L.lang], faq: faqHub[L.lang] }, deleg[L.lang], teamPages[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
+for (const L of langs) { const { form, ...rest } = guides[L.lang], pages = { ...exportGuides[L.lang], ...moneyGuides[L.lang], ...guides2027[L.lang], ...guidesS2[L.lang], ...guidesS3[L.lang], ...guidesS4[L.lang], ...rest }; GF[L.lang] = form; for (const [k, p] of Object.entries(pages)) if (!p.draft) L.pages[k] = p; Object.assign(L.pages, fairPages[L.lang], eventPages[L.lang], { sgr: sgrPage[L.lang], strategy: strategyPage[L.lang], packages: packagesPage[L.lang], faq: faqHub[L.lang] }, deleg[L.lang], teamPages[L.lang], { index: siteIndex[L.lang] }); const { faq, ...copy } = homeCopy[L.lang]; Object.assign(L.pages.home, copy); L.pages.home.faq = [...faq, ...L.pages.home.faq]; }
 for (const k of Object.keys(PEOPLE)) if (existsSync(`src/assets/img/team-${k}-1000.webp`)) { PIC[k] = `team-${k}`; for (const L of langs) PALT[L.lang][`team-${k}`] = `${PEOPLE[k].name[L.lang]}, Coskun Partners`; }
 const EVENTS = ['mosbuild', 'worldfood'];
 const FAIR = ['fairs', 'stand', 'interp', 'dmc', 'calendar', ...EVENTS];
 const DEF = langs.find((L) => L.lang === cfg.defaultLang);
 const DELEG = ['heyet', 'urge', 'b2b', 'heyetcal'];
-const SETUP = ['company', 'consulting', 'strategy', 'cert', 'sgr', 'znak', 'warehouse', 'invest'];
+const SETUP = ['company', 'consulting', 'strategy', 'packages', 'cert', 'sgr', 'znak', 'warehouse', 'invest'];
 const SERVICES = [...FAIR, ...DELEG, ...SETUP];
 const out = 'dist';
 const hash = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
@@ -74,12 +75,15 @@ const defs = (L, items) => `<div class="defs">${items.map(([t, p]) => `<div><h3>
 const paras = (L, ps) => ps.map((p) => `<p>${rich(L, p)}</p>`).join('');
 const block = (h, body, cls = '', intro = '') => `<section class="sec ${cls}"><div class="wrap split"><div class="sec-h"><h2>${esc(h)}</h2>${intro ? `<p>${intro}</p>` : ''}</div><div class="sec-b">${body}</div></div></section>`;
 
+// Priced packages side by side; each button opens WhatsApp with the package name filled in.
+const packs = (L, s) => `<section class="sec"><div class="wrap"><div class="head"><h2>${esc(s.h)}</h2><p>${rich(L, s.p)}</p></div><div class="packs">${s.items.map(([t, x, price, time, inc]) => `<article><h3>${esc(t)}</h3><p>${esc(x)}</p><p class="price"><strong>${esc(price)}</strong><span>${esc(time)}</span></p><ul>${inc.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><a class="btn navy" ${wa(L, 'packages', ` ${s.pick} ${t}.`)} rel="noopener">${esc(s.ask)}</a></article>`).join('')}</div></div></section>`;
 function section(L, s) {
   const intro = s.type !== 'text' && s.type !== 'znak' && s.p ? rich(L, s.p) : '';
   if (s.type === 'text') return block(s.h, `<div class="prose">${paras(L, s.p)}</div>`);
   if (s.type === 'list') return block(s.h, defs(L, s.items), '', intro);
   if (s.type === 'steps') return block(s.h, steps(L, s.items), 'tint', intro);
   if (s.type === 'table') return block(s.h, table(L, s.head, s.rows.map((r) => r.map(esc))), '', intro);
+  if (s.type === 'packs') return packs(L, s);
   if (s.type === 'znak') return block(s.h, `<div class="znak"><figure>${matrix()}<figcaption>${esc(s.caption)}</figcaption></figure><div class="prose">${paras(L, s.p)}</div></div>`);
   throw new Error('unknown section type ' + s.type);
 }
@@ -154,7 +158,7 @@ function schema(L, k) {
   ];
   if (p.people || p.person) { const ks = p.person ? [p.person] : Object.keys(PEOPLE); g[0].employee = ks.map((x) => ({ '@id': personId(x) })); g.push(...ks.map((x) => personLd(L, x))); }
   if (k !== 'home') g.push({ '@type': 'BreadcrumbList', itemListElement: [['home', L.ui.home], ...(p.parent ? [[p.parent, L.pages[p.parent].nav]] : []), [k, p.nav]].map(([x, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path(L, x)) })) });
-  if (SERVICES.includes(k)) g.push({ '@type': 'Service', '@id': url + '#service', name: p.short, serviceType: p.short, description: p.lead, url, provider: { '@id': org }, areaServed: { '@type': 'Country', name: 'Russia' } });
+  if (SERVICES.includes(k)) g.push({ '@type': 'Service', '@id': url + '#service', name: p.short, serviceType: p.short, description: p.lead, url, provider: { '@id': org }, areaServed: { '@type': 'Country', name: 'Russia' }, ...(p.offers ? { hasOfferCatalog: { '@type': 'OfferCatalog', name: p.h1, itemListElement: p.offers.map((price, i) => ({ '@type': 'Offer', price, priceCurrency: 'EUR', url, itemOffered: { '@type': 'Service', name: p.sections[0].items[i][0], description: p.sections[0].items[i][4].join('; ') } })) } } : {}) });
   if (p.calendar || p.event) FAIRS.filter((f) => p.calendar || f.key === p.event).forEach((f) => g.push({ '@type': 'Event', name: `${f.name} 2027`, ...(p.event ? { description: p.desc, url, image: abs(`/assets/img/${PIC[k]}-1600.webp`), eventStatus: 'https://schema.org/EventScheduled', organizer: { '@type': 'Organization', name: 'ITE Group', url: 'https://ite.group/' } } : {}), startDate: f.start, endDate: f.end, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: f.vdnh ? { '@type': 'Place', name: 'VDNH EXPO', address: { '@type': 'PostalAddress', streetAddress: '119 Prospekt Mira', addressLocality: 'Moscow', addressCountry: 'RU' } } : { '@type': 'Place', name: 'Crocus Expo', address: { '@type': 'PostalAddress', addressLocality: 'Krasnogorsk', addressRegion: 'Moscow Oblast', addressCountry: 'RU' } } }));
   if (p.guide) g.push({ '@type': 'Article', headline: p.h1, description: p.desc, inLanguage: L.lang, datePublished: p.date, dateModified: p.date, author: { '@id': org }, publisher: { '@id': org }, mainEntityOfPage: url });
   if (p.faq?.length) g.push({ '@type': 'FAQPage', '@id': url + '#faq', inLanguage: L.lang, mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
@@ -204,7 +208,7 @@ const mdPath = (L, k) => `/md/${L.lang}/${L.pages[k].slug.replace('/', '-') || '
 function markdown(L, k) {
   const p = L.pages[k], ab = (s) => s.replace(/\[\[(\w+)\|(.+?)\]\]/g, (_, x, t) => `[${t}](${abs(path(L, x))})`), row = (r) => `| ${r.map((c) => ab(c)).join(' | ')} |`;
   const tbl = (h, rs) => `${row(h)}\n|${h.map(() => '---').join('|')}|\n${rs.map(row).join('\n')}`;
-  const sec = (s) => `## ${s.h}\n\n${s.type === 'table' ? `${s.p ? ab(s.p) + '\n\n' : ''}${tbl(s.head, s.rows)}` : s.type === 'text' || s.type === 'znak' ? s.p.map(ab).join('\n\n') : `${s.p ? ab(s.p) + '\n\n' : ''}${s.items.map(([t, x], i) => `${s.type === 'steps' ? i + 1 + '.' : '-'} **${t}:** ${ab(x)}`).join('\n')}`}`;
+  const sec = (s) => `## ${s.h}\n\n${s.type === 'table' ? `${s.p ? ab(s.p) + '\n\n' : ''}${tbl(s.head, s.rows)}` : s.type === 'text' || s.type === 'znak' ? s.p.map(ab).join('\n\n') : `${s.p ? ab(s.p) + '\n\n' : ''}${s.items.map(([t, x, price, time, inc], i) => `${s.type === 'steps' ? i + 1 + '.' : '-'} **${t}:** ${ab(x)}${price ? ` ${price}, ${time}. ${inc.join('; ')}.` : ''}`).join('\n')}`}`;
   const home = k === 'home' ? [`## ${p.fairH}\n\n${p.fairP}\n\n${FAIR.map((x) => `- [${L.pages[x].short}](${abs(path(L, x))}): ${L.pages[x].blurb}`).join('\n')}`, `## ${p.delH}\n\n${p.delP}\n\n${DELEG.map((x) => `- [${L.pages[x].short}](${abs(path(L, x))}): ${L.pages[x].blurb}`).join('\n')}`, `## ${p.setH}\n\n${p.setP}\n\n${SETUP.map((x) => `- [${L.pages[x].short}](${abs(path(L, x))}): ${L.pages[x].blurb}`).join('\n')}`, `## ${p.pathH}\n\n${tbl(p.pathHead, p.paths.map(([a, b, c]) => [a, b, c]))}`] : [];
   const contactMd = k === 'contact' ? [`${ordered(L).map(([k, x]) => `- ${PEOPLE[k].name[L.lang]}, ${L.ui.phoneWa} (${waLangs[L.lang][k]}): ${x.phone[1]}, ${x.email}`).join('\n')}\n- ${L.ui.office}: ${L.ui.address.join(', ')}\n- ${L.ui.postal}: ${cfg.postalCode}\n- ${L.ui.way}\n- ${L.ui.hours}: ${L.ui.hoursText}. ${L.ui.hoursNote}`] : [];
   return [`# ${p.h1}`, `${abs(path(L, k))}`, ...(p.role ? [p.role] : []), p.lead, ...(p.people ? Object.keys(PEOPLE).map((x) => `- [${PEOPLE[x].name[L.lang]}](${abs(path(L, x))}), ${L.pages[x].role}: ${L.pages[x].blurb}`) : []), ...home, ...contactMd, ...(k === 'index' ? indexGroups(L).map(([t, xs]) => `## ${t}\n\n${xs.map(([n, u]) => `- [${n}](${abs(u)})`).join('\n')}`) : []), ...(k === 'faq' ? hubList(L).map(([t, ps]) => `## ${t}\n\n${ps.map(([x, qs]) => `### ${L.pages[x].short ?? L.pages[x].nav}\n\n${qs.map(([q, a]) => `- [${q}](${abs(a)})`).join('\n')}`).join('\n\n')}`) : []), ...(p.sections ?? []).map(sec), ...(p.faq?.length ? [`## ${L.ui.faq}`, ...p.faq.map(([q, a]) => `### ${q}\n\n${ab(a)}`)] : [])].join('\n\n') + '\n';

@@ -38,7 +38,7 @@ for (const f of files.filter((f) => /^(tr|en|ru)\//.test(f))) {
   const h = readFileSync('dist/' + f, 'utf8'), lang = f.slice(0, 2), want = cfg.people[cfg.route[lang]].phone[0].slice(1);
   const nums = [...h.matchAll(/(?:wa\.me\/|data-wa="|(?:"|&quot;)wa(?:No)?(?:"|&quot;):(?:"|&quot;))(\d{8,})/g)].map((m) => m[1]);
   if (!nums.length) errors.push(f + ': no WhatsApp link'); if (nums.some((n) => n !== want)) errors.push(f + ': WhatsApp goes to the wrong partner');
-  for (const [, t, k] of h.matchAll(/wa\.me\/\d+\?text=([^"]+)" data-to="\w+" data-topic="(\w+)"/g)) { const text = decodeURIComponent(t), id = lang + k; if (/[{}]/.test(text)) errors.push(f + ': unfilled WhatsApp message'); if (!['product', 'cat'].includes(k)) { if ((msgs[id] ??= text) !== text) errors.push(f + ': WhatsApp message differs within a topic'); } }
+  for (const [, t, k] of h.matchAll(/wa\.me\/\d+\?text=([^"]+)" data-to="\w+" data-topic="(\w+)"/g)) { const text = decodeURIComponent(t), id = lang + k; if (/[{}]/.test(text)) errors.push(f + ': unfilled WhatsApp message'); if (!['product', 'cat', 'packages'].includes(k)) { if ((msgs[id] ??= text) !== text) errors.push(f + ': WhatsApp message differs within a topic'); } }
 }
 if (new Set(Object.values(msgs)).size !== Object.keys(msgs).length) errors.push('two topics share one WhatsApp message');
 const shape = (L) => Object.fromEntries(Object.entries(L.pages).map(([k, p]) => [k, (p.sections || []).map((s) => s.type + (s.items || s.rows || s.p).length).join()]));
