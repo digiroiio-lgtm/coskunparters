@@ -8,6 +8,9 @@ Son kontrol: 1 Ocak 2027. Sayfayı güncelleyince `date` alanını da değiştir
 | Ocak–şubat 2027 | Bakanlığın 2027 destek üst limitleri (belge, kira, marka, fuar) | `guides-export.mjs`, `guides-money.mjs`, `event-pages.mjs`, `tr.mjs`, `guides-sprint2.mjs` (gSupport) |
 | 25 Ocak ve 25 Şubat 2027 | MosBuild hazırlık adımları (geçen tarihler) | `event-pages.mjs` |
 | Ocak 2027, ilk iş günleri | Yurt dışı paketlerde %22 KDV fiilen başladı mı? | `guides-2027.mjs`, gCross; `tr/en/ru.mjs`, warehouse |
+| 31 Ocak 2027 | İhracat bedelinde %35 döviz satışı uzadı mı? | `guides-sprint4.mjs`, gPay |
+| 30 Eylül 2027 | Giyimde geçici %15 gümrük vergisi bitiyor | `guides-sprint4.mjs`, gCustoms |
+| Her 3 ayda bir | E-vize süresi ve ücreti (45 gün önerisi) | `guides-sprint4.mjs`, gVisa |
 | 31 Ocak 2027 | Eski ithalat vergisi oranı için geçiş bitiyor; soruyu kaldırın | `guides-money.mjs`, gImport |
 | 1 Mart 2027 | VKS maaş sınırı, pazaryerinde marka kontrolü: "olacak" yerine "oldu" | `tr/en/ru.mjs`, gBrand |
 | Şubat 2027 ve her 3 ayda bir | Ozon, Lotmi ve Wildberries komisyonları; Wildberries ülke listesi | `guides-sprint2.mjs`, gMarket; `guides-2027.mjs`, gCross |

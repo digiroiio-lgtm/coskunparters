@@ -53,3 +53,25 @@ plan?.addEventListener('submit', (e) => {
   out.replaceChildren(el('h3', c.title), el('p', facts.map(([, v]) => v).join(' · ')), ...(warn ? [el('p', warn)] : []), ...groups.flatMap(([h, xs]) => [el('h4', h), el('ul', '', xs.map((x) => el('li', x)))]), btns, el('p', c.note));
   out.focus();
 });
+
+// A link from the question centre opens the matching answer.
+const openQ = () => { const d = /^#q\d+$/.test(location.hash) && document.querySelector(location.hash); if (d) { d.open = true; d.scrollIntoView({ block: 'center' }); } };
+addEventListener('hashchange', openQ); openQ();
+
+// Question centre search: filters the list on the page, nothing is sent.
+const hubq = document.getElementById('hubq');
+hubq?.addEventListener('input', () => {
+  const lang = document.documentElement.lang, n = (t) => t.toLocaleLowerCase(lang), words = n(hubq.value).split(/\s+/).filter((w) => w.length > 1);
+  let hits = 0;
+  document.querySelectorAll('.hub-g').forEach((g) => {
+    let gh = 0;
+    g.querySelectorAll('details').forEach((d) => {
+      let dh = 0;
+      const title = n(d.querySelector('h3').textContent);
+      d.querySelectorAll('li').forEach((li) => { const t = title + ' ' + n(li.textContent), ok = words.every((w) => t.includes(w)); li.hidden = !ok; dh += ok; });
+      d.hidden = !dh; d.open = !!words.length && !!dh; gh += dh;
+    });
+    g.hidden = !gh; hits += gh;
+  });
+  document.querySelector('.hub-none').hidden = !!hits;
+});

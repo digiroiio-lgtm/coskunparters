@@ -1,6 +1,6 @@
 // Ready WhatsApp messages. The language decides who receives the message (route in site.config.mjs),
 // the page decides what it says. Each entry: [sentence, [lines the visitor fills in]]. {name} = product or sector.
-const same = { about: 'home', team: 'home', bora: 'home', ismet: 'home', contact: 'home', privacy: 'home', index: 'home' };
+const same = { about: 'home', team: 'home', bora: 'home', ismet: 'home', contact: 'home', privacy: 'home', index: 'home', faq: 'home' };
 const msg = {
   tr: {
     hi: { bora: 'Merhaba Bora Bey,', ismet: 'Merhaba İsmet Bey,' },
@@ -39,6 +39,9 @@ const msg = {
     gFind: ['Rusya’da ürünümüz için müşteri arıyoruz.', ['Ürün', 'Hedef alıcı (ithalatçı, distribütör, zincir)', 'Aylık kapasite']],
     gMark: ['Chestny Znak kodları için maliyet öğrenmek istiyorum.', ['Ürün ve GTİP', 'Model ve adet sayısı', 'Rusya’da ithalatçımız var mı?']],
     gIndia: ['Hindistan’dan Rusya’ya ürün satışı planlıyoruz.', ['Ürün ve miktar', 'Hindistan’daki çıkış limanı', 'Rusya’da alıcı hazır mı?']],
+    gCustoms: ['Rusya’ya gönderilecek ürün için gümrük ve KDV hesabı istiyorum.', ['GTİP kodu', 'Mal bedeli ve miktar', 'Teslim şekli']],
+    gPay: ['Rusya’dan ihracat ödemesi almak için bilgi istiyorum.', ['Ürün', 'Para birimi ve yaklaşık tutar', 'Alıcının bankası']],
+    gVisa: ['Moskova’daki fuar veya iş ziyareti için seyahat planlıyoruz.', ['Tarihler', 'Kişi sayısı ve pasaport türü', 'Ziyaret nedeni']],
     trade: ['Ürün tedariki için ekibinizle görüşmek istiyorum.', ['Ürün', 'Miktar', 'Teslim ülkesi']],
     cat: ['{name} kategorisinde ürün tedariki için ekibinizle görüşmek istiyorum.', ['Ürün', 'Miktar', 'Teslim ülkesi']],
     product: ['{name} için fiyat ve tedarik teklifi almak istiyorum.', ['Miktar', 'Teslim ülkesi', 'Teslim şekli']],
@@ -82,6 +85,9 @@ const msg = {
     gFind: ['I am looking for a supplier in Türkiye.', ['Product', 'Quantity and target price', 'Destination country']],
     gMark: ['I want a cost estimate for Chestny Znak codes.', ['Product and HS code', 'Number of models and items', 'Do we have a Russian importer?']],
     gIndia: ['We want to export from India to Russia.', ['Product and quantity', 'Port in India', 'Do we have a buyer in Russia?']],
+    gCustoms: ['I need an estimate of Russian import duty and VAT.', ['HS code', 'Goods value and quantity', 'Delivery term']],
+    gPay: ['I have a question about receiving payment from Russia.', ['Product', 'Currency and approximate amount', 'Buyer’s bank']],
+    gVisa: ['We are planning a fair or business trip to Moscow.', ['Dates', 'Number of people and nationality', 'Reason for the visit']],
     trade: ['I would like to speak with your team about sourcing a product.', ['Product', 'Quantity', 'Delivery country']],
     cat: ['I would like to speak with your team about sourcing in this category: {name}.', ['Product', 'Quantity', 'Delivery country']],
     product: ['I would like a quotation for this product: {name}.', ['Quantity', 'Delivery country', 'Delivery terms']],
@@ -125,6 +131,9 @@ const msg = {
     gFind: ['Ищу поставщика в Турции.', ['Товар', 'Объём и целевая цена', 'Срок первой поставки']],
     gMark: ['Нужен расчёт маркировки импортной партии.', ['Товар и код ТН ВЭД', 'Количество моделей и единиц', 'Где сейчас товар?']],
     gIndia: ['Планируем импорт товара из Индии.', ['Товар и объём', 'Порт отправления', 'Есть ли уже поставщик?']],
+    gCustoms: ['Нужен расчёт растаможки товара из Турции.', ['Код ТН ВЭД', 'Стоимость и количество', 'Условия поставки']],
+    gPay: ['Есть вопрос об оплате поставщику в Турции.', ['Товар', 'Валюта и примерная сумма', 'Ваш банк']],
+    gVisa: ['Планируем визит иностранных партнёров в Москву.', ['Даты', 'Количество гостей и гражданство', 'Цель визита']],
     trade: ['Хочу обсудить с вашей командой поставку товара.', ['Товар', 'Количество', 'Страна доставки']],
     cat: ['Хочу обсудить с вашей командой поставку товаров категории «{name}».', ['Товар', 'Количество', 'Страна доставки']],
     product: ['Прошу предложение на товар: {name}.', ['Количество', 'Страна доставки', 'Условия поставки']],
