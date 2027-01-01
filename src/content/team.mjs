@@ -4,7 +4,7 @@
 // Portraits: put team-bora-{640,1000,1600}.{webp,avif} (4:3) and team-ismet-... into src/assets/img/; the pages pick them up.
 const D = '2027-01-01';
 export const people = {
-  bora: { email: 'bora@coskunpartners.com.tr', langs: ['tr'], sameAs: [], name: { tr: 'Bora Coşkun', en: 'Bora Coşkun', ru: 'Бора Джошкун' } },
+  bora: { email: 'bora@coskunpartners.com.tr', langs: ['tr'], sameAs: [], credentials: ['Six Sigma Black Belt'], name: { tr: 'Bora Coşkun', en: 'Bora Coşkun', ru: 'Бора Джошкун' } },
   ismet: { email: 'ismet@coskunpartners.com.tr', langs: ['tr', 'ru'], sameAs: [], name: { tr: 'İsmet Coşkun', en: 'İsmet Coşkun', ru: 'Исмет Джошкун' } },
 };
 const related = { bora: ['fairs', 'heyet', 'consulting'], ismet: ['company', 'warehouse', 'stand'], about: ['fairs', 'consulting', 'company'] };
@@ -33,7 +33,7 @@ export default {
           ['32 yıllık Rusya deneyimi', 'Ekibimizde Rusya’da 32 yıldır yaşayan, iş kültürünü ve kurumları içeriden bilen kişiler var. [[ismet|İsmet Coşkun]] ülkede inşaattan ithalata kadar farklı işler kurdu.'],
           ['15 yıldır işleyen şirketler', 'İthalat, gümrük, belgelendirme, perakende ve distribütör ağını kendi şirketlerimizde her gün yaşıyoruz.'],
           ['Kendi ticaretimiz', 'Rusya’da glutensiz ve vegan gıda satıyoruz. [[warehouse|Depomuzu ve online satış kanallarımızı]] kendimiz yönetiyoruz.'],
-          ['Operasyon disiplini', 'Yönetimimizde tedarik zinciri, kontrat lojistiği ve operasyonel verimlilik (Six Sigma Black Belt) uzmanlığı var.'] ] },
+          ['Operasyon disiplini', '[[bora|Bora Coşkun]] Six Sigma Black Belt sertifikasına sahip. Tedarik zinciri, kontrat lojistiği ve operasyonel verimlilik alanlarında uzman.'] ] },
         { h: 'Hangi işleri yürütüyoruz?', type: 'table', head: ['Alan', 'Yaptığımız iş', 'Sizde kalan'], rows: [
           ['Fuar ve heyet', 'Stant, tercüman, otel, transfer, alıcı görüşmeleri ve sonrasında takip', 'Ürün, fiyat ve satış kararı'],
           ['Şirket kuruluşu', 'Tescil, adres, muhasebe ve hukuk sürecinin koordinasyonu', 'Ortaklık yapısı ve sermaye kararı'],
@@ -74,23 +74,23 @@ export default {
     },
     bora: {
       slug: 'ekibimiz/bora-coskun', nav: 'Bora Coşkun', short: 'Bora Coşkun', role: 'Ortak, müşteri ilişkileri ve iş geliştirme',
-      blurb: 'Fuar, heyet ve pazara giriş projelerinde ilk muhatabınız. İhtiyacı netleştirir, programı ve teklifi hazırlar.',
+      blurb: 'Six Sigma Black Belt sertifikalı. Fuar, heyet ve pazara giriş projelerinde ilk muhatabınız; programı ve teklifi hazırlar.',
       title: 'Bora Coşkun, Ortak | Coskun Partners Moskova',
-      desc: 'Bora Coşkun, Coskun Partners ortağıdır. Moskova’daki fuar, ticaret heyeti ve Rusya pazarına giriş projelerinde müşterilerin ilk muhatabıdır.',
-      h1: 'Bora Coşkun', lead: 'Coskun Partners ortağı. Türkiye’den gelen firmaların fuar, heyet ve pazara giriş projelerini planlar ve müşteriyle ilişkiyi yürütür.',
+      desc: 'Bora Coşkun, Six Sigma Black Belt sertifikalı Coskun Partners ortağıdır. Rusya’da fuar, ticaret heyeti ve pazara giriş projelerini planlar.',
+      h1: 'Bora Coşkun', lead: 'Coskun Partners ortağı. Türkiye’den gelen firmaların fuar, heyet ve pazara giriş projelerini planlar. Six Sigma Black Belt sertifikalı; uzmanlığı tedarik zinciri ve operasyonel verimlilik.',
       sections: [
         { h: 'Bora sizin için ne yapar?', type: 'list', items: [
           ['İhtiyacı netleştirir', 'Ürününüzü ve hedefinizi dinler, [[fairs|fuar]], deneme satışı veya [[company|şirket kuruluşu]] arasından uygun başlangıcı konuşur.'],
           ['Programı kurar', 'Fuar ve [[heyet|heyet]] günlerini, görüşmeleri, otel ve transferi tek planda toplar.'],
           ['Teklifi hazırlar', 'Kapsamı ve sorumlulukları yazılı hale getirir.'],
           ['Sizi bilgilendirir', 'İş sürerken gelişmeleri ve karar bekleyen konuları aktarır.'] ] },
-        { h: 'Deneyimi hangi konularda?', type: 'text', p: ['Bora, İsmet Coşkun ile birlikte Rusya’da gıda ticareti yapıyor. Glutensiz ve vegan ürünlerin belgesini, depolanmasını ve online satışını kendi işinden biliyor; müşteriye önerdiği yolu bu deneyimle anlatıyor.', 'Fuar sonrasına özellikle önem verir. Ona göre en değerli hizmet, fuar bittikten sonra toplanan kişilerin aranmasıdır. Bu nedenle [[fairs|fuar hizmetimizde]] alıcı takibi ayrı bir aşamadır.'] },
+        { h: 'Deneyimi hangi konularda?', type: 'text', p: ['Bora’nın uzmanlığı uluslararası tedarik zinciri, kontrat lojistiği ve operasyonel verimlilik. Six Sigma Black Belt sertifikası var. Six Sigma, bir işteki hata ve gecikmeleri ölçerek azaltma yöntemidir; Black Belt ise bu yöntemle iyileştirme projelerini yöneten uzman seviyesidir.', 'İsmet Coşkun ile birlikte Rusya’da gıda ticareti de yapıyor. Glutensiz ve vegan ürünlerin belgesini, depolanmasını ve online satışını kendi işinden biliyor; müşteriye önerdiği yolu bu deneyimle anlatıyor.', 'Fuar sonrasına özellikle önem verir. Ona göre en değerli hizmet, fuar bittikten sonra toplanan kişilerin aranmasıdır. Bu nedenle [[fairs|fuar hizmetimizde]] alıcı takibi ayrı bir aşamadır.'] },
         { h: 'Ona hangi durumda yazmalısınız?', type: 'table', head: ['Durumunuz', 'İlk adım'], rows: [
           ['Moskova’da bir fuara katılmak istiyorsunuz', 'Fuar adını ve ürün grubunuzu yazın'],
           ['Birlik veya oda olarak heyet planlıyorsunuz', 'Tarihi, sektörü ve firma sayısını yazın'],
           ['Rusya’ya nereden başlayacağınızı bilmiyorsunuz', 'Ürününüzü ve bugüne kadar yaptıklarınızı yazın'] ] },
       ],
-      faq: [['Bora Coşkun kimdir?', 'Bora Coşkun, Moskova merkezli Coskun Partners’ın iki ortağından biridir. Müşteri ilişkilerini, fuar ve heyet planlamasını ve Rusya pazarına giriş projelerinin tekliflerini yürütür.'], ['Bora Coşkun’a nasıl ulaşırım?', 'E-posta adresi bora@coskunpartners.com.tr. Hızlı yanıt için [[contact|iletişim sayfasındaki]] WhatsApp hattını da kullanabilirsiniz.']],
+      faq: [['Bora Coşkun kimdir?', 'Bora Coşkun, Moskova merkezli Coskun Partners’ın iki ortağından biridir ve Six Sigma Black Belt sertifikasına sahiptir. Müşteri ilişkilerini, fuar ve heyet planlamasını ve Rusya pazarına giriş projelerinin tekliflerini yürütür.'], ['Bora Coşkun’a nasıl ulaşırım?', 'E-posta adresi bora@coskunpartners.com.tr. Hızlı yanıt için [[contact|iletişim sayfasındaki]] WhatsApp hattını da kullanabilirsiniz.']],
     },
     ismet: {
       slug: 'ekibimiz/ismet-coskun', nav: 'İsmet Coşkun', short: 'İsmet Coşkun', role: 'Ortak, Rusya operasyonları',
@@ -127,7 +127,7 @@ export default {
           ['32 years of experience in Russia', 'Our team includes people who have lived in Russia for 32 years and know its business culture and institutions from the inside. [[ismet|İsmet Coşkun]] built businesses there in fields from construction to import.'],
           ['Companies running for 15 years', 'We deal with import, customs, certification, retail and distributor networks every day in our own companies.'],
           ['Our own trade', 'We sell gluten-free and vegan food in Russia and run [[warehouse|our own warehouse and online channels]].'],
-          ['Operational discipline', 'Our management has expertise in supply chain, contract logistics and operational efficiency (Six Sigma Black Belt).'] ] },
+          ['Operational discipline', '[[bora|Bora Coşkun]] is a certified Six Sigma Black Belt with expertise in supply chain, contract logistics and operational efficiency.'] ] },
         { h: 'What do we handle?', type: 'table', head: ['Area', 'What we do', 'What stays with you'], rows: [
           ['Fairs and delegations', 'Stand, interpreters, hotels, transfers, buyer meetings and follow-up', 'Product, price and sales decisions'],
           ['Company formation', 'Coordinating registration, address, accounting and legal work', 'Shareholding and capital decisions'],
@@ -168,23 +168,23 @@ export default {
     },
     bora: {
       slug: 'team/bora-coskun', nav: 'Bora Coşkun', short: 'Bora Coşkun', role: 'Partner, Client Relations and Business Development',
-      blurb: 'Your first contact for fairs, delegations and market entry. He settles the scope and prepares the programme and quotation.',
+      blurb: 'Certified Six Sigma Black Belt. Your first contact for fairs, delegations and market entry; he prepares the programme and quotation.',
       title: 'Bora Coşkun, Partner | Coskun Partners Moscow',
-      desc: 'Bora Coşkun is a partner at Coskun Partners and the first contact for clients planning trade fairs, trade delegations and market entry in Russia.',
-      h1: 'Bora Coşkun', lead: 'Partner at Coskun Partners. He plans trade fair, delegation and market entry projects for companies coming to Russia and looks after the client relationship.',
+      desc: 'Bora Coşkun is a partner at Coskun Partners and a certified Six Sigma Black Belt. He plans trade fairs, trade delegations and market entry in Russia.',
+      h1: 'Bora Coşkun', lead: 'Partner at Coskun Partners. He plans trade fair, delegation and market entry projects for companies coming to Russia. A certified Six Sigma Black Belt, he specialises in supply chain and operational efficiency.',
       sections: [
         { h: 'What does Bora do for you?', type: 'list', items: [
           ['Settles the need', 'He listens to your product and goal and discusses the right start: a [[fairs|trade fair]], a trial sale or [[company|a company of your own]].'],
           ['Builds the programme', 'He brings fair and [[heyet|delegation]] days, meetings, hotels and transfers into one plan.'],
           ['Prepares the quotation', 'He puts scope and responsibilities in writing.'],
           ['Keeps you informed', 'He passes on progress and the points that need your decision.'] ] },
-        { h: 'What is his experience based on?', type: 'text', p: ['Together with İsmet Coşkun, Bora trades food in Russia. He knows certification, storage and online sales of gluten-free and vegan products from his own business, and explains the options to clients with that experience.', 'He puts particular weight on what happens after a fair. In his view the most valuable service is calling the contacts once the fair is over. That is why buyer follow-up is a separate stage in [[fairs|our fair service]].'] },
+        { h: 'What is his experience based on?', type: 'text', p: ['Bora specialises in international supply chain, contract logistics and operational efficiency, and is a certified Six Sigma Black Belt. Six Sigma is a method for reducing errors and delays by measuring them; a Black Belt is the specialist who leads improvement projects with it.', 'Together with İsmet Coşkun, he also trades food in Russia. He knows certification, storage and online sales of gluten-free and vegan products from his own business, and explains the options to clients with that experience.', 'He puts particular weight on what happens after a fair. In his view the most valuable service is calling the contacts once the fair is over. That is why buyer follow-up is a separate stage in [[fairs|our fair service]].'] },
         { h: 'When should you write to him?', type: 'table', head: ['Your situation', 'First step'], rows: [
           ['You want to exhibit at a fair in Moscow', 'Send the fair name and your product group'],
           ['You are planning a delegation as an association or chamber', 'Send the dates, sector and number of companies'],
           ['You do not know where to start in Russia', 'Describe your product and what you have tried so far'] ] },
       ],
-      faq: [['Who is Bora Coşkun?', 'Bora Coşkun is one of the two partners of Moscow-based Coskun Partners. He handles client relations, fair and delegation planning, and quotations for market entry projects in Russia.'], ['How can I reach Bora Coşkun?', 'His email is bora@coskunpartners.com.tr. For a quick reply you can also use the WhatsApp line on the [[contact|contact page]].']],
+      faq: [['Who is Bora Coşkun?', 'Bora Coşkun is one of the two partners of Moscow-based Coskun Partners and a certified Six Sigma Black Belt. He handles client relations, fair and delegation planning, and quotations for market entry projects in Russia.'], ['How can I reach Bora Coşkun?', 'His email is bora@coskunpartners.com.tr. For a quick reply you can also use the WhatsApp line on the [[contact|contact page]].']],
     },
     ismet: {
       slug: 'team/ismet-coskun', nav: 'İsmet Coşkun', short: 'İsmet Coşkun', role: 'Partner, Russian Operations',
@@ -221,7 +221,7 @@ export default {
           ['32 года опыта в России', 'В команде есть люди, которые живут в России 32 года и знают деловую культуру и ведомства изнутри. [[ismet|Исмет Джошкун]] открывал здесь бизнес в разных сферах, от строительства до импорта.'],
           ['Компании, которые работают 15 лет', 'Импорт, таможня, сертификация, розница и дистрибуция — ежедневная практика в наших собственных компаниях.'],
           ['Собственная торговля', 'Мы продаём в России безглютеновые и веганские продукты и сами управляем [[warehouse|складом и онлайн-каналами]].'],
-          ['Операционная дисциплина', 'У руководства есть экспертиза в цепочках поставок, контрактной логистике и операционной эффективности (Six Sigma Black Belt).'] ] },
+          ['Операционная дисциплина', '[[bora|Бора Джошкун]] имеет сертификат Six Sigma Black Belt. Его специализация — цепочки поставок, контрактная логистика и операционная эффективность.'] ] },
         { h: 'Какие задачи мы ведём?', type: 'table', head: ['Направление', 'Что делаем мы', 'Что остаётся за вами'], rows: [
           ['Выставки и бизнес-миссии', 'Стенд, переводчики, гостиницы, трансферы, встречи с покупателями и работа с контактами', 'Товар, цена и решение о продаже'],
           ['Регистрация компании', 'Координация регистрации, адреса, бухгалтерии и юридических вопросов', 'Состав участников и размер капитала'],
@@ -262,23 +262,23 @@ export default {
     },
     bora: {
       slug: 'komanda/bora-coskun', nav: 'Бора Джошкун', short: 'Бора Джошкун', role: 'Партнёр, работа с клиентами и развитие бизнеса',
-      blurb: 'Первый контакт по выставкам, бизнес-миссиям и выходу на рынок. Уточняет задачу, готовит программу и предложение.',
+      blurb: 'Сертификат Six Sigma Black Belt. Первый контакт по выставкам, бизнес-миссиям и выходу на рынок; готовит программу и предложение.',
       title: 'Бора Джошкун, партнёр | Coskun Partners, Москва',
-      desc: 'Бора Джошкун — партнёр Coskun Partners. К нему обращаются клиенты, которые планируют выставку, бизнес-миссию или выход на российский рынок.',
-      h1: 'Бора Джошкун', lead: 'Партнёр Coskun Partners. Планирует выставки, бизнес-миссии и проекты выхода на рынок и отвечает за отношения с клиентами.',
+      desc: 'Бора Джошкун — партнёр Coskun Partners с сертификатом Six Sigma Black Belt. Планирует выставки, бизнес-миссии и выход на российский рынок.',
+      h1: 'Бора Джошкун', lead: 'Партнёр Coskun Partners. Планирует выставки, бизнес-миссии и проекты выхода на рынок. Имеет сертификат Six Sigma Black Belt, специализируется на цепочках поставок и операционной эффективности.',
       sections: [
         { h: 'Что Бора делает для вас?', type: 'list', items: [
           ['Уточняет задачу', 'Выслушивает вас и обсуждает подходящее начало: [[fairs|выставка]], пробные продажи или [[company|своя компания]].'],
           ['Составляет программу', 'Сводит дни выставки или [[heyet|миссии]], встречи, гостиницы и трансферы в один план.'],
           ['Готовит предложение', 'Письменно фиксирует объём работ и ответственность сторон.'],
           ['Держит в курсе', 'Сообщает о ходе работы и вопросах, по которым нужно ваше решение.'] ] },
-        { h: 'На чём основан его опыт?', type: 'text', p: ['Вместе с Исметом Джошкуном Бора торгует продуктами питания в России. Сертификацию, хранение и онлайн-продажи безглютеновых и веганских товаров он знает по собственному бизнесу и с этим опытом объясняет клиентам варианты.', 'Особое внимание он уделяет работе после выставки. По его мнению, самая ценная услуга — связаться с собранными контактами, когда выставка закончилась. Поэтому работа с покупателями — отдельный этап [[fairs|нашей выставочной услуги]].'] },
+        { h: 'На чём основан его опыт?', type: 'text', p: ['Бора специализируется на международных цепочках поставок, контрактной логистике и операционной эффективности и имеет сертификат Six Sigma Black Belt. Six Sigma — это метод, который сокращает ошибки и задержки с помощью измерений, а Black Belt — уровень специалиста, который руководит такими проектами.', 'Вместе с Исметом Джошкуном он также торгует продуктами питания в России. Сертификацию, хранение и онлайн-продажи безглютеновых и веганских товаров он знает по собственному бизнесу и с этим опытом объясняет клиентам варианты.', 'Особое внимание он уделяет работе после выставки. По его мнению, самая ценная услуга — связаться с собранными контактами, когда выставка закончилась. Поэтому работа с покупателями — отдельный этап [[fairs|нашей выставочной услуги]].'] },
         { h: 'Когда стоит ему написать?', type: 'table', head: ['Ваша ситуация', 'Первый шаг'], rows: [
           ['Вы хотите участвовать в выставке в Москве', 'Напишите название выставки и группу товаров'],
           ['Вы готовите миссию от союза или палаты', 'Напишите даты, отрасль и число компаний'],
           ['Вы не знаете, с чего начать в России', 'Опишите товар и то, что уже пробовали'] ] },
       ],
-      faq: [['Кто такой Бора Джошкун?', 'Бора Джошкун — один из двух партнёров московской компании Coskun Partners. Он работает с клиентами, планирует выставки и бизнес-миссии и готовит предложения по выходу на российский рынок.'], ['Как связаться с Борой Джошкуном?', 'Электронная почта: bora@coskunpartners.com.tr. Для быстрого ответа можно написать в WhatsApp, номер указан на [[contact|странице контактов]].']],
+      faq: [['Кто такой Бора Джошкун?', 'Бора Джошкун — один из двух партнёров московской компании Coskun Partners, у него есть сертификат Six Sigma Black Belt. Он работает с клиентами, планирует выставки и бизнес-миссии и готовит предложения по выходу на российский рынок.'], ['Как связаться с Борой Джошкуном?', 'Электронная почта: bora@coskunpartners.com.tr. Для быстрого ответа можно написать в WhatsApp, номер указан на [[contact|странице контактов]].']],
     },
     ismet: {
       slug: 'komanda/ismet-coskun', nav: 'Исмет Джошкун', short: 'Исмет Джошкун', role: 'Партнёр, операционная работа в России',
