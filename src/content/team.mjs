@@ -4,7 +4,7 @@
 // Portraits: put team-bora-{640,1000,1600}.{webp,avif} (4:3) and team-ismet-... into src/assets/img/; the pages pick them up.
 const D = '2027-01-01';
 export const people = {
-  bora: { email: 'bora@coskunpartners.com.tr', langs: ['tr'], sameAs: [], credentials: ['Six Sigma Black Belt'], name: { tr: 'Bora Coşkun', en: 'Bora Coşkun', ru: 'Бора Джошкун' } },
+  bora: { email: 'bora@coskunpartners.com.tr', langs: ['tr'], sameAs: [], credentials: ['Six Sigma Black Belt'], also: ['Bora Coşkun', 'Bora Coskun'], name: { tr: 'Y. Bora Coşkun', en: 'Y. Bora Coşkun', ru: 'Бора Джошкун' } },
   ismet: { email: 'ismet@coskunpartners.com.tr', langs: ['tr', 'ru'], sameAs: [], name: { tr: 'İsmet Coşkun', en: 'İsmet Coşkun', ru: 'Исмет Джошкун' } },
 };
 const related = { bora: ['fairs', 'heyet', 'consulting'], ismet: ['company', 'warehouse', 'stand'], about: ['fairs', 'consulting', 'company'] };
@@ -25,15 +25,15 @@ export default {
   tr: build({
     about: {
       slug: 'hakkimizda', nav: 'Hakkımızda', title: 'Hakkımızda: Moskova’daki Ekip | Coskun Partners',
-      desc: 'Coskun Partners, Bora Coşkun ve İsmet Coşkun’un yönettiği Moskova merkezli ekiptir. Rusya’da fuar, şirket kuruluşu, belge ve ticaret işlerini yürütür.',
+      desc: 'Coskun Partners, Y. Bora Coşkun ve İsmet Coşkun’un yönettiği Moskova merkezli ekiptir. Rusya’da fuar, şirket kuruluşu, belge ve ticaret işlerini yürütür.',
       h1: 'Moskova’da yaşayan, sizin dilinizi konuşan ekip',
-      lead: 'Coskun Partners, Türk ve uluslararası şirketlerin Rusya’daki fuar, kuruluş ve ticaret işlerini Moskova’dan yürütür. Şirketi iki ortak yönetir: Bora Coşkun ve İsmet Coşkun.',
+      lead: 'Coskun Partners, Türk ve uluslararası şirketlerin Rusya’daki fuar, kuruluş ve ticaret işlerini Moskova’dan yürütür. Şirketi iki ortak yönetir: Y. Bora Coşkun ve İsmet Coşkun.',
       sections: [
         { h: 'Deneyimimiz nereden geliyor?', type: 'list', items: [
           ['32 yıllık Rusya deneyimi', 'Ekibimizde Rusya’da 32 yıldır yaşayan, iş kültürünü ve kurumları içeriden bilen kişiler var. [[ismet|İsmet Coşkun]] ülkede inşaattan ithalata kadar farklı işler kurdu.'],
           ['15 yıldır işleyen şirketler', 'İthalat, gümrük, belgelendirme, perakende ve distribütör ağını kendi şirketlerimizde her gün yaşıyoruz.'],
           ['Kendi ticaretimiz', 'Rusya’da glutensiz ve vegan gıda satıyoruz. [[warehouse|Depomuzu ve online satış kanallarımızı]] kendimiz yönetiyoruz.'],
-          ['Operasyon disiplini', '[[bora|Bora Coşkun]] Six Sigma Black Belt sertifikasına sahip. Tedarik zinciri, kontrat lojistiği ve operasyonel verimlilik alanlarında uzman.'] ] },
+          ['Operasyon disiplini', '[[bora|Y. Bora Coşkun]] Six Sigma Black Belt sertifikasına sahip. Tedarik zinciri, kontrat lojistiği ve operasyonel verimlilik alanlarında uzman.'] ] },
         { h: 'Hangi işleri yürütüyoruz?', type: 'table', head: ['Alan', 'Yaptığımız iş', 'Sizde kalan'], rows: [
           ['Fuar ve heyet', 'Stant, tercüman, otel, transfer, alıcı görüşmeleri ve sonrasında takip', 'Ürün, fiyat ve satış kararı'],
           ['Şirket kuruluşu', 'Tescil, adres, muhasebe ve hukuk sürecinin koordinasyonu', 'Ortaklık yapısı ve sermaye kararı'],
@@ -49,14 +49,14 @@ export default {
     },
     team: {
       slug: 'ekibimiz', nav: 'Ekibimiz', short: 'Ekibimiz', blurb: 'Şirketi yöneten iki ortak ve hangi konuda kime yazacağınız.',
-      title: 'Ekibimiz: Bora Coşkun ve İsmet Coşkun | Coskun Partners',
-      desc: 'Coskun Partners’ı yöneten iki ortakla tanışın: müşteri tarafında Bora Coşkun, Rusya operasyonunda İsmet Coşkun. Hangi konuda kime yazacağınızı görün.',
+      title: 'Ekibimiz: Y. Bora Coşkun ve İsmet Coşkun | Coskun Partners',
+      desc: 'Coskun Partners’ı yöneten iki ortakla tanışın: müşteri tarafında Y. Bora Coşkun, Rusya operasyonunda İsmet Coşkun. Hangi konuda kime yazacağınızı görün.',
       h1: 'Ekibimiz: işinizi takip edecek iki isim',
-      lead: 'Bora Coşkun müşterilerle görüşür ve projeyi planlar. İsmet Coşkun Rusya’daki işi sahada yürütür. Soyadları aynı, ama akraba değiller; marka adımız da buradan geliyor.',
+      lead: 'Y. Bora Coşkun müşterilerle görüşür ve projeyi planlar. İsmet Coşkun Rusya’daki işi sahada yürütür. Soyadları aynı, ama akraba değiller; marka adımız da buradan geliyor.',
       sections: [
         { h: 'Kime yazmalısınız?', type: 'table', head: ['Konu', 'İlk muhatabınız', 'Ne sorabilirsiniz?'], rows: [
-          ['Fuar ve ticaret heyeti', 'Bora Coşkun', 'Hangi fuar uygun, program nasıl kurulur, teklif nasıl hazırlanır'],
-          ['Pazara giriş planı', 'Bora Coşkun', 'Fuarla mı, deneme satışıyla mı, şirketle mi başlamalısınız'],
+          ['Fuar ve ticaret heyeti', 'Y. Bora Coşkun', 'Hangi fuar uygun, program nasıl kurulur, teklif nasıl hazırlanır'],
+          ['Pazara giriş planı', 'Y. Bora Coşkun', 'Fuarla mı, deneme satışıyla mı, şirketle mi başlamalısınız'],
           ['Şirket kuruluşu ve yerel işler', 'İsmet Coşkun', 'Adres, evrak, banka ve kurum süreçleri nasıl ilerler'],
           ['Depo, sevkiyat ve saha', 'İsmet Coşkun', 'Ürün nerede bekler, kim teslim alır, sahada kim bulunur'] ] },
         { h: 'İki ortak birlikte nasıl çalışır?', type: 'steps', items: [
@@ -67,17 +67,17 @@ export default {
         { h: 'Sitedeki bilgileri nasıl hazırlıyoruz?', type: 'text', p: ['Rehberlerde resmi kurumların ve fuar organizatörlerinin yayınlarına dayanırız; kaynakları ve güncelleme tarihini sayfada gösteririz. Kesinleşmemiş tarihlere “teyit edilecek” notu koyarız.', 'Yanlış veya eskimiş bir bilgi görürseniz [[contact|bize yazın]]. Kontrol eder, gerekiyorsa düzeltiriz.'] },
       ],
       faq: [
-        ['Bora Coşkun ile İsmet Coşkun akraba mı?', 'Hayır. Soyadları aynı, ama akraba değiller. Coskun Partners adı bu soyadı benzerliğinden geliyor.'],
+        ['Y. Bora Coşkun ile İsmet Coşkun akraba mı?', 'Hayır. Soyadları aynı, ama akraba değiller. Coskun Partners adı bu soyadı benzerliğinden geliyor.'],
         ['Ekiple hangi dilde konuşabilirim?', 'Türkçe ve İngilizce yazabilirsiniz. Rusya’daki kurum, tedarikçi ve alıcılarla Rusça biz görüşürüz.'],
         ['Ekip gerçekten Moskova’da mı?', 'Evet. Ofisimiz Moskova’da, Park Pobedy iş merkezinde. Görüşmeden önce [[contact|iletişim sayfasından]] randevu almanızı öneririz.'] ],
       related: ['fairs', 'company', 'consulting'],
     },
     bora: {
-      slug: 'ekibimiz/bora-coskun', nav: 'Bora Coşkun', short: 'Bora Coşkun', role: 'Ortak, müşteri ilişkileri ve iş geliştirme',
+      slug: 'ekibimiz/bora-coskun', nav: 'Y. Bora Coşkun', short: 'Y. Bora Coşkun', role: 'Ortak, müşteri ilişkileri ve iş geliştirme',
       blurb: 'Six Sigma Black Belt sertifikalı. Fuar, heyet ve pazara giriş projelerinde ilk muhatabınız; programı ve teklifi hazırlar.',
-      title: 'Bora Coşkun, Ortak | Coskun Partners Moskova',
-      desc: 'Bora Coşkun, Six Sigma Black Belt sertifikalı Coskun Partners ortağıdır. Rusya’da fuar, ticaret heyeti ve pazara giriş projelerini planlar.',
-      h1: 'Bora Coşkun', lead: 'Coskun Partners ortağı. Türkiye’den gelen firmaların fuar, heyet ve pazara giriş projelerini planlar. Six Sigma Black Belt sertifikalı; uzmanlığı tedarik zinciri ve operasyonel verimlilik.',
+      title: 'Y. Bora Coşkun, Ortak | Coskun Partners Moskova',
+      desc: 'Y. Bora Coşkun, Six Sigma Black Belt sertifikalı Coskun Partners ortağıdır. Rusya’da fuar, ticaret heyeti ve pazara giriş projelerini planlar.',
+      h1: 'Y. Bora Coşkun', lead: 'Coskun Partners ortağı. Türkiye’den gelen firmaların fuar, heyet ve pazara giriş projelerini planlar. Six Sigma Black Belt sertifikalı; uzmanlığı tedarik zinciri ve operasyonel verimlilik.',
       sections: [
         { h: 'Bora sizin için ne yapar?', type: 'list', items: [
           ['İhtiyacı netleştirir', 'Ürününüzü ve hedefinizi dinler, [[fairs|fuar]], deneme satışı veya [[company|şirket kuruluşu]] arasından uygun başlangıcı konuşur.'],
@@ -90,7 +90,7 @@ export default {
           ['Birlik veya oda olarak heyet planlıyorsunuz', 'Tarihi, sektörü ve firma sayısını yazın'],
           ['Rusya’ya nereden başlayacağınızı bilmiyorsunuz', 'Ürününüzü ve bugüne kadar yaptıklarınızı yazın'] ] },
       ],
-      faq: [['Bora Coşkun kimdir?', 'Bora Coşkun, Moskova merkezli Coskun Partners’ın iki ortağından biridir ve Six Sigma Black Belt sertifikasına sahiptir. Müşteri ilişkilerini, fuar ve heyet planlamasını ve Rusya pazarına giriş projelerinin tekliflerini yürütür.'], ['Bora Coşkun’a nasıl ulaşırım?', 'E-posta adresi bora@coskunpartners.com.tr. Hızlı yanıt için [[contact|iletişim sayfasındaki]] WhatsApp hattını da kullanabilirsiniz.']],
+      faq: [['Y. Bora Coşkun kimdir?', 'Y. Bora Coşkun, Moskova merkezli Coskun Partners’ın iki ortağından biridir ve Six Sigma Black Belt sertifikasına sahiptir. Müşteri ilişkilerini, fuar ve heyet planlamasını ve Rusya pazarına giriş projelerinin tekliflerini yürütür.'], ['Y. Bora Coşkun’a nasıl ulaşırım?', 'E-posta adresi bora@coskunpartners.com.tr. Hızlı yanıt için [[contact|iletişim sayfasındaki]] WhatsApp hattını da kullanabilirsiniz.']],
     },
     ismet: {
       slug: 'ekibimiz/ismet-coskun', nav: 'İsmet Coşkun', short: 'İsmet Coşkun', role: 'Ortak, Rusya operasyonları',
@@ -119,15 +119,15 @@ export default {
   en: build({
     about: {
       slug: 'about', nav: 'About', title: 'About Us: The Team in Moscow | Coskun Partners',
-      desc: 'Coskun Partners is a Moscow-based team led by Bora Coşkun and İsmet Coşkun. We handle trade fairs, company formation, certification and trade in Russia.',
+      desc: 'Coskun Partners is a Moscow-based team led by Y. Bora Coşkun and İsmet Coşkun. We handle trade fairs, company formation, certification and trade in Russia.',
       h1: 'A team that lives in Moscow and speaks your language',
-      lead: 'Coskun Partners handles trade fairs, company formation and trade in Russia for Turkish and international companies, from Moscow. Two partners run the firm: Bora Coşkun and İsmet Coşkun.',
+      lead: 'Coskun Partners handles trade fairs, company formation and trade in Russia for Turkish and international companies, from Moscow. Two partners run the firm: Y. Bora Coşkun and İsmet Coşkun.',
       sections: [
         { h: 'Where does our experience come from?', type: 'list', items: [
           ['32 years of experience in Russia', 'Our team includes people who have lived in Russia for 32 years and know its business culture and institutions from the inside. [[ismet|İsmet Coşkun]] built businesses there in fields from construction to import.'],
           ['Companies running for 15 years', 'We deal with import, customs, certification, retail and distributor networks every day in our own companies.'],
           ['Our own trade', 'We sell gluten-free and vegan food in Russia and run [[warehouse|our own warehouse and online channels]].'],
-          ['Operational discipline', '[[bora|Bora Coşkun]] is a certified Six Sigma Black Belt with expertise in supply chain, contract logistics and operational efficiency.'] ] },
+          ['Operational discipline', '[[bora|Y. Bora Coşkun]] is a certified Six Sigma Black Belt with expertise in supply chain, contract logistics and operational efficiency.'] ] },
         { h: 'What do we handle?', type: 'table', head: ['Area', 'What we do', 'What stays with you'], rows: [
           ['Fairs and delegations', 'Stand, interpreters, hotels, transfers, buyer meetings and follow-up', 'Product, price and sales decisions'],
           ['Company formation', 'Coordinating registration, address, accounting and legal work', 'Shareholding and capital decisions'],
@@ -143,14 +143,14 @@ export default {
     },
     team: {
       slug: 'team', nav: 'Our team', short: 'Our team', blurb: 'The two partners who run the firm, and whom to write to about what.',
-      title: 'Our Team: Bora Coşkun and İsmet Coşkun | Coskun Partners',
-      desc: 'Meet the two partners behind Coskun Partners: Bora Coşkun on the client side and İsmet Coşkun on Russian operations. See whom to contact about what.',
+      title: 'Our Team: Y. Bora Coşkun and İsmet Coşkun | Coskun Partners',
+      desc: 'Meet the two partners behind Coskun Partners: Y. Bora Coşkun on the client side and İsmet Coşkun on Russian operations. See whom to contact about what.',
       h1: 'Our team: the two people who follow your project',
-      lead: 'Bora Coşkun talks with clients and plans the project. İsmet Coşkun runs the work on the ground in Russia. They share a surname but are not related, and that is where our name comes from.',
+      lead: 'Y. Bora Coşkun talks with clients and plans the project. İsmet Coşkun runs the work on the ground in Russia. They share a surname but are not related, and that is where our name comes from.',
       sections: [
         { h: 'Whom should you write to?', type: 'table', head: ['Topic', 'First contact', 'What you can ask'], rows: [
-          ['Trade fairs and delegations', 'Bora Coşkun', 'Which fair fits, how a programme is built, how a quotation is prepared'],
-          ['Market entry plan', 'Bora Coşkun', 'Whether to start with a fair, a trial sale or a company'],
+          ['Trade fairs and delegations', 'Y. Bora Coşkun', 'Which fair fits, how a programme is built, how a quotation is prepared'],
+          ['Market entry plan', 'Y. Bora Coşkun', 'Whether to start with a fair, a trial sale or a company'],
           ['Company formation and local matters', 'İsmet Coşkun', 'How address, paperwork, banking and official procedures move forward'],
           ['Warehouse, shipping and site work', 'İsmet Coşkun', 'Where goods are kept, who receives them, who is on site'] ] },
         { h: 'How do the two partners work together?', type: 'steps', items: [
@@ -161,17 +161,17 @@ export default {
         { h: 'How do we prepare the information on this site?', type: 'text', p: ['Our guides rely on publications by official bodies and fair organisers. Each page shows its sources and the date it was updated. Dates that are not final are marked “to be confirmed”.', 'If you see something wrong or out of date, [[contact|write to us]]. We will check it and correct it where needed.'] },
       ],
       faq: [
-        ['Are Bora Coşkun and İsmet Coşkun related?', 'No. They share a surname but are not related. The name Coskun Partners comes from that coincidence.'],
+        ['Are Y. Bora Coşkun and İsmet Coşkun related?', 'No. They share a surname but are not related. The name Coskun Partners comes from that coincidence.'],
         ['Which languages can I use with the team?', 'You can write in English or Turkish. We speak Russian with authorities, suppliers and buyers in Russia.'],
         ['Is the team really in Moscow?', 'Yes. Our office is at the Park Pobedy business centre in Moscow. Please arrange a visit in advance through the [[contact|contact page]].'] ],
       related: ['fairs', 'company', 'consulting'],
     },
     bora: {
-      slug: 'team/bora-coskun', nav: 'Bora Coşkun', short: 'Bora Coşkun', role: 'Partner, Client Relations and Business Development',
+      slug: 'team/bora-coskun', nav: 'Y. Bora Coşkun', short: 'Y. Bora Coşkun', role: 'Partner, Client Relations and Business Development',
       blurb: 'Certified Six Sigma Black Belt. Your first contact for fairs, delegations and market entry; he prepares the programme and quotation.',
-      title: 'Bora Coşkun, Partner | Coskun Partners Moscow',
-      desc: 'Bora Coşkun is a partner at Coskun Partners and a certified Six Sigma Black Belt. He plans trade fairs, trade delegations and market entry in Russia.',
-      h1: 'Bora Coşkun', lead: 'Partner at Coskun Partners. He plans trade fair, delegation and market entry projects for companies coming to Russia. A certified Six Sigma Black Belt, he specialises in supply chain and operational efficiency.',
+      title: 'Y. Bora Coşkun, Partner | Coskun Partners Moscow',
+      desc: 'Y. Bora Coşkun is a partner at Coskun Partners and a certified Six Sigma Black Belt. He plans trade fairs, trade delegations and market entry in Russia.',
+      h1: 'Y. Bora Coşkun', lead: 'Partner at Coskun Partners. He plans trade fair, delegation and market entry projects for companies coming to Russia. A certified Six Sigma Black Belt, he specialises in supply chain and operational efficiency.',
       sections: [
         { h: 'What does Bora do for you?', type: 'list', items: [
           ['Settles the need', 'He listens to your product and goal and discusses the right start: a [[fairs|trade fair]], a trial sale or [[company|a company of your own]].'],
@@ -184,7 +184,7 @@ export default {
           ['You are planning a delegation as an association or chamber', 'Send the dates, sector and number of companies'],
           ['You do not know where to start in Russia', 'Describe your product and what you have tried so far'] ] },
       ],
-      faq: [['Who is Bora Coşkun?', 'Bora Coşkun is one of the two partners of Moscow-based Coskun Partners and a certified Six Sigma Black Belt. He handles client relations, fair and delegation planning, and quotations for market entry projects in Russia.'], ['How can I reach Bora Coşkun?', 'His email is bora@coskunpartners.com.tr. For a quick reply you can also use the WhatsApp line on the [[contact|contact page]].']],
+      faq: [['Who is Y. Bora Coşkun?', 'Y. Bora Coşkun is one of the two partners of Moscow-based Coskun Partners and a certified Six Sigma Black Belt. He handles client relations, fair and delegation planning, and quotations for market entry projects in Russia.'], ['How can I reach Y. Bora Coşkun?', 'His email is bora@coskunpartners.com.tr. For a quick reply you can also use the WhatsApp line on the [[contact|contact page]].']],
     },
     ismet: {
       slug: 'team/ismet-coskun', nav: 'İsmet Coşkun', short: 'İsmet Coşkun', role: 'Partner, Russian Operations',
