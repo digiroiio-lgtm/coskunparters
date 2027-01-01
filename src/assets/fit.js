@@ -40,7 +40,7 @@ if (form) {
     const r = assess(v), pick = (s) => s.selectedOptions[0].textContent;
     const facts = [pick(form.product) + (v.heading ? ` (${v.heading})` : ''), `${c.l.origin}: ${pick(form.origin)}`, `${c.l.processed}: ${pick(form.processed)}`, `${c.l.market}: ${pick(form.market)}`, ...(form.qty.value.trim() ? [`${c.l.qty}: ${form.qty.value.trim()}`] : [])];
     const why = r.reasons.map((k) => c.r[k]), miss = r.missing.map((k) => c.d[k]);
-    const text = [c.title, ...facts, '', `${c.result}: ${c.s[r.status][0]}`, ...(miss.length ? ['', c.miss, ...miss.map((m) => `- ${m}`)] : [])].join('\n');
+    const text = [c.hi, '', c.title, ...facts, '', `${c.result}: ${c.s[r.status][0]}`, ...(miss.length ? ['', c.miss, ...miss.map((m) => `- ${m}`)] : [])].join('\n');
     const btns = el('div', '', [link(c.ask[r.status], `https://wa.me/${c.wa}?text=${encodeURIComponent(text)}`, 'btn dark'), link(c.mail, `mailto:${c.to}?subject=${encodeURIComponent(c.title)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`, 'btn line2')]); btns.className = 'btns';
     out.className = `fit-out ${r.status}`; out.hidden = false;
     out.replaceChildren(el('h3', c.s[r.status][0]), el('p', c.s[r.status][1]), ...why.map((x) => el('p', x)), ...(miss.length ? [el('h4', c.miss), el('ul', '', miss.map((m) => el('li', m)))] : []), btns, el('p', c.note));

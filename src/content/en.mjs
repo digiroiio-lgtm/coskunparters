@@ -5,11 +5,10 @@ export default {
     whatsapp: 'Message us on WhatsApp', faq: 'Frequently asked questions', related: 'Related services', langLabel: 'Language',
     office: 'Moscow office', address: ['Ulitsa Vasilisy Kozhinoy, 1', 'Park Pobedy Business Center', 'Moscow, Russia'],
     map: 'Open map', phone: 'Phone', email: 'Email', hours: 'Office hours', hoursText: 'Monday to Friday, 09:00 – 18:00', hoursNote: 'During fairs and field work you can reach our team outside these hours too.', way: 'About a 10-minute walk from Park Pobedy metro station.', postal: 'Postcode',
-    trLine: 'Turkey line and WhatsApp', ruLine: 'Russia line', rights: 'All rights reserved.',
+    phoneWa: 'phone and WhatsApp', rights: 'All rights reserved.',
     footer: 'Trade fair operations, company formation, certification and market entry consulting in Russia.',
     ctaH: 'Tell us your product and your goal, and we will work out the first step together',
     ctaP: 'All we need is the product type, the fair you have in mind (if any) and where you stand in Russia today.',
-    waText: 'Hello, I would like information about the Russian market.',
     notFoundT: 'Page not found', notFoundP: 'The page may have been moved or removed.', backHome: 'Back to the home page',
   },
   form: {
@@ -17,7 +16,7 @@ export default {
     topics: ['Trade fair participation', 'Trade delegation', 'Company formation', 'Certification (EAC / SGR)', 'Chestny Znak', 'Warehousing and online sales', 'Manufacturing investment', 'Other'],
     wa: 'Send via WhatsApp', mail: 'Send via email',
     note: 'The form is not stored on this site. The buttons open your WhatsApp or email app with the message ready; sending it is up to you.',
-    required: 'Please enter your name and a message.', intro: 'Hello, I am writing from your website.',
+    required: 'Please enter your name and a message.', intro: 'I am writing from your website.',
   },
   pages: {
     home: {

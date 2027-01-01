@@ -53,3 +53,9 @@ Veritabanı bağlanana kadar teklif formu kayıt yapmaz; ziyaretçiye bunu açı
 - Yaptırım taraması otomatik değildir; panelde elle kaydedilir.
 - GA4 / GTM kodu yoktur. Olaylar `dataLayer`'a yazılır; kimlik verilince ve çerez onayı eklenince bağlanır.
 - Rusya'daki kişilerin verisi için 152-FZ, Türkiye için KVKK değerlendirmesi hukukçuyla yapılmalıdır.
+
+## WhatsApp: kime ve hangi mesajla?
+
+- **Kime:** sitenin dili belirler. Türkçe ve İngilizce sayfalar Bora'ya, Rusça sayfalar İsmet'e gider. Kural `site.config.mjs` içindeki `route` satırındadır; numaralar hemen altındaki `people` satırındadır. "Arayın" butonu aynı kuralı kullanır.
+- **Mesaj:** sayfa belirler. Hazır cümleler üç dilde `src/content/wa-messages.mjs` dosyasındadır. Mesajı olmayan yeni bir sayfa yayına çıkamaz; derleme hata verir.
+- E-posta iki ortağa da gider; ilk sırada dilin sorumlusu olur.

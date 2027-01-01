@@ -45,7 +45,7 @@ plan?.addEventListener('submit', (e) => {
   const facts = [[c.org, plan.org.value], [c.sector, plan.sector.value.trim()], [c.size, plan.size.value], [c.support, plan.support.value], [c.when, plan.when.value.trim()]].filter(([, v]) => v);
   const el = (t, x, kids = []) => { const n = document.createElement(t); if (x) n.textContent = x; n.append(...kids); return n; };
   const groups = c.phases.map((h, i) => [h, picked.map((s) => s[i + 1])]);
-  const text = [`${c.title}`, ...facts.map(([a, b]) => `${a}: ${b}`), ...groups.flatMap(([h, xs]) => ['', h, ...xs.map((x) => `- ${x}`)])].join('\n');
+  const text = [c.hi, '', c.title, ...facts.map(([a, b]) => `${a}: ${b}`), ...groups.flatMap(([h, xs]) => ['', h, ...xs.map((x) => `- ${x}`)])].join('\n');
   const btn = (t, href, cls) => { const a = el('a', t); a.href = href; a.className = 'btn ' + cls; a.rel = 'noopener'; return a; };
   const btns = el('div', '', [btn(c.wa, `https://wa.me/${c.waNo}?text=${encodeURIComponent(text)}`, 'gold'), btn(c.mail, `mailto:${c.to}?subject=${encodeURIComponent(c.title)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`, 'dark')]);
   btns.className = 'btns';

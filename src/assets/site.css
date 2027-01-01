@@ -212,3 +212,4 @@ footer .brand{color:var(--gold)}.f-brand p{margin-top:1.25rem;max-width:22rem}ad
 .duo figure{--cut:2.75rem;margin-bottom:1.5rem;clip-path:polygon(0 0,100% 0,100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)*.577))}.duo img{display:block;width:100%;height:auto}
 .duo-s+.sec:not(.tint){padding-top:0}.by-t{margin-left:1.5rem}
 @media (max-width:56rem){.duo{grid-template-columns:minmax(0,1fr)}.by-t{display:block;margin:.35rem 0 0}}
+footer .who{display:block;font-weight:500;color:#fff;margin-top:.5rem}

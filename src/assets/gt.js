@@ -34,7 +34,7 @@ document.addEventListener('click', (e) => {
   }
   const l = e.target.closest('a');
   if (l?.dataset.ev) track(l.dataset.ev, l.dataset.id ? { id: l.dataset.id } : {});
-  if (l?.href.startsWith('https://wa.me/')) track('whatsapp_click');
+  if (l?.href.startsWith('https://wa.me/')) track('whatsapp_click', { contact: l.dataset.to, topic: l.dataset.topic });
   if (l?.href.startsWith('mailto:')) track('email_click');
 });
 const pd = $('.gt-h [data-add]'); if (pd) track('view_product', { product: pd.dataset.add });
@@ -99,7 +99,7 @@ function wire(form, endpoint, event, collect, asText) {
     } else {
       // Nothing was stored: say so and offer the same content by WhatsApp or email.
       res.classList.add('bad'); const text = asText(body);
-      res.append(node('p', { textContent: r.status === 503 ? D.t.off : j.error === 'invalid' ? D.t.required : D.t.err }), node('div', { className: 'btns' }, node('a', { className: 'btn gold', href: `https://wa.me/${D.wa}?text=${encodeURIComponent(text)}`, target: '_blank', rel: 'noopener', textContent: D.t.viaWa }), node('a', { className: 'btn dark', href: `mailto:${D.mail}?subject=${encodeURIComponent('Global Trading')}&body=${encodeURIComponent(text)}`, textContent: D.t.viaMail })));
+      res.append(node('p', { textContent: r.status === 503 ? D.t.off : j.error === 'invalid' ? D.t.required : D.t.err }), node('div', { className: 'btns' }, node('a', { className: 'btn gold', href: `https://wa.me/${D.wa}?text=${encodeURIComponent(`${D.hi}\n\n${text}`)}`, target: '_blank', rel: 'noopener', textContent: D.t.viaWa }), node('a', { className: 'btn dark', href: `mailto:${D.mail}?subject=${encodeURIComponent('Global Trading')}&body=${encodeURIComponent(text)}`, textContent: D.t.viaMail })));
     }
     res.focus();
   });

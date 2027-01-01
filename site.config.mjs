@@ -5,9 +5,9 @@ export default {
   // Language shown to search engines for visitors whose language we do not have.
   defaultLang: 'en',
   brand: 'Coskun Partners',
-  whatsapp: '905327939822',
-  phones: { tr: ['+905327939822', '+90 532 793 98 22'], ru: ['+79255894397', '+7 925 589 43 97'] },
-  emails: ['bora@coskunpartners.com.tr', 'ismet@coskunpartners.com.tr'],
+  // Who receives WhatsApp messages and calls from each language. Change the rule here only.
+  route: { tr: 'bora', en: 'bora', ru: 'ismet' },
+  people: { bora: { phone: ['+905327939822', '+90 532 793 98 22'], email: 'bora@coskunpartners.com.tr' }, ismet: { phone: ['+79255894397', '+7 925 589 43 97'], email: 'ismet@coskunpartners.com.tr' } },
   // Codes from Yandex Webmaster and Google Search Console. Leave empty until you have them.
   yandexVerification: '',
   googleVerification: '',

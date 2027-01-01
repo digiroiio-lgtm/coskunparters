@@ -54,7 +54,7 @@ export default {
       h1: 'Ekibimiz: işinizi takip edecek iki isim',
       lead: 'Y. Bora Coşkun müşterilerle görüşür ve projeyi planlar. İsmet Coşkun Rusya’daki işi sahada yürütür. Soyadları aynı, ama akraba değiller; marka adımız da buradan geliyor.',
       sections: [
-        { h: 'Kime yazmalısınız?', type: 'table', head: ['Konu', 'İlk muhatabınız', 'Ne sorabilirsiniz?'], rows: [
+        { h: 'Kime yazmalısınız?', type: 'table', p: 'WhatsApp’ta Türkçe ve İngilizce mesajları Bora, Rusça mesajları İsmet yanıtlar. Konu diğerinin alanındaysa mesajınızı içeride aktarırız.', head: ['Konu', 'İlk muhatabınız', 'Ne sorabilirsiniz?'], rows: [
           ['Fuar ve ticaret heyeti', 'Y. Bora Coşkun', 'Hangi fuar uygun, program nasıl kurulur, teklif nasıl hazırlanır'],
           ['Pazara giriş planı', 'Y. Bora Coşkun', 'Fuarla mı, deneme satışıyla mı, şirketle mi başlamalısınız'],
           ['Şirket kuruluşu ve yerel işler', 'İsmet Coşkun', 'Adres, evrak, banka ve kurum süreçleri nasıl ilerler'],
@@ -148,7 +148,7 @@ export default {
       h1: 'Our team: the two people who follow your project',
       lead: 'Y. Bora Coşkun talks with clients and plans the project. İsmet Coşkun runs the work on the ground in Russia. They share a surname but are not related, and that is where our name comes from.',
       sections: [
-        { h: 'Whom should you write to?', type: 'table', head: ['Topic', 'First contact', 'What you can ask'], rows: [
+        { h: 'Whom should you write to?', type: 'table', p: 'On WhatsApp, Bora answers in English and Turkish and İsmet answers in Russian. If the topic belongs to the other partner, we pass your message on.', head: ['Topic', 'First contact', 'What you can ask'], rows: [
           ['Trade fairs and delegations', 'Y. Bora Coşkun', 'Which fair fits, how a programme is built, how a quotation is prepared'],
           ['Market entry plan', 'Y. Bora Coşkun', 'Whether to start with a fair, a trial sale or a company'],
           ['Company formation and local matters', 'İsmet Coşkun', 'How address, paperwork, banking and official procedures move forward'],
@@ -242,7 +242,7 @@ export default {
       h1: 'Команда: два человека, которые ведут ваш проект',
       lead: 'Бора Джошкун общается с клиентами и планирует проект. Исмет Джошкун ведёт работу на месте, в России. Они однофамильцы, а не родственники; отсюда и название компании.',
       sections: [
-        { h: 'Кому писать?', type: 'table', head: ['Тема', 'К кому обратиться', 'О чём спросить'], rows: [
+        { h: 'Кому писать?', type: 'table', p: 'В WhatsApp на сообщения на русском отвечает Исмет, на турецком и английском — Бора. Если вопрос относится к другому партнёру, мы передадим ваше сообщение.', head: ['Тема', 'К кому обратиться', 'О чём спросить'], rows: [
           ['Выставки и бизнес-миссии', 'Бора Джошкун', 'Какая выставка подходит, как строится программа, как готовится предложение'],
           ['План выхода на рынок', 'Бора Джошкун', 'С чего начать: с выставки, пробных продаж или своей компании'],
           ['Регистрация компании и местные вопросы', 'Исмет Джошкун', 'Как идут вопросы с адресом, документами, банком и ведомствами'],
@@ -278,7 +278,7 @@ export default {
           ['Вы готовите миссию от союза или палаты', 'Напишите даты, отрасль и число компаний'],
           ['Вы не знаете, с чего начать в России', 'Опишите товар и то, что уже пробовали'] ] },
       ],
-      faq: [['Кто такой Бора Джошкун?', 'Бора Джошкун — один из двух партнёров московской компании Coskun Partners, у него есть сертификат Six Sigma Black Belt. Он работает с клиентами, планирует выставки и бизнес-миссии и готовит предложения по выходу на российский рынок.'], ['Как связаться с Борой Джошкуном?', 'Электронная почта: bora@coskunpartners.com.tr. Для быстрого ответа можно написать в WhatsApp, номер указан на [[contact|странице контактов]].']],
+      faq: [['Кто такой Бора Джошкун?', 'Бора Джошкун — один из двух партнёров московской компании Coskun Partners, у него есть сертификат Six Sigma Black Belt. Он работает с клиентами, планирует выставки и бизнес-миссии и готовит предложения по выходу на российский рынок.'], ['Как связаться с Борой Джошкуном?', 'Электронная почта: bora@coskunpartners.com.tr. Телефон указан на [[contact|странице контактов]].']],
     },
     ismet: {
       slug: 'komanda/ismet-coskun', nav: 'Исмет Джошкун', short: 'Исмет Джошкун', role: 'Партнёр, операционная работа в России',
@@ -300,7 +300,7 @@ export default {
           ['Заранее говорит о рисках', 'С самого начала объясняет, где простая на бумаге задача может застопориться.'] ] },
         { h: 'Что даёт вам этот опыт?', type: 'text', p: ['Исмет сам привозил товар из Турции в Россию и продавал его. Он знает эту работу не только как консультант, но и как продавец собственного товара.', 'Он говорит по-русски как на родном и знает, как ведут дела в обеих странах. Чтобы согласовать ожидания зарубежного производителя и привычки российского покупателя, часто нужен не только перевод.'] },
       ],
-      faq: [['Кто такой Исмет Джошкун?', 'Исмет Джошкун — один из двух партнёров московской компании Coskun Partners. Он живёт в России более 30 лет, имеет опыт в строительстве, импорте стройматериалов и оптовой торговле и ведёт операционную работу компании.'], ['Как связаться с Исметом Джошкуном?', 'Электронная почта: ismet@coskunpartners.com.tr. Можно писать по-русски или по-турецки.']],
+      faq: [['Кто такой Исмет Джошкун?', 'Исмет Джошкун — один из двух партнёров московской компании Coskun Partners. Он живёт в России более 30 лет, имеет опыт в строительстве, импорте стройматериалов и оптовой торговле и ведёт операционную работу компании.'], ['Как связаться с Исметом Джошкуном?', 'Электронная почта: ismet@coskunpartners.com.tr. Быстрее всего Исмет ответит в WhatsApp: номер есть на [[contact|странице контактов]].']],
     },
   }),
 };
