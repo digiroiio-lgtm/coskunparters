@@ -5,7 +5,7 @@
 - **AEO:** Soruya doğrudan verilen kısa cevapta yer almak
 
 ## Öncelik sırası
-1. **Fuar hizmetleri:** organizasyon, stant, tercüman, otel ve transfer (DMC), takvim
+1. **Fuar hizmetleri:** organizasyon, stant, tercüman, transfer ve otel önerisi (DMC; otel satılmaz), takvim
 2. **Şirket kurma:** kuruluş, genel müdür, muhasebe, belge, Chestny Znak
 3. **Global Trading:** korunur, menüde ve ana sayfada üçüncü sıradadır
 

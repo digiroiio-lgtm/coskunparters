@@ -30,4 +30,4 @@ Son kontrol: 1 Ocak 2027. Sayfayı güncelleyince `date` alanını da değiştir
 | 23 Ocak 2027 | Kotasız meslek listesi yürürlüğe girdi mi, küçük işletme genel müdürü dışarıda mı kaldı | `services-2027.mjs`, permit |
 | 1 Mart 2027 | VKS maaş tablosu: "kadar" ve "itibaren" satırlarını güncelleyin | `services-2027.mjs`, permit |
 | Her 6 ayda bir | Çalışma izni harcı, oturum kotası, yatırımcı şartları, tercüme fiyatları | `services-2027.mjs` |
-| Sürekli kural | Otel ile araç veya rehberi tek fiyatla sunmayın (tur operatörü kaydı gerekir) | `services-2027.mjs`, visit |
+| Sürekli kural | Otel ile araç veya rehberi tek fiyatla sunmayın (tur operatörü kaydı gerekir). Otel yalnızca önerilir, müşteri doğrudan otelden ayırtır | `services-2027.mjs` visit, `fair-pages.mjs` dmc, `delegation-pages.mjs`, kısa geçen tüm metinler |

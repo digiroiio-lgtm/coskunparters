@@ -36,7 +36,7 @@ export default {
           ['Kendi ticaretimiz', 'Rusya’da glutensiz ve vegan gıda satıyoruz. [[warehouse|Depomuzu ve online satış kanallarımızı]] kendimiz yönetiyoruz.'],
           ['Operasyon disiplini', '[[bora|Y. Bora Coşkun]] Six Sigma Black Belt sertifikasına sahip. Tedarik zinciri, kontrat lojistiği ve operasyonel verimlilik alanlarında uzman.'] ] },
         { h: 'Hangi işleri yürütüyoruz?', type: 'table', head: ['Alan', 'Yaptığımız iş', 'Sizde kalan'], rows: [
-          ['Fuar ve heyet', 'Stant, tercüman, otel, transfer, alıcı görüşmeleri ve sonrasında takip', 'Ürün, fiyat ve satış kararı'],
+          ['Fuar ve heyet', 'Stant, tercüman, transfer, alıcı görüşmeleri ve sonrasında takip', 'Ürün, fiyat ve satış kararı'],
           ['Şirket kuruluşu', 'Tescil, adres, muhasebe ve hukuk sürecinin koordinasyonu', 'Ortaklık yapısı ve sermaye kararı'],
           ['Ürün belgeleri', 'EAC, SGR ve Chestny Znak başvurularının takibi', 'Doğru ürün bilgisi ve numune'],
           ['Ticaret', 'Alıcı ve üretici araştırması, teklif ve sevkiyat koordinasyonu', 'Son onay ve sözleşme'] ] },
@@ -82,7 +82,7 @@ export default {
       sections: [
         { h: 'Bora sizin için ne yapar?', type: 'list', items: [
           ['İhtiyacı netleştirir', 'Ürününüzü ve hedefinizi dinler, [[fairs|fuar]], deneme satışı veya [[company|şirket kuruluşu]] arasından uygun başlangıcı konuşur.'],
-          ['Programı kurar', 'Fuar ve [[heyet|heyet]] günlerini, görüşmeleri, otel ve transferi tek planda toplar.'],
+          ['Programı kurar', 'Fuar ve [[heyet|heyet]] günlerini, görüşmeleri, otel saatlerini ve transferi tek planda toplar.'],
           ['Teklifi hazırlar', 'Kapsamı ve sorumlulukları yazılı hale getirir.'],
           ['Sizi bilgilendirir', 'İş sürerken gelişmeleri ve karar bekleyen konuları aktarır.'] ] },
         { h: 'Deneyimi hangi konularda?', type: 'text', p: ['Bora’nın uzmanlığı uluslararası tedarik zinciri, kontrat lojistiği ve operasyonel verimlilik. Six Sigma Black Belt sertifikası var. Six Sigma, bir işteki hata ve gecikmeleri ölçerek azaltma yöntemidir; Black Belt ise bu yöntemle iyileştirme projelerini yöneten uzman seviyesidir.', '2018’den itibaren Türkiye, İngiltere ve Rusya’yı kapsayan depo, lojistik ve otomasyon projelerinde yöneticilik yaptı. Gulfood (Dubai, 2012–2014), transfairlog (Hamburg, 2012), EuroCucina (Milano) ve TransRussia (Moskova, 2021) fuarlarında yer aldı. [[refs|Tüm işler]].', 'İsmet Coşkun ile birlikte Rusya’da gıda ticareti de yapıyor. Glutensiz ve vegan ürünlerin belgesini, depolanmasını ve online satışını kendi işinden biliyor; müşteriye önerdiği yolu bu deneyimle anlatıyor.', 'Fuar sonrasına özellikle önem verir. Ona göre en değerli hizmet, fuar bittikten sonra toplanan kişilerin aranmasıdır. Bu nedenle [[fairs|fuar hizmetimizde]] alıcı takibi ayrı bir aşamadır.'] },
@@ -130,7 +130,7 @@ export default {
           ['Our own trade', 'We sell gluten-free and vegan food in Russia and run [[warehouse|our own warehouse and online channels]].'],
           ['Operational discipline', '[[bora|Y. Bora Coşkun]] is a certified Six Sigma Black Belt with expertise in supply chain, contract logistics and operational efficiency.'] ] },
         { h: 'What do we handle?', type: 'table', head: ['Area', 'What we do', 'What stays with you'], rows: [
-          ['Fairs and delegations', 'Stand, interpreters, hotels, transfers, buyer meetings and follow-up', 'Product, price and sales decisions'],
+          ['Fairs and delegations', 'Stand, interpreters, transfers, buyer meetings and follow-up', 'Product, price and sales decisions'],
           ['Company formation', 'Coordinating registration, address, accounting and legal work', 'Shareholding and capital decisions'],
           ['Product documents', 'Following EAC, SGR and Chestny Znak applications', 'Accurate product data and samples'],
           ['Trade', 'Buyer and producer research, quotations and shipment coordination', 'Final approval and the contract'] ] },
@@ -176,7 +176,7 @@ export default {
       sections: [
         { h: 'What does Bora do for you?', type: 'list', items: [
           ['Settles the need', 'He listens to your product and goal and discusses the right start: a [[fairs|trade fair]], a trial sale or [[company|a company of your own]].'],
-          ['Builds the programme', 'He brings fair and [[heyet|delegation]] days, meetings, hotels and transfers into one plan.'],
+          ['Builds the programme', 'He brings fair and [[heyet|delegation]] days, meetings, check-in times and transfers into one plan.'],
           ['Prepares the quotation', 'He puts scope and responsibilities in writing.'],
           ['Keeps you informed', 'He passes on progress and the points that need your decision.'] ] },
         { h: 'What is his experience based on?', type: 'text', p: ['Bora specialises in international supply chain, contract logistics and operational efficiency, and is a certified Six Sigma Black Belt. Six Sigma is a method for reducing errors and delays by measuring them; a Black Belt is the specialist who leads improvement projects with it.', 'Since 2018 he has held management roles in warehouse, logistics and automation projects covering Türkiye, the United Kingdom and Russia. He took part in Gulfood (Dubai, 2012–2014), transfairlog (Hamburg, 2012), EuroCucina (Milan) and TransRussia (Moscow, 2021). [[refs|All projects]].', 'Together with İsmet Coşkun, he also trades food in Russia. He knows certification, storage and online sales of gluten-free and vegan products from his own business, and explains the options to clients with that experience.', 'He puts particular weight on what happens after a fair. In his view the most valuable service is calling the contacts once the fair is over. That is why buyer follow-up is a separate stage in [[fairs|our fair service]].'] },
@@ -224,7 +224,7 @@ export default {
           ['Собственная торговля', 'Мы продаём в России безглютеновые и веганские продукты и сами управляем [[warehouse|складом и онлайн-каналами]].'],
           ['Операционная дисциплина', '[[bora|Бора Джошкун]] имеет сертификат Six Sigma Black Belt. Его специализация — цепочки поставок, контрактная логистика и операционная эффективность.'] ] },
         { h: 'Какие задачи мы ведём?', type: 'table', head: ['Направление', 'Что делаем мы', 'Что остаётся за вами'], rows: [
-          ['Выставки и бизнес-миссии', 'Стенд, переводчики, гостиницы, трансферы, встречи с покупателями и работа с контактами', 'Товар, цена и решение о продаже'],
+          ['Выставки и бизнес-миссии', 'Стенд, переводчики, трансферы, встречи с покупателями и работа с контактами', 'Товар, цена и решение о продаже'],
           ['Регистрация компании', 'Координация регистрации, адреса, бухгалтерии и юридических вопросов', 'Состав участников и размер капитала'],
           ['Документы на товар', 'Сопровождение заявок ЕАС, СГР и «Честный знак»', 'Точные данные о товаре и образцы'],
           ['Торговля', 'Поиск покупателей и производителей, предложения и координация отгрузки', 'Окончательное согласование и договор'] ] },
@@ -270,7 +270,7 @@ export default {
       sections: [
         { h: 'Что Бора делает для вас?', type: 'list', items: [
           ['Уточняет задачу', 'Выслушивает вас и обсуждает подходящее начало: [[fairs|выставка]], пробные продажи или [[company|своя компания]].'],
-          ['Составляет программу', 'Сводит дни выставки или [[heyet|миссии]], встречи, гостиницы и трансферы в один план.'],
+          ['Составляет программу', 'Сводит дни выставки или [[heyet|миссии]], встречи, время заселения и трансферы в один план.'],
           ['Готовит предложение', 'Письменно фиксирует объём работ и ответственность сторон.'],
           ['Держит в курсе', 'Сообщает о ходе работы и вопросах, по которым нужно ваше решение.'] ] },
         { h: 'На чём основан его опыт?', type: 'text', p: ['Бора специализируется на международных цепочках поставок, контрактной логистике и операционной эффективности и имеет сертификат Six Sigma Black Belt. Six Sigma — это метод, который сокращает ошибки и задержки с помощью измерений, а Black Belt — уровень специалиста, который руководит такими проектами.', 'С 2018 года занимал руководящие должности в проектах по складам, логистике и автоматизации в Турции, Великобритании и России. Участвовал в Gulfood (Дубай, 2012–2014), transfairlog (Гамбург, 2012), EuroCucina (Милан) и TransRussia (Москва, 2021). [[refs|Все проекты]].', 'Вместе с Исметом Джошкуном он также торгует продуктами питания в России. Сертификацию, хранение и онлайн-продажи безглютеновых и веганских товаров он знает по собственному бизнесу и с этим опытом объясняет клиентам варианты.', 'Особое внимание он уделяет работе после выставки. По его мнению, самая ценная услуга — связаться с собранными контактами, когда выставка закончилась. Поэтому работа с покупателями — отдельный этап [[fairs|нашей выставочной услуги]].'] },

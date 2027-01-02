@@ -30,7 +30,7 @@ export default {
       phasesH: 'Rusya’da fuar organizasyonu: hazırlıktan siparişe',
       phasesP: 'Fuar üç dört gün sürer, siparişler çoğu zaman sonraki haftalarda kapanır. Bu yüzden ekibimiz stant söküldükten sonra da çalışmaya devam eder.',
       phases: [
-        ['Fuar öncesi', ['Stant planı ve kurulum', 'Anlaşmalı otellerde konaklama', 'Alıcı randevuları', 'Rusça tanıtım metinleri']],
+        ['Fuar öncesi', ['Stant planı ve kurulum', 'Otel seçimi desteği', 'Alıcı randevuları', 'Rusça tanıtım metinleri']],
         ['Fuar günleri', ['Havalimanı ve otel transferi', 'Türkçe, Rusça, İngilizce tercüman', 'Stant görevlisi ve hostes', 'Ekran, kahve makinesi, ikram']],
         ['Fuar sonrası', ['Toplanan kontakların tek tek aranması', 'Fiyat teklifi ve numune takibi', 'Alıcıya yerinde ziyaret', 'Fabrika gezisi ve sözleşme aşaması', 'Düzenli durum raporu']],
       ],
@@ -39,7 +39,7 @@ export default {
       pathP: 'Doğru başlangıç, ürününüze ve ayırabileceğiniz bütçeye bağlıdır. Taahhüdü en düşük olandan en yükseğe doğru üç yol:',
       pathHead: ['Durumunuz', 'Önerdiğimiz başlangıç', 'Ne yapıyoruz'],
       paths: [
-        ['Pazarı ve alıcıları görmek istiyorum', 'Sektör fuarına katılım', 'Stant, tercüman, konaklama ve fuar sonrası takip', 'fairs'],
+        ['Pazarı ve alıcıları görmek istiyorum', 'Sektör fuarına katılım', 'Stant, tercüman, transfer ve fuar sonrası takip', 'fairs'],
         ['Şirket kurmadan ürünümü denemek istiyorum', 'Online mağazalarımızda deneme satışı', 'Belge kontrolü, depolama, satış ve sonuç raporu', 'warehouse'],
         ['Düzenli satış için Rusya’da şirket istiyorum', 'Rus limited şirketi (OOO)', 'Kuruluş, yönetim yapısı, muhasebe, hukuk ve banka', 'company'],
       ],
@@ -57,24 +57,24 @@ export default {
       ],
     },
     fairs: {
-      slug: 'fuarcilik', nav: 'Fuarcılık', short: 'Fuar organizasyonu', blurb: 'Stant kurulumu, tercüman, otel, transfer ve fuar sonrası alıcı takibi.',
+      slug: 'fuarcilik', nav: 'Fuarcılık', short: 'Fuar organizasyonu', blurb: 'Stant kurulumu, tercüman, transfer, otel önerisi ve fuar sonrası alıcı takibi.',
       title: 'Rusya Fuar Organizasyonu 2027: Stant, Milli Katılım | Coskun',
-      desc: 'Rusya fuar organizasyonu: milli ve bireysel katılım farkı, stant kurulumu, tercüman, otel, maliyet kalemleri, devlet desteği ve fuar sonrası alıcı takibi.',
+      desc: 'Rusya fuar organizasyonu: milli ve bireysel katılım farkı, stant kurulumu, tercüman, transfer, maliyet kalemleri, devlet desteği ve fuar sonrası alıcı takibi.',
       h1: 'Rusya fuar organizasyonu: Moskova’da stant, tercüman ve alıcı takibi', date: '2027-01-01', src: ['https://daib.org.tr/prodexpo-2027-fuari-milli-katilim-organizasyonu/', 'https://ticaret.gov.tr/ihracat/fuarlar'],
-      lead: 'Rusya’daki bir fuara iki yolla katılabilirsiniz: ihracatçı birliğinin düzenlediği milli katılımla veya kendi standınızla bireysel olarak. Biz iki durumda da Moskova’daki işi yürütürüz: stant takibi, tercüman, otel, transfer ve fuardan sonra alıcıların aranması.',
+      lead: 'Rusya’daki bir fuara iki yolla katılabilirsiniz: ihracatçı birliğinin düzenlediği milli katılımla veya kendi standınızla bireysel olarak. Biz iki durumda da Moskova’daki işi yürütürüz: stant takibi, tercüman, transfer, otel seçimi desteği ve fuardan sonra alıcıların aranması.',
       sections: [
-        { h: 'Milli katılım mı, bireysel katılım mı?', type: 'table', p: 'Milli katılımı yetkili birlik veya organizatör düzenler; biz bu organizasyonun yerine geçmeyiz, sahada eksik kalan işleri tamamlarız.', head: ['Konu', 'Milli katılım', 'Bireysel katılım'], rows: [['Kim düzenler?', 'İhracatçı birliği veya yetkili organizatör', 'Firmanız, fuar organizatörüyle doğrudan'], ['Stant', 'Türkiye bölümünde, genellikle tek tip', 'Yeri ve tasarımı siz seçersiniz'], ['Ürün nakliyesi', 'Çoğu zaman pakete dahil', 'Siz veya lojistik firmanız yürütür'], ['Kime uygun?', 'İlk kez katılan, işi sade tutmak isteyen', 'Marka görünürlüğü isteyen, deneyimli firma'], ['Bizden alabileceğiniz', 'Tercüman, otel, transfer, alıcı takibi', 'Stant kurulumu dahil tüm hizmet']] },
+        { h: 'Milli katılım mı, bireysel katılım mı?', type: 'table', p: 'Milli katılımı yetkili birlik veya organizatör düzenler; biz bu organizasyonun yerine geçmeyiz, sahada eksik kalan işleri tamamlarız.', head: ['Konu', 'Milli katılım', 'Bireysel katılım'], rows: [['Kim düzenler?', 'İhracatçı birliği veya yetkili organizatör', 'Firmanız, fuar organizatörüyle doğrudan'], ['Stant', 'Türkiye bölümünde, genellikle tek tip', 'Yeri ve tasarımı siz seçersiniz'], ['Ürün nakliyesi', 'Çoğu zaman pakete dahil', 'Siz veya lojistik firmanız yürütür'], ['Kime uygun?', 'İlk kez katılan, işi sade tutmak isteyen', 'Marka görünürlüğü isteyen, deneyimli firma'], ['Bizden alabileceğiniz', 'Tercüman, transfer, otel önerisi, alıcı takibi', 'Stant kurulumu dahil tüm hizmet']] },
         { h: 'Fuar hizmetine neler dahil?', type: 'list', items: [
           ['Stant planlama ve kurulum', 'Yerleşim planı, tasarım koordinasyonu, [[stand|kurulum ve söküm takibi]].'],
           ['Ekipman ve ikram', 'TV ekranı, kahve makinesi ve misafir alanı için ihtiyaç duyulan malzemeler.'],
-          ['Otel ve transfer', 'Fuar alanına uygun konaklama, havalimanı karşılama ve günlük ulaşım. [[dmc|Karşılama hizmetinin ayrıntıları]].'],
+          ['Transfer ve otel seçimi', 'Havalimanı karşılama, günlük ulaşım ve fuar alanına uygun otel önerileri; oteli siz ayırtırsınız. [[dmc|Karşılama hizmetinin ayrıntıları]].'],
           ['Tercüman', 'Türkçe ve Rusçayı ana dil düzeyinde konuşan, ürününüzün teknik bilgisine önceden hazırlanan [[interp|fuar tercümanı]].'],
           ['Stant ekibi', 'Ekibimiz fuarda bizzat bulunur. İhtiyaca göre hostes, stant görevlisi ve tanıtım ekibi eklenir.'],
           ['Alıcı görüşmeleri', 'Fuar öncesi randevu, fuar sırasında görüşme notu ve kontak kaydı.'],
-          ['Moskova programı', 'Müşteri yemeği, restoran rezervasyonu ve şehir programı.'] ] },
+          ['Moskova programı', 'Müşteri yemeği, restoran rezervasyonu ve boş zaman önerileri.'] ] },
         { h: 'Rusya’da fuara katılmanın maliyeti nedir?', type: 'table', p: 'Örnek: Prodexpo 2027 milli katılımında duyurulan bedel metrekare başına 1.200 dolar, ayrıca 540 dolar kayıt ücretidir (Doğu Anadolu İhracatçılar Birliği sirküleri). 12 metrekarelik stant için bu 14.940 dolar eder; otel, uçak ve tercüman ayrıdır.', head: ['Kalem', 'Neye göre değişir?', 'Nasıl azaltılır?'], rows: [['Alan kirası ve kayıt', 'Metrekare, fuar, konum', 'Erken başvuru, doğru ölçü'], ['Stant', 'Hazır veya özel tasarım', 'İlk yıl hazır stant'], ['Nakliye ve gümrük', 'Ürün ağırlığı, geçici giriş', 'Az sayıda doğru numune'], ['Ekip gideri', 'Kişi sayısı, otel, uçuş', 'Erken rezervasyon'], ['Tercüman ve takip', 'Gün ve kontak sayısı', 'Öncelikli alıcı listesi']] },
         { h: 'Hangi işleri kendiniz yapabilirsiniz?', type: 'table', p: 'Her kalemi bizden almanız gerekmez. Bütçenizi, tek başına zor olan işlere ayırmanızı öneririz.', head: ['İş', 'Kendiniz yaparsanız', 'Önerimiz'], rows: [
-          ['Uçak bileti', 'Kolay', 'Kendiniz alın'], ['Otel', 'Mümkün, ancak fuar döneminde fiyat ve konum zorlaşır', 'Bizden de fiyat isteyin, karşılaştırın'], ['Stant kurulumu', 'Rusça yazışma ve sahada takip gerekir', 'Destek alın'], ['Alıcı görüşmeleri', 'Genel tercüman teknik konularda yetersiz kalabilir', 'Ürüne hazırlanmış tercüman kullanın'], ['Fuar sonrası arama', 'Türkiye’den Rusça takip zordur, kontaklar soğur', 'İlk haftalarda Rusça aratın'] ] },
+          ['Uçak bileti', 'Kolay', 'Kendiniz alın'], ['Otel', 'Mümkün, ancak fuar döneminde fiyat ve konum zorlaşır', 'Bölge önerimizi alın, doğrudan otelden ayırtın'], ['Stant kurulumu', 'Rusça yazışma ve sahada takip gerekir', 'Destek alın'], ['Alıcı görüşmeleri', 'Genel tercüman teknik konularda yetersiz kalabilir', 'Ürüne hazırlanmış tercüman kullanın'], ['Fuar sonrası arama', 'Türkiye’den Rusça takip zordur, kontaklar soğur', 'İlk haftalarda Rusça aratın'] ] },
         { h: 'Fuar hazırlık takvimi', type: 'steps', p: 'İlk kez katılan firma için önerilen süreler.', items: [['6 ay önce: fuarı ve katılım biçimini seçin', '[[calendar|2027 Moskova fuar takvimine]] bakın, milli katılım olup olmadığını birliğinize sorun.'], ['4–5 ay önce: alan ve belge', 'Alanı ayırtın; ürününüz belge istiyorsa [[cert|EAC veya SGR]] sürecini başlatın.'], ['2–3 ay önce: otel, tercüman, nakliye', 'Numune için geçici giriş veya ATA karnesi seçeneğini gümrük müşavirinize sorun.'], ['1 ay önce: alıcı randevuları', 'Hedef listesi çıkarılır, Rusça davet gönderilir.'], ['Fuardan sonraki ilk hafta: takip', 'Öncelikli alıcılar aranır, teklif ve numune gönderilir.']] },
         { h: 'Fuar sonrası müşteri takibi nasıl yapılır?', type: 'steps', p: 'Fuarda toplanan kartvizitlerin değeri, ilk haftalarda aranıp aranmadığına bağlıdır. Bu aşamayı Rusça konuşan ekibimiz yürütür. Standınızı başka bir firma kursa da bu hizmeti tek başına alabilirsiniz; fiyat kontak sayısına göre yazılı verilir.', items: [
           ['Kontakları sıralarız', 'Görüşme notlarına bakıp alıcıları önceliğe göre ayırırız.'],
@@ -85,7 +85,7 @@ export default {
         { h: 'Hangi Moskova fuarına katılmalısınız?', type: 'text', p: ['Gıda için Prodexpo ve [[worldfood|WorldFood]], yapı için [[mosbuild|MosBuild]], ambalaj için RosUpack, kozmetik için InterCHARM öne çıkar. Giyimde CPM, ev tekstilinde Hometextile & Design VDNH Expo’da yapılır. Tarihler ve hazırlık önerileri [[calendar|2027 Moskova fuar takviminde]].'] },
       ],
       faq: [
-        ['Milli katılımla giden firmaya da hizmet veriyor musunuz?', 'Evet. Stant ve nakliye birlik paketinde olsa da tercüman, otel, transfer, alıcı randevusu ve fuar sonrası takip için bizimle çalışabilirsiniz.'],
+        ['Milli katılımla giden firmaya da hizmet veriyor musunuz?', 'Evet. Stant ve nakliye birlik paketinde olsa da tercüman, transfer, alıcı randevusu ve fuar sonrası takip için bizimle çalışabilirsiniz.'],
         ['Fuar desteği başvurusu ne zaman yapılır?', 'Bakanlık genelgesine göre başvuru, fuar bittikten sonra 3 ay içinde Destek Yönetim Sistemi (DYS) üzerinden yapılır. Süreyi, oranı ve gerekli belgeleri fuardan önce ihracatçı birliğinizden teyit edin.'],
         ['Rusya’daki bir fuara ne kadar önce hazırlanmalıyım?', 'En az dört ila altı ay önce başlamanızı öneririz. İyi stant yerleri ve fuar alanına yakın oteller erken dolar; numunelerin gümrüğü ve Rusça katalog da zaman ister.'],
         ['Sadece tercüman veya sadece fuar sonrası takip alabilir miyim?', 'Evet. Hizmetleri ayrı ayrı alabilirsiniz. Standınızı başka bir firma kursa da tercüman, transfer veya alıcı takibi için bizimle çalışabilirsiniz.'],
