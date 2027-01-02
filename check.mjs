@@ -23,7 +23,9 @@ for (const f of files) {
   if (/hreflang/.test(h) && !h.includes(`<link rel="canonical" href="${cfg.url}/${f.replace('index.html', '')}"`)) fail('canonical is not self-referencing');
   if (!/^(tr|en|ru)\//.test(f)) fail('page is outside its language folder');
   if (!h.includes(`hreflang="x-default" href="${cfg.url}/${cfg.defaultLang}/`)) fail('x-default must be ' + cfg.defaultLang);
-  JSON.parse(h.match(/ld\+json">(.*?)<\/script>/s)[1]);
+  const ldData = JSON.parse(h.match(/ld\+json">(.*?)<\/script>/s)[1]), events = (ldData['@graph'] ?? []).filter((x) => x['@type'] === 'Event');
+  if (events.length > 1) errors.push(f + ': more than one Event on a page'); // Google: one event per page
+  for (const e of events) for (const x of ['image', 'organizer', 'eventStatus', 'location']) if (!e[x]) errors.push(f + ': Event without ' + x);
 }
 const sm = readdirSync('dist').filter((f) => /^sitemap-.*xml$/.test(f)).flatMap((f) => [...readFileSync('dist/' + f, 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]));
 if (new Set(sm).size !== sm.length) errors.push('duplicate sitemap url');

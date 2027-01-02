@@ -39,7 +39,7 @@ Arama hacimleri ölçülmedi. Canlıya geçince Search Console ve Yandex Webmast
 ## Teknik altyapı
 | Parça | Amaç |
 |---|---|
-| Schema: Organization, Service, FAQ, Breadcrumb, Article, Event | Arama motorunun sayfayı doğru anlaması |
+| Schema: Organization, Service, FAQ, Breadcrumb, Article, Event | Arama motorunun sayfayı doğru anlaması. Event yalnızca tek fuar sayfasında kullanılır, takvimde değil; bilet satmadığımız için offers yazılmaz |
 | hreflang ve canonical | Doğru ülkeye doğru dil |
 | `/llms.txt`, `/llms-full.txt` | Yapay zekâ araçları için site özeti |
 | `/md/{dil}/{sayfa}.md` | Kurumsal sayfaların sade metin kopyası. Arama sonuçlarına girmez |
