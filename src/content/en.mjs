@@ -149,7 +149,8 @@ export default {
           ['VAT limit', 'Was your 2026 income above RUB 20 million? Your [[gTax|VAT position]] may change.'],
           ['Income of foreign staff', 'From 1 January a work permit can be cancelled if recorded income is below the regional subsistence minimum.'],
           ['Salary of a foreign director', 'For highly qualified specialists the minimum rises to RUB 717,000 per month on 1 March for most roles.'],
-          ['Trademark and product codes', 'We compare your products with [[gBrand|trademark rules]] and the [[gZnak|new Chestny Znak dates]].'] ] },
+          ['Trademark and product codes', 'We compare your products with [[gBrand|trademark rules]] and the [[gZnak|new Chestny Znak dates]].'],
+          ['A company you no longer use', 'The tax authority can strike off a company that files no returns. See [[gClose|how to close it and the risks]].'] ] },
         { h: 'What is in the formation package?', type: 'list', items: [
           ['Paperwork and filing', 'Articles, translation, notary and the tax service application.'],
           ['Local management', 'Candidate, contract and authority structure for a general director resident in Russia.'],

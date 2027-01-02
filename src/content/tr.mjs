@@ -151,7 +151,8 @@ export default {
           ['KDV sınırı', '2026 geliriniz 20 milyon rubleyi aştı mı? [[gTax|KDV yükümlülüğü]] buna göre değişebilir.'],
           ['Yabancı çalışanın geliri', '1 Ocak’tan itibaren kayıtlı geliri bölgesel asgari geçim tutarının altında kalan yabancının çalışma izni iptal edilebilir.'],
           ['Yabancı genel müdürün maaşı', 'Yüksek nitelikli uzman izninde alt sınır 1 Mart’ta çoğu meslek için ayda 717.000 rubleye çıkıyor.'],
-          ['Marka ve ürün kodları', '[[gBrand|Marka tescili]] ve [[gZnak|yeni Chestny Znak tarihleri]] ürünlerinizle karşılaştırılır.'] ] },
+          ['Marka ve ürün kodları', '[[gBrand|Marka tescili]] ve [[gZnak|yeni Chestny Znak tarihleri]] ürünlerinizle karşılaştırılır.'],
+          ['Kullanılmayan şirket', 'Beyan vermeyen şirket vergi idaresince silinebilir. [[gClose|Kapatma yollarını ve riskleri]] görün.'] ] },
         { h: 'Kuruluş paketinde neler var?', type: 'list', items: [
           ['Evrak ve tescil', 'Ana sözleşme, tercüme, noter ve vergi idaresi başvurusu.'],
           ['Yerel yönetim', 'Rusya’da yaşayan genel müdür ihtiyacı için aday, sözleşme ve yetki yapısının kurulması.'],
